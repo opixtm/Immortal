@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📈 OMNI AUDITOR v20.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/omni.css">
+<style>
+/* Specific Performance/Auditor Styles */
+h1{font-size:1.3rem;font-weight:700;color:var(--green);margin-bottom:4px}
+.subtitle{font-size:.75rem;color:var(--text3);margin-bottom:16px}
+a{color:#4ea8de;text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}
+.perf-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:14px;text-align:center}
+.perf-card .label{font-size:.65rem;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.perf-card .value{font-size:1.8rem;font-weight:800}
+.perf-card .sub{font-size:.65rem;color:#666;margin-top:2px}
+.c-green{color:var(--green)}.c-red{color:var(--red)}.c-yellow{color:var(--yellow)}.c-blue{color:var(--blue)}.c-gray{color:var(--text3)}
+
+/* Breakdown grid */
+.breakdown{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.breakdown .perf-card{text-align:left}
+.breakdown .row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.breakdown .row:last-child{border-bottom:none}
+.breakdown .row .k{font-size:.72rem;color:#aaa}
+.breakdown .row .v{font-size:.72rem;font-weight:600}
+
+/* Config bar */
+.config-bar{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:8px 12px;margin-bottom:16px;font-size:.7rem;color:#666;display:flex;gap:16px;flex-wrap:wrap}
+.config-bar span{color:#888}
+.config-bar em{color:#f59e0b;font-style:normal}
+
+/* Signal table */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.7rem}
+th{background:rgba(255,255,255,.06);color:#888;text-align:left;padding:6px 8px;font-weight:600;position:sticky;top:0;text-transform:uppercase;font-size:.6rem;letter-spacing:.3px}
+td{padding:5px 8px;border-bottom:1px solid rgba(255,255,255,.04)}
+tr:hover{background:rgba(255,255,255,.03)}
+.pill{display:inline-block;padding:1px 6px;border-radius:4px;font-size:.6rem;font-weight:700}
+.pill-hit{background:rgba(0,255,136,.15);color:var(--green);border:1px solid rgba(0,255,136,.3)}
+.pill-miss{background:rgba(255,68,102,.15);color:var(--red);border:1px solid rgba(255,68,102,.3)}
+.pill-pending{background:rgba(255,215,0,.1);color:var(--yellow);border:1px solid rgba(255,215,0,.2)}
+.pill-bull{background:rgba(0,255,136,.12);color:var(--green);border:1px solid rgba(0,255,136,.25)}
+.pill-bear{background:rgba(255,68,102,.12);color:var(--red);border:1px solid rgba(255,68,102,.25)}
+
+/* Empty state */
+.empty{text-align:center;padding:60px 20px;color:#555;font-size:.85rem}
+.empty .icon{font-size:2.5rem;margin-bottom:8px}
+
+/* Progress bar */
+.hit-bar{height:8px;border-radius:4px;background:rgba(239,68,68,.3);overflow:hidden;margin-top:6px}
+.hit-bar .fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#00ff88,#4ea8de);transition:width .6s ease}
+
+/* Loading */
+.loading{text-align:center;padding:40px;color:#666}
+.spinner{display:inline-block;width:24px;height:24px;border:2px solid rgba(255,255,255,.1);border-top-color:#00ff88;border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* Collapsible */
+.collapsible-btn{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:8px 12px;color:#aaa;font-size:.72rem;font-weight:600;cursor:pointer;text-align:left;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;transition:background .2s}
+.collapsible-btn:hover{background:rgba(255,255,255,.07);color:#e0e0e0}
+.collapsible-content{display:none}
+.collapsible-content.open{display:block}
+/* Telemetry panels */
+.tele-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:12px}
+.tele-panel{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:12px}
+.tele-panel .tele-title{font-size:.62rem;text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:8px}
+.tele-panel .tele-row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.68rem}
+.tele-panel .tele-row:last-child{border:none}
+.tele-panel .tele-row .tk{color:#888}
+.tele-panel .tele-row .tv{font-weight:600}
+.tele-badge{display:inline-block;padding:1px 7px;border-radius:4px;font-size:.6rem;font-weight:700}
+.pulse-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px;animation:pulse-a 1.5s infinite}
+@keyframes pulse-a{0%,100%{opacity:1}50%{opacity:.3}}
+.sym-input{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:5px;color:#e0e0e0;font-size:.68rem;padding:3px 8px;width:110px;text-transform:uppercase}
+
+.header-left { display: flex; align-items: center; gap: 20px; }
+.nav-links { display: flex; gap: 10px; }
+.nav-btn {
+  padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; font-family: var(--mono);
+  text-decoration: none; border: 1px solid var(--border); background: var(--glass);
+  color: var(--text2); transition: 0.2s;
+}
+.nav-btn:hover { background: var(--glass2); color: var(--text1); border-color: var(--border2); }
+.nav-btn.active { background: rgba(0, 170, 255, 0.1); color: var(--blue); border-color: rgba(0, 170, 255, 0.3); }
+#perf-container { margin-top: 60px; padding: 20px; }
+</style>
+</head>
+<body>
+
+<div id="omni-top-sticky">
+  <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+    <div class="header-left">
+      <a href="/" id="logo">IMMORTAL SNIPER <small>PERFORMANCE AUDITOR v20.1</small></a>
+      <div class="nav-links">
+        <a href="/omni" class="nav-btn">🔭 OMNI UI</a>
+        <a href="/market" class="nav-btn">📊 Market</a>
+        <a href="http://192.168.1.100:5003/omni-performance" class="nav-btn active">📈 Auditor</a>
+        <a href="/omni-logs" class="nav-btn">🧬 LOGS</a>
+        <a href="/manual" class="nav-btn" target="_blank">📖 Manual</a>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="/terminal" id="sys-pill" class="nav-btn" title="OpenWRT Terminal" style="border:none;background:rgba(255,255,255,0.05);color:var(--text2);display:flex;gap:8px;">
+          <span id="st-temp">--°C</span> | <span id="st-mem">--%</span>
+      </a>
+      <div id="connection-status" class="nav-btn" style="border:none;background:none;color:var(--text3)">Connected</div>
+    </div>
+  </div>
+</div>
+<div id="perf-container">
+
+
+<h1>📈 OMNI AUDITOR <span style="font-size:.75rem;font-weight:400;color:var(--text3)">v20.1</span></h1>
+<p class="subtitle">Engine Intelligence · Flow Divergence · Live Telemetry · Counter Zone Observer · FIRE Diagnosis</p>
+
+<div id="app">
+  <div class="loading"><div class="spinner"></div><p style="margin-top:8px;font-size:.75rem">Loading analytics...</p></div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+
+function pct(n, d) { return d > 0 ? (n / d * 100).toFixed(1) : '—'; }
+
+function render(data) {
+  const s = data.summary;
+  const c = data.config;
+  const sigs = data.signals || [];
+
+  let html = '';
+
+  // ── Summary Cards ──
+  html += `<div class="cards">
+    <div class="perf-card">
+      <div class="label" style="color:var(--yellow);font-weight:700">🎯 FIRE ALGO Accuracy</div>
+      <div class="value ${data.fire_hr >= 75 ? 'c-green' : data.fire_hr >= 50 ? 'c-yellow' : 'c-red'}">${data.fire_hr}%</div>
+      <div class="hit-bar"><div class="fill" style="width:${data.fire_hr}%; background:var(--yellow)"></div></div>
+      <div class="sub">${s.FIRE.hits} hits / ${s.FIRE.total} evaluated</div>
+    </div>
+    <div class="perf-card">
+      <div class="label" style="color:var(--blue);font-weight:700">🪤 DIVERGENCE</div>
+      <div class="value ${data.div_hr >= 75 ? 'c-green' : data.div_hr >= 50 ? 'c-yellow' : 'c-red'}">${data.div_hr}%</div>
+      <div class="hit-bar"><div class="fill" style="width:${data.div_hr}%"></div></div>
+      <div class="sub">${s.DIVERGENCE.hits} hits / ${s.DIVERGENCE.total} evaluated</div>
+    </div>
+    <div class="perf-card">
+      <div class="label" style="color:var(--red);font-weight:700">⚡ COUNTER (Anomaly)</div>
+      <div class="value ${data.counter_hr >= 75 ? 'c-green' : data.counter_hr >= 50 ? 'c-yellow' : 'c-red'}">${data.counter_hr}%</div>
+      <div class="hit-bar"><div class="fill" style="width:${data.counter_hr}%; background:var(--red)"></div></div>
+      <div class="sub">${s.COUNTER.hits} hits / ${s.COUNTER.total} evaluated</div>
+    </div>
+    <div class="perf-card">
+      <div class="label">Total System Hits</div>
+      <div class="value c-green">${s.hits} <span style="font-size:12px;color:var(--text3)">/ ${s.total}</span></div>
+      <div class="sub">Pending: ${s.pending}</div>
+    </div>
+  </div>`;
+
+  // ── Config ──
+  html += `<div class="config-bar">
+    <span>Threshold: <em>${c.atr_multiplier}× ATR(14) 5m</em></span>
+    <span>Window: <em>${c.lookforward} ticks (~${c.lookforward} min)</em></span>
+    <span>Evaluated: <em>${s.total} signals</em></span>
+    <span>Promotion Gate: <em>${data.hit_rate >= 75 ? '✅ PASSED' : '❌ < 75%'}</em></span>
+  </div>`;
+
+  // ── Tuning Advice Panel ──
+  const adviceList = data.tuning_advice && data.tuning_advice.length > 0
+    ? data.tuning_advice.map(a => `<div style="margin-bottom:6px">${a}</div>`).join('')
+    : '<div style="color:#555">Belum ada anomali atau data belum cukup.</div>';
+
+  html += `<div style="margin-top:15px;border:1px solid rgba(68,136,255,0.18);background:rgba(68,136,255,0.025);border-radius:10px;padding:14px">
+    <div style="font-size:.6rem;color:#4ea8de;font-weight:700;margin-bottom:10px;text-transform:uppercase;letter-spacing:1.5px">🔬 AUTOMATED TUNING ADVISOR</div>
+    <div style="font-size:.72rem;line-height:1.6;color:#ccc;margin-bottom:12px">${adviceList}</div>
+    <button id="gemini-btn" onclick="callGeminiPerformance()" style="width:100%;padding:9px;border-radius:10px;background:linear-gradient(135deg,#4488ff,#8844ff);color:#fff;font-weight:700;font-size:.7rem;border:none;cursor:pointer;letter-spacing:1px;display:flex;align-items:center;justify-content:center;gap:6px">
+      <span>🔬</span> GENERATE AI DEEP DIVE (GEMINI)
+    </button>
+    <div id="gemini-result" style="margin-top:12px;padding:12px;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,.08);border-radius:10px;font-size:.7rem;line-height:1.7;color:#ccc;white-space:pre-wrap;display:none"></div>
+  </div>
+
+  <!-- ── Live Engine Telemetry (multi-coin, from watchlist) ── -->
+  <div style="margin-top:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div style="font-size:.6rem;color:#f59e0b;font-weight:700;text-transform:uppercase;letter-spacing:1.5px">⚡ LIVE ENGINE TELEMETRY</div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span id="tele-sym-label" style="font-size:.6rem;color:#666">loading watchlist...</span>
+        <span id="tele-dot" class="pulse-dot" style="background:#444"></span>
+      </div>
+    </div>
+    <div class="tele-grid" id="tele-grid">
+      <div class="tele-panel" id="t-aix"><div class="tele-title" style="color:#4ea8de">🧲 AIx Absorption</div><div style="color:#555;font-size:.65rem">Loading...</div></div>
+      <div class="tele-panel" id="t-sl"><div class="tele-title" style="color:#f59e0b">🛡️ SL / Counter Zone</div><div style="color:#555;font-size:.65rem">Loading...</div></div>
+      <div class="tele-panel" id="t-hyst"><div class="tele-title" style="color:#5eead4">🔄 Hysteresis Monitor</div><div style="color:#555;font-size:.65rem">Loading...</div></div>
+      <div class="tele-panel" id="t-fd"><div class="tele-title" style="color:#00ff88">📊 Flow Dominance</div><div style="color:#555;font-size:.65rem">Loading...</div></div>
+    </div>
+  </div>`;
+
+  // ── Signal Log Table (collapsible, max 20 rows) ──
+  const recentSigs = [...sigs].reverse().slice(0, 20);
+  if (recentSigs.length === 0) {
+    html += `<div style="margin-top:12px"><button class="collapsible-btn">📋 Signal Log (0) <span>▼</span></button></div>`;
+  } else {
+    let tblHtml = `<div class="tbl-wrap"><table><thead><tr>
+      <th>Time</th><th>Sym</th><th>Src</th><th>Type</th><th>Price</th><th>ATR</th><th>Result</th>
+    </tr></thead><tbody>`;
+    for (const sig of recentSigs) {
+      const srcColor = sig.source==='VALIDATED_ENTRY'?'#f59e0b':sig.source==='DIVERGENCE'?'#4ea8de':'#ef4444';
+      let typeColor='#ccc';
+      if(sig.type.includes('BULL')||sig.type.includes('DUMP')) typeColor='#ef4444';
+      if(sig.type.includes('BEAR')||sig.type.includes('SQUEEZE')) typeColor='#00ff88';
+      const sp = sig.status==='HIT'?'<span class="pill pill-hit">✓ HIT</span>'
+        :sig.status==='MISS'?'<span class="pill pill-miss">✗ MISS</span>'
+        :'<span class="pill pill-pending">⏳</span>';
+      tblHtml += `<tr>
+        <td>${sig.ts}</td>
+        <td style="font-weight:600">${sig.symbol.replace('USDT','')}</td>
+        <td><span style="color:${srcColor};font-weight:700;font-size:.6rem">${sig.source}</span></td>
+        <td><span style="color:${typeColor};font-size:.6rem">${sig.type}</span></td>
+        <td>${sig.price}</td>
+        <td>${sig.atr_5m?sig.atr_5m.toFixed(4):'—'}</td>
+        <td>${sp}${sig.miss_reason?` <span style="font-size:.58rem;color:#666">${sig.miss_reason}</span>`:''}</td>
+      </tr>`;
+    }
+    tblHtml += '</tbody></table></div>';
+    html += `<div style="margin-top:14px">
+      <button class="collapsible-btn" onclick="toggleLog(this)">📋 Signal Log (last ${recentSigs.length}) <span id="log-arrow">▼</span></button>
+      <div class="collapsible-content" id="log-body">${tblHtml}</div>
+    </div>`;
+  }
+
+  $('#app').innerHTML = html;
+}
+
+async function load() {
+  try {
+    const res = await fetch('/api/omni/performance');
+    const data = await res.json();
+    if (data.error) {
+      $('#app').innerHTML = `<div class="empty"><div class="icon">⚠️</div>${data.error}</div>`;
+      return;
+    }
+    window.lastPerformanceData = data;
+    render(data);
+  } catch (e) {
+    $('#app').innerHTML = `<div class="empty"><div class="icon">❌</div>Failed to load: ${e.message}</div>`;
+  }
+}
+
+load();
+setInterval(load, 60000);
+
+// ── Collapsible toggle ──
+function toggleLog(btn) {
+  const body = document.getElementById('log-body');
+  const arrow = document.getElementById('log-arrow');
+  if (!body) return;
+  body.classList.toggle('open');
+  arrow.textContent = body.classList.contains('open') ? '▲' : '▼';
+}
+
+// ── Live Telemetry ─ multi-coin from /api/logs/watchlist ──
+let _teleTimer = null;
+let _watchSymbols = [];
+let _teleData    = {};
+let _teleFlips   = {};
+let _teleHystPrev= {};
+let _fdWindow    = [];
+let _teleFlipsCycle = 0; // Reset flips every 60 cycles (~30min at 30s interval)
+
+async function startTelemetry() {
+  if (_teleTimer) clearInterval(_teleTimer);
+  _teleData = {}; _teleFlips = {}; _teleHystPrev = {}; _fdWindow = [];
+  try {
+    const r = await fetch('/api/logs/watchlist');
+    const d = await r.json();
+    _watchSymbols = (d.symbols && d.symbols.length) ? d.symbols : ['BTCUSDT'];
+  } catch(e) { _watchSymbols = ['BTCUSDT']; }
+  const lbl = document.getElementById('tele-sym-label');
+  if (lbl) lbl.textContent = `tracking ${_watchSymbols.length} coin(s) · 30s refresh`;
+  fetchAllTelemetry();
+  _teleTimer = setInterval(fetchAllTelemetry, 30000); // 30s — throttled for router
+}
+
+async function fetchAllTelemetry() {
+  // Reset flip counters every ~30min to prevent unbounded growth (OOM protection)
+  _teleFlipsCycle++;
+  if (_teleFlipsCycle >= 60) { _teleFlips = {}; _teleFlipsCycle = 0; }
+  const dot = document.getElementById('tele-dot');
+  if (dot) dot.style.background = '#f59e0b'; // polling indicator
+  const valid = [];
+  // Sequential polling — 1.5s gap to avoid router CPU spike & rate limit
+  for (const sym of _watchSymbols) {
+    try {
+      const d = await fetch(`/api/omni?symbol=${sym}`).then(r=>r.json());
+      if (d && d.price) {
+        const prev = _teleHystPrev[sym];
+        const cur  = d.dna_verdict||'—';
+        if (prev!==undefined && prev!==cur) _teleFlips[sym]=(_teleFlips[sym]||0)+1;
+        _teleHystPrev[sym]=cur; _teleData[sym]=d;
+        const fd = typeof d.flow_dominance==='number'?d.flow_dominance:50;
+        _fdWindow.push(fd);
+        if (_fdWindow.length>_watchSymbols.length*60) _fdWindow.shift();
+        valid.push(d);
+      }
+    } catch(e) {}
+    await new Promise(r=>setTimeout(r,1500)); // 1.5s gap between each coin
+  }
+  if (dot) dot.style.background = valid.length>0?'#00ff88':'#ef4444';
+  if (valid.length) renderTelemetry(valid);
+}
+
+function renderTelemetry(all) {
+  if (!all.length) return;
+  if (!document.getElementById('t-aix')) return; // Guard against race condition if render(data) hasn't finished yet
+
+  // AIx aggregate
+  const aixDist  = all.filter(d=>(d.aix||{}).phase==='DISTRIBUTION').length;
+  const aixAcc   = all.filter(d=>(d.aix||{}).phase==='ACCUMULATION').length;
+  const aixBlock = all.filter(d=>(d.aix||{}).fire_gate==='BLOCK').length;
+  const bPct = ((aixBlock/all.length)*100).toFixed(0);
+  document.getElementById('t-aix').innerHTML=`
+    <div class="tele-title" style="color:#4ea8de">🧲 AIx Absorption</div>
+    <div class="tele-row"><span class="tk">Tracking</span><span class="tv">${all.length} coins</span></div>
+    <div class="tele-row"><span class="tk">DISTRIBUTION</span><span class="tv" style="color:#ef4444">${aixDist} coins</span></div>
+    <div class="tele-row"><span class="tk">ACCUMULATION</span><span class="tv" style="color:#00ff88">${aixAcc} coins</span></div>
+    <div class="tele-row"><span class="tk">Blocking FIRE</span><span class="tv" style="color:${aixBlock>0?'#ef4444':'#00ff88'}">${aixBlock}/${all.length} (${bPct}%)</span></div>`;
+
+  // SL aggregate
+  const slVals   = all.map(d=>d.sl_multiplier||1.0);
+  const avgSL    = (slVals.reduce((a,b)=>a+b,0)/slVals.length).toFixed(2);
+  const wideN    = slVals.filter(v=>v>1.2).length;
+  const tightN   = slVals.filter(v=>v<0.8).length;
+  const czN      = all.filter(d=>(d.counter_zone||{}).active).length;
+  // v20.1: split direction using cz.direction from backend
+  const czDirs   = all.filter(d=>(d.counter_zone||{}).active).map(d=>(d.counter_zone||{}).direction||'?');
+  const czLong   = czDirs.filter(d=>d==='COUNTER_LONG').length;
+  const czShort  = czDirs.filter(d=>d==='COUNTER_SHORT').length;
+  const czDirStr = czN === 0 ? '—'
+    : [czLong  > 0 ? `<span style="color:var(--green);font-weight:700">${czLong}L</span>` : '',
+       czShort > 0 ? `<span style="color:var(--red);font-weight:700">${czShort}S</span>` : '']
+      .filter(Boolean).join(' / ');
+  const slColor  = avgSL>1.2?'var(--yellow)':avgSL<0.8?'var(--blue)':'var(--text3)';
+  document.getElementById('t-sl').innerHTML=`
+    <div class="tele-title" style="color:var(--yellow)">🛡️ SL / Counter Zone</div>
+    <div class="tele-row"><span class="tk">Avg SL Mult</span><span class="tv" style="color:${slColor}">${avgSL}x</span></div>
+    <div class="tele-row"><span class="tk">WIDE (&gt;1.2x)</span><span class="tv" style="color:${wideN>0?'var(--yellow)':'var(--text3)'}">${wideN} coins</span></div>
+    <div class="tele-row"><span class="tk">TIGHT (&lt;0.8x)</span><span class="tv" style="color:${tightN>0?'var(--blue)':'var(--text3)'}">${tightN} coins</span></div>
+    <div class="tele-row"><span class="tk">Counter Zone</span><span class="tv" style="color:${czN>0?'var(--green)':'var(--text3)'}">${czN} active</span></div>
+    <div class="tele-row"><span class="tk">↳ LONG / SHORT</span><span class="tv" style="font-size:.58rem">${czDirStr}</span></div>`;
+
+  // Hysteresis aggregate
+  const totalFlips = Object.values(_teleFlips).reduce((a,b)=>a+b,0);
+  const mfc = Object.entries(_teleFlips).sort((a,b)=>b[1]-a[1])[0];
+  const avgF = all.length?(totalFlips/all.length).toFixed(1):'--';
+  const hColor = totalFlips>all.length*10?'#ef4444':totalFlips>all.length*4?'#f59e0b':'#00ff88';
+  const recH = totalFlips>all.length*10?'↑ Raise ticks':totalFlips<all.length?'↓ Lower ticks':'✅ OK (3)';
+  document.getElementById('t-hyst').innerHTML=`
+    <div class="tele-title" style="color:#5eead4">🔄 Hysteresis Monitor</div>
+    <div class="tele-row"><span class="tk">Total Flips</span><span class="tv" style="color:${hColor}">${totalFlips}</span></div>
+    <div class="tele-row"><span class="tk">Avg/Coin</span><span class="tv" style="color:${hColor}">${avgF}</span></div>
+    <div class="tele-row"><span class="tk">Most Volatile</span><span class="tv" style="font-size:.6rem">${mfc?mfc[0].replace('USDT','')+'('+mfc[1]+')':'—'}</span></div>
+    <div class="tele-row"><span class="tk">Recommendation</span><span class="tv" style="color:${hColor}">${recH}</span></div>`;
+
+  // Flow Dominance aggregate
+  const fdVals   = all.map(d=>typeof d.flow_dominance==='number'?d.flow_dominance:50);
+  const avgFD    = (fdVals.reduce((a,b)=>a+b,0)/fdVals.length).toFixed(1);
+  const bullN    = fdVals.filter(v=>v>=65).length;
+  const bearN    = fdVals.filter(v=>v<=35).length;
+  const satN     = _fdWindow.filter(v=>v>=95||v<=5).length;
+  const satPct   = _fdWindow.length>0?((satN/_fdWindow.length)*100).toFixed(0):0;
+  const fdColor  = avgFD>=65?'#00ff88':avgFD<=35?'#ef4444':'#888';
+  const sColor   = satPct>30?'#f59e0b':'#00ff88';
+  document.getElementById('t-fd').innerHTML=`
+    <div class="tele-title" style="color:#00ff88">📊 Flow Dominance</div>
+    <div class="tele-row"><span class="tk">Avg All Coins</span><span class="tv" style="color:${fdColor}">${avgFD}% Bulls</span></div>
+    <div class="tele-row"><span class="tk">Bullish (≥65%)</span><span class="tv" style="color:#00ff88">${bullN}/${all.length}</span></div>
+    <div class="tele-row"><span class="tk">Bearish (≤35%)</span><span class="tv" style="color:#ef4444">${bearN}/${all.length}</span></div>
+    <div class="tele-row"><span class="tk">Saturation Rate</span><span class="tv" style="color:${sColor}">${satPct}% ${satPct>30?'⚠️':'✅'}</span></div>`;
+}
+
+startTelemetry();
+
+async function callGeminiPerformance() {
+  const btn = document.getElementById('gemini-btn');
+  const resDiv = document.getElementById('gemini-result');
+  if(!window.lastPerformanceData) return;
+  btn.innerHTML = '<span>⏳</span> MENGANALISA DATA...';
+  btn.style.opacity = '0.7';
+  resDiv.style.display = 'none';
+  // Enrich payload with current live telemetry state
+  const payload = Object.assign({}, window.lastPerformanceData, {
+    live_telemetry: {
+      coins_tracked: _watchSymbols.length,
+      aix_blocking_now: Object.values(_teleData).filter(d=>(d.aix||{}).fire_gate==='BLOCK').length,
+      total_verdict_flips: Object.values(_teleFlips).reduce((a,b)=>a+b,0),
+      fd_saturation_pct: _fdWindow.length>0?((_fdWindow.filter(v=>v>=95||v<=5).length/_fdWindow.length)*100).toFixed(0):0,
+      sl_wide_count: Object.values(_teleData).filter(d=>(d.sl_multiplier||1)>1.2).length
+    }
+  });
+  try {
+    const res = await fetch('/api/performance-gemini', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const result = await res.json();
+    resDiv.innerHTML = result.error ? `<span style="color:#ef4444">Error: ${result.error}</span>` : result.result;
+    resDiv.style.display = 'block';
+  } catch(e) {
+    resDiv.innerHTML = '<span style="color:#ef4444">Failed to fetch AI analysis.</span>';
+    resDiv.style.display = 'block';
+  }
+  btn.innerHTML = '<span>🔬</span> GENERATE AI DEEP DIVE (GEMINI)';
+  btn.style.opacity = '1';
+}
+
+// ── FIRE Diagnosis (merged from omni_logs) ──
+let _diagSym = null;
+
+async function loadDiagWatchlist() {
+  try {
+    const r = await fetch('/api/logs/watchlist');
+    const d = await r.json();
+    const grid = document.getElementById('diag-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    (d.symbols||[]).forEach(sym => {
+      const b = document.createElement('button');
+      b.textContent = sym.replace('USDT','');
+      b.style.cssText='padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#aaa;font-size:.65rem;cursor:pointer;transition:.2s';
+      b.onclick = () => { _diagSym=sym; document.querySelectorAll('#diag-grid button').forEach(x=>x.style.background='rgba(255,255,255,.05)'); b.style.background='rgba(0,255,136,.15)'; b.style.color='#00ff88'; runDiagnosis(sym); };
+      grid.appendChild(b);
+    });
+    if (d.symbols && d.symbols.length) { _diagSym = d.symbols[0]; grid.children[0].click(); }
+  } catch(e) {}
+}
+
+async function runDiagnosis(sym) {
+  const box = document.getElementById('diag-result');
+  if (!box) return;
+  box.innerHTML = '<span style="color:#666">Loading forensic data...</span>';
+  try {
+    const r = await fetch(`/api/logs/data?symbol=${sym}&limit=100`);
+    const data = await r.json();
+    if (data.error || !data.logs || !data.logs.length) { box.innerHTML = '<span style="color:#555">No log data for '+sym+'.</span>'; return; }
+    const chrono = [...data.logs].reverse();
+    const fireCount = chrono.filter(r=>r.is_fire).length;
+    const mode = chrono.map(r=>r.mode).find(m=>m&&m!=='null'&&m!=='undefined') || chrono[chrono.length-1].mode || '?';
+    let report = `<div style="margin-bottom:8px;font-size:.72rem"><b>Forensik: ${sym} / Mode: <span style="color:${mode==='LONG'?'#00ff88':'#ef4444'}">${mode}</span></b></div>`;
+    if (fireCount===0) {
+      let cAix=0,cMacro=0,cTension=0,cMicro=0;
+      chrono.forEach(r=>{
+        let blocked=false;
+        if(mode==='LONG'&&r.aix_phase==='DISTRIBUTION'){cAix++;blocked=true;}
+        else if(mode==='SHORT'&&r.aix_phase==='ACCUMULATION'){cAix++;blocked=true;}
+        if(!blocked){if((mode==='LONG'&&(r.srsi_3m>=90||r.srsi_5m>=90))||(mode==='SHORT'&&(r.srsi_3m<=10||r.srsi_5m<=10))){cMicro++;blocked=true;}}
+        if(!blocked){if((mode==='SHORT'&&r.srsi_1h<15)||(mode==='LONG'&&r.srsi_1h>85)){cMacro++;blocked=true;}}
+        if(!blocked) cTension++;
+      });
+      report+=`<div style="color:#f59e0b;font-size:.68rem;margin-bottom:6px">⚠️ Zero FIRE Diagnosis (${chrono.length} ticks)</div>`;
+      if(cAix>0) report+=`<div style="font-size:.68rem;color:#ccc;margin-bottom:3px">🧲 AIx Block: <b style="color:#ef4444">${cAix} ticks (${((cAix/chrono.length)*100).toFixed(0)}%)</b> — Smart Money contra-mode</div>`;
+      if(cMicro>0) report+=`<div style="font-size:.68rem;color:#ccc;margin-bottom:3px">🛡️ Micro Overheat (3m/5m): <b style="color:#ef4444">${cMicro} ticks (${((cMicro/chrono.length)*100).toFixed(0)}%)</b></div>`;
+      if(cMacro>0) report+=`<div style="font-size:.68rem;color:#ccc;margin-bottom:3px">📡 Macro SRSI Block (1H): <b style="color:#f59e0b">${cMacro} ticks (${((cMacro/chrono.length)*100).toFixed(0)}%)</b></div>`;
+      if(cTension>0) report+=`<div style="font-size:.68rem;color:#ccc;margin-bottom:3px">🌡️ Micro Block (Tension/Taker): <b>${cTension} ticks</b></div>`;
+      const verdict = cAix/chrono.length>0.5?'🔵 SMART MONEY DISTRIBUTION — AIx Sentinel blocking':cMicro/chrono.length>0.5?'🔴 MICRO OVERHEAT SHIELD ACTIVE':cMacro/chrono.length>0.8?'🟡 ENGINE PARALYZED — Macro SRSI filter dominant':'✅ Engine filtering noise normally';
+      report+=`<div style="margin-top:8px;padding:8px;background:#111827;border-left:3px solid ${cAix>cMacro?'#4ea8de':'#f59e0b'};font-size:.68rem">${verdict}</div>`;
+    } else {
+      let fireStart=null,lastFire=null,firstStandby=null;
+      chrono.forEach((r,i)=>{
+        if(r.is_fire){if(!fireStart)fireStart=r;lastFire=r;firstStandby=null;}
+        else if(lastFire&&!firstStandby) firstStandby=r;
+      });
+      report+=`<div style="font-size:.68rem;color:#00ff88;margin-bottom:6px">🔥 ${fireCount} FIRE signal(s) recorded</div>`;
+      if(firstStandby){
+        let why='Engine cut-off — cumulative threshold shift';
+        if(mode==='LONG'&&firstStandby.aix_phase==='DISTRIBUTION') why='AIx DISTRIBUTION detected — Omni blocked LONG';
+        else if(mode==='SHORT'&&firstStandby.aix_phase==='ACCUMULATION') why='AIx ACCUMULATION detected — Omni blocked SHORT';
+        else if(mode==='LONG'&&(firstStandby.srsi_3m>=90||firstStandby.srsi_5m>=90)) why='Micro Overheat Shield (3m/5m >= 90) aktif — Blokir LONG';
+        else if(mode==='SHORT'&&(firstStandby.srsi_3m<=10||firstStandby.srsi_5m<=10)) why='Micro Overheat Shield (3m/5m <= 10) aktif — Blokir SHORT';
+        else if(Math.abs((firstStandby.taker||0)-(lastFire.taker||0))>0.5) why=`Taker Ratio drop: ${lastFire.taker} → ${firstStandby.taker}`;
+        report+=`<div style="font-size:.68rem;color:#f59e0b;margin-bottom:4px">🔊 Cut-off reason:</div>`;
+        report+=`<div style="font-size:.68rem;background:#111827;padding:6px;border-radius:4px;color:#ccc;margin-bottom:8px">⇒ ${why}</div>`;
+      } else if(lastFire&&chrono[chrono.length-1].is_fire){
+        report+=`<div style="font-size:.68rem;color:#00ff88">🔥 ONGOING — FIRE still active in last tick</div>`;
+      }
+    }
+    box.innerHTML = report;
+  } catch(e) { box.innerHTML = '<span style="color:#ef4444">Error: '+e.message+'</span>'; }
+}
+
+async function callGeminiAudit() {
+  if (!_diagSym) return;
+  const btn = document.getElementById('diag-gemini-btn');
+  const out = document.getElementById('diag-gemini-out');
+  btn.textContent = '⏳ Auditing...';
+  btn.disabled = true;
+  out.style.display = 'none';
+  try {
+    const r = await fetch('/api/gemini-audit', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({symbol: _diagSym})
+    });
+    const d = await r.json();
+    out.textContent = d.error ? 'Error: '+d.error : (d.analysis||'No response');
+    out.style.display = 'block';
+  } catch(e) { out.textContent='Error: '+e.message; out.style.display='block'; }
+  btn.textContent = '🔬 UJI KELAYAKAN ENGINE';
+  btn.disabled = false;
+}
+
+document.addEventListener('DOMContentLoaded', loadDiagWatchlist);
+</script>
+
+<!-- ── FIRE Diagnosis (static, outside #app) ── -->
+<div style="margin-top:16px">
+  <button class="collapsible-btn" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('span').textContent=this.nextElementSibling.classList.contains('open')?'▲':'▼'">
+    🧬 FIRE DIAGNOSIS &amp; ENGINE AUDIT <span>▼</span>
+  </button>
+  <div class="collapsible-content" style="border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;margin-top:4px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px" id="diag-grid"></div>
+    <div id="diag-result" style="font-size:.7rem;line-height:1.6;color:#ccc;min-height:40px"></div>
+    <button id="diag-gemini-btn" onclick="callGeminiAudit()" style="margin-top:10px;width:100%;padding:8px;border-radius:8px;background:linear-gradient(135deg,#4488ff,#8844ff);color:#fff;font-weight:700;font-size:.68rem;border:none;cursor:pointer">
+      🔬 UJI KELAYAKAN ENGINE
+    </button>
+    <pre id="diag-gemini-out" style="display:none;margin-top:10px;padding:10px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.07);border-radius:8px;font-size:.65rem;line-height:1.7;color:#ccc;white-space:pre-wrap"></pre>
+  </div>
+</div>
+</div>
+</body>
+</html>

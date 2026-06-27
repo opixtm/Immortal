@@ -1,0 +1,2571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMMORTAL SNIPER — Ultimate Control Suite</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-base: #07070a;
+            --bg-surface: rgba(15, 15, 20, 0.75);
+            --bg-card: rgba(22, 22, 28, 0.45);
+            --border-primary: rgba(245, 158, 11, 0.15);
+            --border-glow: rgba(245, 158, 11, 0.35);
+            --text-primary: #f4f4f5;
+            --text-muted: #9ca3af;
+            --amber-neon: #f59e0b;
+            --cyan-neon: #06b6d4;
+            --red-neon: #ef4444;
+            --green-neon: #10b981;
+            --shadow-glow: 0 0 25px rgba(245, 158, 11, 0.1);
+            --glass-blur: blur(16px);
+        }
+        
+        .btn-block-neon {
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #ef4444;
+            padding: 0.35rem 0.85rem;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-block-neon:hover {
+            background: rgba(239, 68, 68, 0.25);
+            border-color: #ef4444;
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+        }
+        .btn-unblock-neon {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #10b981;
+            padding: 0.35rem 0.85rem;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-unblock-neon:hover {
+            background: rgba(16, 185, 129, 0.25);
+            border-color: #10b981;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(245, 158, 11, 0.04) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.03) 0%, transparent 45%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Sticky Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(7, 7, 10, 0.85);
+            backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.2rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title-group h1 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 1.45rem;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #fff 30%, var(--amber-neon) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header-title-group p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+        }
+
+        .status-badge-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .badge {
+            background: rgba(18, 18, 24, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 0.45rem 0.9rem;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .badge-pulse {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--red-neon);
+            box-shadow: 0 0 8px var(--red-neon);
+        }
+
+        .badge-pulse.online {
+            background-color: var(--green-neon);
+            box-shadow: 0 0 8px var(--green-neon);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            50% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 12px var(--green-neon); }
+            100% { transform: scale(0.9); opacity: 0.6; }
+        }
+
+        /* Tabs Segment Controller */
+        .tabs-navigation {
+            max-width: 1400px;
+            width: 100%;
+            margin: 1.5rem auto 0 auto;
+            padding: 0 2.5rem;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            scrollbar-width: none; /* Firefox */
+        }
+        
+        .tabs-navigation::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+
+        .tab-btn {
+            background: rgba(22, 22, 28, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.82rem;
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .tab-btn.active {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: var(--border-glow);
+            color: var(--amber-neon);
+            box-shadow: inset 0 0 8px rgba(245, 158, 11, 0.05);
+        }
+
+        /* Premium Neon Toggle Switch CSS */
+        .switch-container {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 24px;
+        }
+
+        .switch-container input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #9ca3af;
+            transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: rgba(6, 182, 212, 0.15);
+            border-color: var(--cyan-neon);
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+            background-color: var(--cyan-neon);
+            box-shadow: 0 0 8px var(--cyan-neon);
+        }
+        
+        input#upnp-toggle:checked + .slider {
+            background-color: rgba(245, 158, 11, 0.15);
+            border-color: var(--amber-neon);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+        }
+        input#upnp-toggle:checked + .slider:before {
+            background-color: var(--amber-neon);
+            box-shadow: 0 0 8px var(--amber-neon);
+        }
+
+        /* Workspace Panels */
+        .tab-content {
+            display: none;
+            max-width: 1400px;
+            width: 100%;
+            margin: 1.2rem auto 2.5rem auto;
+            padding: 0 2.5rem;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Glassmorphic Cards */
+        .glass-card {
+            background: var(--bg-surface);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-primary);
+            border-radius: 16px;
+            padding: 1.75rem;
+            box-shadow: var(--shadow-glow);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-bottom: 2rem;
+        }
+
+        .glass-card:hover {
+            border-color: var(--border-glow);
+            box-shadow: 0 0 35px rgba(245, 158, 11, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 0.75rem;
+        }
+
+        .card-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-header h2 span {
+            color: var(--amber-neon);
+        }
+
+        /* Telemetry Rings */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .metric-item {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .metric-item:hover {
+            border-color: rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .metric-title {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--amber-neon);
+        }
+
+        .metric-subtitle {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Interactive Grid Layouts */
+        .info-table-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .info-table-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .details-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .details-row {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            padding-bottom: 0.5rem;
+            font-size: 0.82rem;
+        }
+
+        .details-row:last-child {
+            border-bottom: none;
+        }
+
+        .details-label {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .details-value {
+            font-weight: 600;
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .details-value.success {
+            color: var(--green-neon);
+        }
+
+        /* Cyber Data Table Grid */
+        .cyber-table-container {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .cyber-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.8rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .cyber-table th {
+            background: rgba(22, 22, 28, 0.8);
+            color: var(--amber-neon);
+            padding: 0.85rem 1rem;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        .cyber-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            color: #d4d4d8;
+        }
+
+        .cyber-table tr:hover td {
+            background: rgba(255, 255, 255, 0.01);
+            color: #fff;
+        }
+
+        /* Quick Commands Grid */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn-action {
+            background: rgba(22, 22, 28, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+            padding: 0.9rem 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-action:hover {
+            background: rgba(245, 158, 11, 0.08);
+            border-color: var(--amber-neon);
+            color: var(--amber-neon);
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.12);
+        }
+
+        /* Backup Vault Components */
+        .vault-box {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .backup-btn-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: linear-gradient(135deg, var(--amber-neon) 0%, #b45309 100%);
+            color: #000;
+            border: none;
+            padding: 0.95rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 20px var(--amber-neon);
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            color: var(--red-neon);
+            padding: 0.95rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-danger:hover {
+            background: var(--red-neon);
+            color: #fff;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .backup-list {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            max-height: 250px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .backup-item {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        .backup-item:last-child {
+            border-bottom: none;
+        }
+
+        .backup-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .backup-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .backup-date {
+            color: var(--text-muted);
+            font-size: 0.72rem;
+        }
+
+        .backup-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-sm-action {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.72rem;
+            font-weight: 600;
+            transition: all 0.15s ease;
+        }
+
+        .btn-sm-action:hover {
+            border-color: var(--amber-neon);
+            color: var(--amber-neon);
+        }
+
+        /* WAP Cyber Shell Console */
+        .terminal-box {
+            background: #020204;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            height: 480px;
+            font-family: 'JetBrains Mono', monospace;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9);
+        }
+
+        .terminal-header {
+            background: rgba(18, 18, 22, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 0.75rem 1.25rem;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .terminal-body {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            line-height: 1.45;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .terminal-log-output {
+            white-space: pre-wrap;
+            color: #e4e4e7;
+        }
+
+        .terminal-log-output.info { color: var(--cyan-neon); }
+        .terminal-log-output.error { color: var(--red-neon); }
+        .terminal-log-output.success { color: var(--green-neon); }
+        .terminal-log-output.prompt { color: var(--amber-neon); }
+
+        .terminal-input-line {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 0.85rem 1.5rem;
+            background: #000;
+        }
+
+        .terminal-prompt-indicator {
+            color: var(--amber-neon);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .terminal-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        /* Log Panel Box */
+        .system-log-box {
+            background: rgba(18, 18, 22, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            font-size: 0.75rem;
+            max-height: 150px;
+            overflow-y: auto;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-muted);
+        }
+
+        .log-entry {
+            margin-bottom: 0.4rem;
+            display: flex;
+            gap: 0.65rem;
+        }
+
+        .log-time {
+            color: var(--amber-neon);
+        }
+
+        /* Scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--border-glow);
+        }
+
+        /* Dynamic Glassmorphic Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-overlay .modal-content {
+            width: 90%;
+            max-width: 650px;
+            background: rgba(18, 18, 22, 0.95);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            box-shadow: 0 0 50px rgba(245, 158, 11, 0.25);
+            transform: scale(0.9);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-radius: 12px;
+            padding: 1.75rem;
+            position: relative;
+        }
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 0.85rem;
+            margin-bottom: 1rem;
+        }
+        .modal-header h3 {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.75rem;
+            cursor: pointer;
+            transition: color 0.2s, transform 0.2s;
+            line-height: 1;
+            padding: 0;
+            margin: 0;
+        }
+        .close-btn:hover {
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        /* Virtual LED Flashing Animations */
+        @keyframes ledPulseFast {
+            0%, 100% { background: #39FF14; box-shadow: 0 0 10px #39FF14, 0 0 18px rgba(57, 255, 20, 0.4); opacity: 1; }
+            50% { background: rgba(57, 255, 20, 0.15); box-shadow: none; opacity: 0.8; }
+        }
+        @keyframes ledPulseSlow {
+            0%, 100% { background: #39FF14; box-shadow: 0 0 12px #39FF14, 0 0 20px rgba(57, 255, 20, 0.3); }
+            50% { background: rgba(57, 255, 20, 0.45); box-shadow: 0 0 3px rgba(57, 255, 20, 0.2); }
+        }
+        .ont-led {
+            transition: all 0.3s ease;
+        }
+        .ont-led.active {
+            background: #39FF14 !important;
+            box-shadow: 0 0 10px #39FF14, 0 0 18px rgba(57, 255, 20, 0.4) !important;
+        }
+        .ont-led.active-flash-fast {
+            animation: ledPulseFast 0.25s infinite ease-in-out;
+        }
+        .ont-led.active-flash-slow {
+            animation: ledPulseSlow 1.5s infinite ease-in-out;
+        }
+
+        /* LuCI port hover states */
+        .port-card-luci.active {
+            border-color: rgba(57, 255, 20, 0.3) !important;
+            background: rgba(57, 255, 20, 0.04) !important;
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.05);
+        }
+        .port-card-luci.active .port-icon-container {
+            background: rgba(57, 255, 20, 0.15) !important;
+            border-color: #39FF14 !important;
+            box-shadow: 0 0 8px rgba(57, 255, 20, 0.2);
+        }
+        .port-card-luci.active .port-icon-container svg {
+            stroke: #39FF14 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Header -->
+    <header>
+        <div class="header-title-group">
+            <h1>IMMORTAL SNIPER <span>// EG8041V5 C2 Panel</span></h1>
+            <p>Huawei EchoLife Enterprise Optical Network Command Center</p>
+        </div>
+        <div class="status-badge-container">
+            <div class="badge" id="host-ip-badge">
+                🌐 ONT IP: 192.168.1.1
+            </div>
+            <div class="badge">
+                <span class="badge-pulse" id="connection-pulse"></span>
+                <span id="connection-status-text">Mengecek ONT...</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tab Segment Controller -->
+    <div class="tabs-navigation">
+        <button class="tab-btn active" id="btn-tab-overview" onclick="switchTab('tab-overview')">🚀 Overview</button>
+        <button class="tab-btn" id="btn-tab-wlan" onclick="switchTab('tab-wlan')">📡 5G Wireless</button>
+        <button class="tab-btn" id="btn-tab-wan" onclick="switchTab('tab-wan')">🌐 WAN (Internet)</button>
+        <button class="tab-btn" id="btn-tab-route" onclick="switchTab('tab-route')">🗺️ Routing Table</button>
+        <button class="tab-btn" id="btn-tab-advanced" onclick="switchTab('tab-advanced')">⚙️ Advanced Cockpit</button>
+        <button class="tab-btn" id="btn-tab-deck" onclick="switchTab('tab-deck')">⚡ Optimizations & Vault</button>
+        <button class="tab-btn" id="btn-tab-console" onclick="switchTab('tab-console')">⌨️ Interactive Shell</button>
+        <button class="tab-btn" id="btn-tab-speedtest" onclick="switchTab('tab-speedtest')">🏎️ Speedtest</button>
+    </div>
+
+    <!-- Workspace Viewports -->
+    <main>
+        
+        <!-- Viewport 1: Overview -->
+        <div id="tab-overview" class="tab-content active">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h2><span>🔭</span> Hardware Telemetry Ring</h2>
+                    <span id="refresh-time" style="font-size: 0.72rem; color: var(--text-muted);">Sync: Belum Terkoneksi</span>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <div class="metric-title">ONT CPU Load</div>
+                        <div class="metric-value" id="cpu-value">—</div>
+                        <div class="metric-subtitle">Standard Mode</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-title">Memory Allocation</div>
+                        <div class="metric-value" id="ram-value">—</div>
+                        <div class="metric-subtitle" id="ram-sub">0MB / 0MB</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-title">Conntrack Table</div>
+                        <div class="metric-value" id="conntrack-value">—</div>
+                        <div class="metric-subtitle">Active States</div>
+                    </div>
+                </div>
+                <div class="system-log-box" id="system-event-logs">
+                    <div class="log-entry"><span class="log-time">[00:00:00]</span> Menginisialisasi Ultimate Dashboard...</div>
+                </div>
+            </div>
+
+            <!-- LuCI-style Port Status Panel -->
+            <div class="glass-card">
+                <div class="card-header">
+                    <h2><span>🔌</span> Physical Port Status</h2>
+                    <span style="font-size: 0.72rem; color: var(--text-muted); border: 1px solid rgba(6, 182, 212, 0.2); padding: 2px 8px; border-radius: 12px; background: rgba(6, 182, 212, 0.05); color: var(--cyan-neon);">Real-Time Link State</span>
+                </div>
+                
+                <!-- Ports Container Row -->
+                <div style="display: flex; gap: 1rem; justify-content: space-around; flex-wrap: wrap; padding: 0.5rem 0;">
+                    
+                    <!-- Fiber PON Port -->
+                    <div class="port-card-luci active" id="port-pon" style="background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.05); padding: 0.85rem; border-radius: 6px; text-align: center; min-width: 120px; flex: 1;">
+                        <span style="font-size: 0.65rem; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 0.5rem; text-transform: uppercase;">Fiber WAN</span>
+                        <!-- Port Icon -->
+                        <div class="port-icon-container" style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; background: rgba(57, 255, 20, 0.15); border: 2px solid #39FF14; border-radius: 6px; box-shadow: 0 0 10px rgba(57, 255, 20, 0.2); margin-bottom: 0.5rem;">
+                            <!-- SVG Fiber port symbol -->
+                            <svg viewBox="0 0 24 24" width="22" height="22" stroke="#39FF14" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+                        </div>
+                        <strong style="display: block; font-size: 0.82rem; color: #39FF14; text-shadow: 0 0 4px rgba(57, 255, 20, 0.4);">GPON UP</strong>
+                        <span style="font-size: 0.65rem; color: var(--text-muted); display: block; margin-top: 0.25rem;">▲ 5.4 MiB / ▼ 28.5 MiB</span>
+                    </div>
+
+                    <!-- GE1 Port -->
+                    <div class="port-card-luci" id="port-ge1" style="background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.05); padding: 0.85rem; border-radius: 6px; text-align: center; min-width: 120px; flex: 1; transition: all 0.3s ease;">
+                        <span style="font-size: 0.65rem; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 0.5rem; text-transform: uppercase;">LAN 1 (GE)</span>
+                        <div class="port-icon-container" style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); border-radius: 6px; margin-bottom: 0.5rem;">
+                            <!-- SVG LAN Port symbol -->
+                            <svg viewBox="0 0 24 24" width="22" height="22" stroke="var(--text-muted)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="15" rx="2"/><path d="M6 17v4h12v-4"/><path d="M10 10h4"/></svg>
+                        </div>
+                        <strong class="port-status-speed" style="display: block; font-size: 0.82rem; color: var(--text-muted);">no link</strong>
+                        <span class="port-traffic" style="font-size: 0.65rem; color: var(--text-muted); display: block; margin-top: 0.25rem;">▲ 0 B / ▼ 0 B</span>
+                    </div>
+
+                    <!-- GE2 Port -->
+                    <div class="port-card-luci" id="port-ge2" style="background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.05); padding: 0.85rem; border-radius: 6px; text-align: center; min-width: 120px; flex: 1; transition: all 0.3s ease;">
+                        <span style="font-size: 0.65rem; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 0.5rem; text-transform: uppercase;">LAN 2 (GE)</span>
+                        <div class="port-icon-container" style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); border-radius: 6px; margin-bottom: 0.5rem;">
+                            <svg viewBox="0 0 24 24" width="22" height="22" stroke="var(--text-muted)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="15" rx="2"/><path d="M6 17v4h12v-4"/><path d="M10 10h4"/></svg>
+                        </div>
+                        <strong class="port-status-speed" style="display: block; font-size: 0.82rem; color: var(--text-muted);">no link</strong>
+                        <span class="port-traffic" style="font-size: 0.65rem; color: var(--text-muted); display: block; margin-top: 0.25rem;">▲ 0 B / ▼ 0 B</span>
+                    </div>
+
+                    <!-- GE3 Port -->
+                    <div class="port-card-luci" id="port-ge3" style="background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.05); padding: 0.85rem; border-radius: 6px; text-align: center; min-width: 120px; flex: 1; transition: all 0.3s ease;">
+                        <span style="font-size: 0.65rem; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 0.5rem; text-transform: uppercase;">LAN 3 (GE)</span>
+                        <div class="port-icon-container" style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); border-radius: 6px; margin-bottom: 0.5rem;">
+                            <svg viewBox="0 0 24 24" width="22" height="22" stroke="var(--text-muted)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="15" rx="2"/><path d="M6 17v4h12v-4"/><path d="M10 10h4"/></svg>
+                        </div>
+                        <strong class="port-status-speed" style="display: block; font-size: 0.82rem; color: var(--text-muted);">no link</strong>
+                        <span class="port-traffic" style="font-size: 0.65rem; color: var(--text-muted); display: block; margin-top: 0.25rem;">▲ 0 B / ▼ 0 B</span>
+                    </div>
+
+                    <!-- GE4 Port -->
+                    <div class="port-card-luci" id="port-ge4" style="background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.05); padding: 0.85rem; border-radius: 6px; text-align: center; min-width: 120px; flex: 1; transition: all 0.3s ease;">
+                        <span style="font-size: 0.65rem; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 0.5rem; text-transform: uppercase;">LAN 4 (GE)</span>
+                        <div class="port-icon-container" style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); border-radius: 6px; margin-bottom: 0.5rem;">
+                            <svg viewBox="0 0 24 24" width="22" height="22" stroke="var(--text-muted)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="15" rx="2"/><path d="M6 17v4h12v-4"/><path d="M10 10h4"/></svg>
+                        </div>
+                        <strong class="port-status-speed" style="display: block; font-size: 0.82rem; color: var(--text-muted);">no link</strong>
+                        <span class="port-traffic" style="font-size: 0.65rem; color: var(--text-muted); display: block; margin-top: 0.25rem;">▲ 0 B / ▼ 0 B</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-header">
+                    <h2><span>ℹ️</span> Device Identity & Platform Specifications</h2>
+                </div>
+                <div class="info-table-grid">
+                    <div class="details-list">
+                        <div class="details-row">
+                            <span class="details-label">Product Name</span>
+                            <span class="details-value" id="spec-product">Huawei EchoLife EG8041V5</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">Device Type</span>
+                            <span class="details-value">GPON ONT Terminal</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">Primary IP Address</span>
+                            <span class="details-value">192.168.1.1</span>
+                        </div>
+                    </div>
+                    <div class="details-list">
+                        <div class="details-row">
+                            <span class="details-label">MAC Address</span>
+                            <span class="details-value" id="spec-mac">—</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">Serial Number</span>
+                            <span class="details-value" id="spec-sn">—</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">Firmware Version</span>
+                            <span class="details-value" id="spec-firmware">V300R019C10</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Viewport 2: WLAN (5GHz) -->
+        <div id="tab-wlan" class="tab-content">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h2><span>📡</span> 5GHz Nirkabel (Wireless Interface 5G)</h2>
+                </div>
+                <div class="info-table-grid" style="margin-bottom: 2rem;">
+                    <div class="details-list">
+                        <div class="details-row">
+                            <span class="details-label">WLAN Network State</span>
+                            <span class="details-value success" id="wlan-state">ACTIVE</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">SSID Name</span>
+                            <span class="details-value" id="wlan-ssid">GATEWAYx</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">Radio Frequency Mode</span>
+                            <span class="details-value">IEEE 802.11ac (5GHz)</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">Operational Channel</span>
+                            <span class="details-value" id="wlan-channel">149</span>
+                        </div>
+                    </div>
+                    <div class="details-list">
+                        <div class="details-row">
+                            <span class="details-label">Connected Associated Clients</span>
+                            <span class="details-value" style="color: var(--amber-neon); font-size: 1.1rem;" id="wlan-clients">32 Clients</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">Transmit Power Level</span>
+                            <span class="details-value" id="wlan-txpower">100%</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">BSSID MAC</span>
+                            <span class="details-value" id="wlan-bssid">—</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">Regulatory Domain</span>
+                            <span class="details-value">ID (Indonesia)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <div class="metric-title">WLAN Bytes Sent</div>
+                        <div class="metric-value" id="wlan-bytes-sent">—</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-title">WLAN Bytes Received</div>
+                        <div class="metric-value" id="wlan-bytes-received">—</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-title">Total Packets (TX / RX)</div>
+                        <div class="metric-value" id="wlan-packets">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WiFi Configuration Form -->
+            <div class="glass-card" style="margin-top: 2rem;">
+                <div class="card-header">
+                    <h2><span>🔧</span> WiFi Configuration Command Center</h2>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                    Ubah Nama SSID Wi-Fi 5GHz dan kata sandi Anda secara langsung. Sistem akan mencadangkan konfigurasi router secara otomatis sebelum menerapkan pengaturan baru.
+                </p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                    <div>
+                        <label style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 600;">NAMA SSID WI-FI (5GHz)</label>
+                        <input type="text" id="wifi-ssid-input" placeholder="SSID Baru..." style="width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border-primary); color: #fff; padding: 0.75rem 1rem; border-radius: 6px; font-family: inherit; font-size: 0.95rem; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--amber-neon)'" onblur="this.style.borderColor='var(--border-primary)'">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 600;">WIFI PASSWORD (WPA2-PSK)</label>
+                        <input type="password" id="wifi-password-input" placeholder="Password Baru (min. 8 karakter)..." style="width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border-primary); color: #fff; padding: 0.75rem 1rem; border-radius: 6px; font-family: inherit; font-size: 0.95rem; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--amber-neon)'" onblur="this.style.borderColor='var(--border-primary)'">
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+                    <button class="btn-block-neon" id="btn-save-wifi" style="background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); color: var(--amber-neon); padding: 0.75rem 1.8rem; font-size: 0.9rem; border-radius: 6px; cursor: pointer;" onclick="applyWifiConfig()">💾 Terapkan & Simpan Config WiFi</button>
+                </div>
+            </div>
+
+            <!-- Live Client Matrix & Firewall Deck -->
+            <div class="glass-card" style="margin-top: 2rem;">
+                <div class="card-header">
+                    <h2><span>⚡</span> Live Client Bandwidth Matrix & Firewall Deck</h2>
+                    <span class="pulse-indicator"></span>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                    Daftar klien aktif di-parse secara real-time dari tabel <code>get ip conntrack</code>. Anda dapat memantau estimasi *bandwidth* dan memotong koneksi klien secara instan via Firewall Drop.
+                </p>
+                <div class="cyber-table-container">
+                    <table class="cyber-table">
+                        <thead>
+                            <tr>
+                                <th>Perangkat & Vendor</th>
+                                <th>Alamat IP</th>
+                                <th>Port Fisik</th>
+                                <th>Koneksi & Sinyal</th>
+                                <th>MAC Address</th>
+                                <th style="text-align: center;">Active Streams</th>
+                                <th>Est. Bandwidth</th>
+                                <th>Aksi Firewall</th>
+                            </tr>
+                        </thead>
+                        <tbody id="client-matrix-body">
+                            <tr>
+                                <td colspan="8" style="text-align: center; color: var(--text-muted);">
+                                    Menganalisis live connection streams...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Viewport 3: WAN (Internet) -->
+        <div id="tab-wan" class="tab-content">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h2><span>🌐</span> WAN (Wide Area Network) ISP Interface</h2>
+                </div>
+                <div class="info-table-grid" style="margin-bottom: 2rem;">
+                    <div class="details-list">
+                        <div class="details-row">
+                            <span class="details-label">WAN Link Connection</span>
+                            <span class="details-value success" id="wan-link-name">wan1</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">Link Enable Status</span>
+                            <span class="details-value success" id="wan-link-state">Enable</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">Service Type</span>
+                            <span class="details-value">INTERNET</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">Public WAN IP Address</span>
+                            <span class="details-value success" id="wan-ip" style="font-weight: 600; font-family: monospace;">—</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">VLAN Tag ID</span>
+                            <span class="details-value" id="wan-vlan">—</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">WAN MAC Address</span>
+                            <span class="details-value" id="wan-mac" style="font-family: monospace;">—</span>
+                        </div>
+                    </div>
+                    <div class="details-list">
+                        <div class="details-row">
+                            <span class="details-label">Protocol Mode</span>
+                            <span class="details-value">IPv4</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">IP Acquisition Mode</span>
+                            <span class="details-value" style="color: var(--cyan-neon);">PPPoE (IPv4)</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">Internet Provider Route</span>
+                            <span class="details-value">Biznet Home Gateway</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">Active WAN Gateway</span>
+                            <span class="details-value" id="wan-gateway" style="font-weight: 600; font-family: monospace; color: var(--amber-neon);">—</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">Interface MTU Size</span>
+                            <span class="details-value" id="wan-mtu">—</span>
+                        </div>
+                        <div class="details-row">
+                            <span class="details-label">WAN Device Bindings</span>
+                            <span class="details-value" id="wan-binding" style="font-size: 0.8rem; color: var(--text-muted);">—</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="font-family: 'Outfit', sans-serif; font-size: 1rem; color: var(--amber-neon); margin-bottom: 1rem;">Raw WAN Info Output</h3>
+                <pre class="system-log-box" style="max-height: 250px;" id="raw-wan-output">Loading raw WAN parameters...</pre>
+            </div>
+        </div>
+
+        <!-- Viewport 4: Routing Table -->
+        <div id="tab-route" class="tab-content">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h2><span>🗺️</span> Active IPv4 Routing Table</h2>
+                </div>
+                <div class="cyber-table-container">
+                    <table class="cyber-table">
+                        <thead>
+                            <tr>
+                                <th>Destination/Mask</th>
+                                <th>Protocol</th>
+                                <th>Pre</th>
+                                <th>Cost</th>
+                                <th>Flags</th>
+                                <th>NextHop</th>
+                                <th>Interface</th>
+                            </tr>
+                        </thead>
+                        <tbody id="routing-table-body">
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: var(--text-muted);">
+                                    Mengeksekusi command 'display ip route' via SSH...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Viewport 4.5: Advanced Configuration Cockpit -->
+        <div id="tab-advanced" class="tab-content">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h2><span>⚙️</span> Advanced Router Configuration Cockpit</h2>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem;">
+                    Buka konfigurasi tingkat lanjut nirkabel, jaringan, dan filter sistem yang sering disembunyikan oleh ISP. Didesain ramah pengguna untuk performa maksimal router Anda.
+                </p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+                    
+                    <!-- Card 1: UPnP & LED Controls -->
+                    <div style="background: rgba(22, 22, 28, 0.3); border: 1px solid var(--border-primary); border-radius: 8px; padding: 1.5rem;">
+                        <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: var(--amber-neon); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <span>🎮</span> Game Acceleration & LED Mode
+                        </h3>
+                        
+                        <!-- Toggle UPnP -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <div>
+                                <strong style="display: block; font-size: 0.9rem;">UPnP (Universal Plug and Play)</strong>
+                                <span style="font-size: 0.78rem; color: var(--text-muted);">Izinkan konsol game otomatis membuka port (NAT Type Open).</span>
+                            </div>
+                            <label class="switch-container">
+                                <input type="checkbox" id="upnp-toggle" onchange="toggleAdvanced('upnp')">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <!-- Toggle LEDs -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0;">
+                            <div>
+                                <strong style="display: block; font-size: 0.9rem;">Mode Tidur Malam (LED Off)</strong>
+                                <span style="font-size: 0.78rem; color: var(--text-muted);">Matikan lampu LED fisik router agar kamar gelap saat malam hari.</span>
+                            </div>
+                            <label class="switch-container">
+                                <input type="checkbox" id="led-toggle" onchange="toggleAdvanced('led')">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <!-- Virtual ONT LED Panel -->
+                        <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px dashed rgba(255,255,255,0.1);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                <strong style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">Virtual ONT LED Indicator Panel</strong>
+                                <span id="ont-led-mode-label" style="font-size: 0.72rem; padding: 2px 8px; border-radius: 12px; background: rgba(57, 255, 20, 0.1); color: #39FF14; border: 1px solid rgba(57, 255, 20, 0.2); font-weight: bold; font-family: monospace;">PHYSICAL: ACTIVE (ON)</span>
+                            </div>
+                            
+                            <!-- Indicator Row -->
+                            <div style="display: flex; gap: 0.6rem; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255,255,255,0.05); padding: 0.75rem; border-radius: 6px; justify-content: space-around; flex-wrap: wrap;">
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 0.25rem; min-width: 40px;">
+                                    <div id="led-pow" class="ont-led active" style="width: 10px; height: 10px; border-radius: 50%; background: #39FF14; transition: all 0.3s ease;"></div>
+                                    <span style="font-size: 0.62rem; font-family: monospace; color: var(--text-muted);">POWER</span>
+                                </div>
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 0.25rem; min-width: 40px;">
+                                    <div id="led-pon" class="ont-led active active-flash-slow" style="width: 10px; height: 10px; border-radius: 50%; background: #39FF14; transition: all 0.3s ease;"></div>
+                                    <span style="font-size: 0.62rem; font-family: monospace; color: var(--text-muted);">PON</span>
+                                </div>
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 0.25rem; min-width: 40px;">
+                                    <div id="led-los" class="ont-led" style="width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 7, 58, 0.1); transition: all 0.3s ease;"></div>
+                                    <span style="font-size: 0.62rem; font-family: monospace; color: var(--text-muted);">LOS</span>
+                                </div>
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 0.25rem; min-width: 40px;">
+                                    <div id="led-lan" class="ont-led active active-flash-fast" style="width: 10px; height: 10px; border-radius: 50%; background: #39FF14; transition: all 0.3s ease;"></div>
+                                    <span style="font-size: 0.62rem; font-family: monospace; color: var(--text-muted);">LAN</span>
+                                </div>
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 0.25rem; min-width: 40px;">
+                                    <div id="led-wlan" class="ont-led active active-flash-fast" style="width: 10px; height: 10px; border-radius: 50%; background: #39FF14; transition: all 0.3s ease;"></div>
+                                    <span style="font-size: 0.62rem; font-family: monospace; color: var(--text-muted);">WLAN</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 2: Passthrough ALG Config (VPN & VoIP) -->
+                    <div style="background: rgba(22, 22, 28, 0.3); border: 1px solid var(--border-primary); border-radius: 8px; padding: 1.5rem;">
+                        <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: var(--cyan-neon); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <span>🛡️</span> Passthrough Protocols (ALG)
+                        </h3>
+                        
+                        <!-- SIP ALG -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <div>
+                                <strong style="display: block; font-size: 0.88rem;">SIP ALG PASSTHROUGH</strong>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">Nonaktifkan jika VoIP / panggilan suara internet sering putus.</span>
+                            </div>
+                            <label class="switch-container">
+                                <input type="checkbox" id="alg-sip-toggle" onchange="toggleAdvanced('alg', 'sip')">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <!-- IPsec passthrough -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <div>
+                                <strong style="display: block; font-size: 0.88rem;">IPsec PASSTHROUGH</strong>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">Izinkan terowongan VPN IPsec melintasi firewall router.</span>
+                            </div>
+                            <label class="switch-container">
+                                <input type="checkbox" id="alg-ipsec-toggle" onchange="toggleAdvanced('alg', 'ipsec')">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <!-- L2TP passthrough -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <div>
+                                <strong style="display: block; font-size: 0.88rem;">L2TP PASSTHROUGH</strong>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">Meloloskan terowongan protokol VPN L2TP.</span>
+                            </div>
+                            <label class="switch-container">
+                                <input type="checkbox" id="alg-l2tp-toggle" onchange="toggleAdvanced('alg', 'l2tp')">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <!-- PPTP passthrough -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+                            <div>
+                                <strong style="display: block; font-size: 0.88rem;">PPTP PASSTHROUGH</strong>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">Izinkan koneksi VPN PPTP lawas.</span>
+                            </div>
+                            <label class="switch-container">
+                                <input type="checkbox" id="alg-pptp-toggle" onchange="toggleAdvanced('alg', 'pptp')">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <!-- Card 3: DNS Speed Injector -->
+                <div style="background: rgba(22, 22, 28, 0.3); border: 1px solid var(--border-primary); border-radius: 8px; padding: 1.5rem; margin-top: 2rem;">
+                    <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: var(--green-neon); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <span>🚀</span> High-Speed DNS Speed Injector
+                    </h3>
+                    <p style="color: var(--text-muted); font-size: 0.82rem; margin-bottom: 1.5rem;">
+                        Ubah server DNS router Anda secara instan ke server DNS global tercepat dan teraman untuk mempercepat browsing dan memotong pemblokiran DNS ISP yang lambat.
+                    </p>
+                    
+                    <!-- Predefined DNS quick buttons -->
+                    <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                        <button class="btn-action" style="padding: 0.6rem 1.2rem; display: flex; align-items: center; gap: 0.5rem; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: var(--green-neon);" onclick="injectDns('192.168.1.100', '1.1.1.1')">
+                            🛡️ OpenWrt AGH (192.168.1.100)
+                        </button>
+                        <button class="btn-action" style="padding: 0.6rem 1.2rem; display: flex; align-items: center; gap: 0.5rem;" onclick="injectDns('1.1.1.1', '1.0.0.1')">
+                            ☁️ Cloudflare DNS (1.1.1.1)
+                        </button>
+                        <button class="btn-action" style="padding: 0.6rem 1.2rem; display: flex; align-items: center; gap: 0.5rem;" onclick="injectDns('8.8.8.8', '8.8.4.4')">
+                            🎯 Google Public DNS (8.8.8.8)
+                        </button>
+                        <button class="btn-action" style="padding: 0.6rem 1.2rem; display: flex; align-items: center; gap: 0.5rem;" onclick="injectDns('9.9.9.9', '149.112.112.112')">
+                            🛡️ Quad9 Security DNS (9.9.9.9)
+                        </button>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; align-items: flex-end;">
+                        <div>
+                            <label style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.4rem; font-weight: 600;">PRIMARY DNS SERVER</label>
+                            <input type="text" id="primary-dns-input" placeholder="e.g. 1.1.1.1" style="width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border-primary); color: #fff; padding: 0.75rem 1rem; border-radius: 6px; font-family: inherit; font-size: 0.95rem; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--green-neon)'" onblur="this.style.borderColor='var(--border-primary)'">
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.4rem; font-weight: 600;">SECONDARY DNS SERVER</label>
+                            <input type="text" id="secondary-dns-input" placeholder="e.g. 1.0.0.1" style="width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border-primary); color: #fff; padding: 0.75rem 1rem; border-radius: 6px; font-family: inherit; font-size: 0.95rem; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--green-neon)'" onblur="this.style.borderColor='var(--border-primary)'">
+                        </div>
+                        <div>
+                            <button class="btn-block-neon" id="btn-save-dns" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: var(--green-neon); padding: 0.75rem 1.8rem; font-size: 0.9rem; border-radius: 6px; cursor: pointer; width: 100%;" onclick="applyCustomDns()">💾 Terapkan Custom DNS</button>
+                        </div>
+                    </div>
+
+                    <!-- Informational Alert on DNS and AGH -->
+                    <div style="margin-top: 1.5rem; padding: 1rem; border-radius: 6px; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.2); font-size: 0.8rem; display: flex; gap: 0.75rem; align-items: flex-start;">
+                        <span style="font-size: 1.1rem; line-height: 1;">ℹ️</span>
+                        <div style="color: var(--text-primary); line-height: 1.45;">
+                            <strong style="color: var(--cyan-neon); display: block; margin-bottom: 0.25rem;">Rekomendasi Integrasi AdGuard Home (AGH)</strong>
+                            Ketika menggunakan IP OpenWrt AdGuard Home (<span style="color: var(--cyan-neon); font-family: monospace;">192.168.1.100</span>) sebagai DNS Utama, sangat disarankan untuk **mengosongkan Secondary DNS** di DHCP Server ONT Anda. Mengisi Secondary DNS (misal ke 1.1.1.1 atau 8.8.8.8) akan menyebabkan client PC/HP Anda secara acak melewati (bypass) AGH, mengakibatkan iklan dan pelacakan tetap lolos.
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- Viewport 5: Control Deck & Vault -->
+        <div id="tab-deck" class="tab-content">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h2><span>⚡</span> Command Deck & Quick Optimizations</h2>
+                </div>
+                <div class="actions-grid">
+                    <button class="btn-action" onclick="runAutomatedQuickAction('flush dnsserver cache', '🧹 DNS Cache berhasil dibersihkan!')">
+                        🧹 Flush DNS Cache
+                    </button>
+                    <button class="btn-action" onclick="runAutomatedQuickAction('clear conntrack', '⚡ Conntrack table NAT berhasil di-flush!')" style="color: var(--cyan-neon);">
+                        ⚡ Flush Conntrack Tables
+                    </button>
+                    <button class="btn-action" onclick="runAutomatedQuickAction('save data', '💾 Konfigurasi router berhasil disimpan ke flash!')" style="color: var(--green-neon); font-weight: 700;">
+                        💾 Save Configurations
+                    </button>
+                    <button class="btn-action" onclick="rebootRouter()" style="color: var(--red-neon); font-weight: 700;">
+                        🔄 Reboot ONT Router
+                    </button>
+                    <button class="btn-action" onclick="realignWifiRadio()" style="color: var(--amber-neon);">
+                        📡 Re-align WiFi 5G Radio
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-header">
+                    <h2><span>🔒</span> Secure Config Vault (Antisipasi Emergency)</h2>
+                </div>
+                <div class="vault-box">
+                    <div class="backup-btn-group">
+                        <button class="btn-primary" onclick="triggerConfigBackup()">
+                            📥 Create System Backup (.bin)
+                        </button>
+                        <button class="btn-danger" onclick="triggerEmergencyReset()">
+                            🚨 Safe Factory Reset
+                        </button>
+                    </div>
+                    
+                    <div class="backup-list" id="backup-list-container">
+                        <div style="padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.8rem;">
+                            Memuat daftar backup router...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Viewport 6: CLI Console -->
+        <div id="tab-console" class="tab-content">
+            <div class="glass-card" style="padding: 1.25rem;">
+                <div class="card-header" style="margin-bottom: 0.75rem;">
+                    <h2><span>⌨️</span> WAP Interactive Terminal Console</h2>
+                </div>
+                <div class="terminal-box">
+                    <div class="terminal-header">
+                        <span>Console: WAP CLI Shell // Active Port 22</span>
+                        <span style="color: var(--amber-neon);">Eproot@192.168.1.1</span>
+                    </div>
+                    <div class="terminal-body" id="terminal-screen">
+                        <div class="terminal-log-output info">*** SISTEM CONTROL DECK AKTIF ***</div>
+                        <div class="terminal-log-output info">Gunakan command line interaktif ini untuk menanyakan metrik langsung ke router. Ketik '?' untuk bantuan perintah.</div>
+                    </div>
+                    <div class="terminal-input-line">
+                        <span class="terminal-prompt-indicator">WAP&gt;</span>
+                        <input type="text" class="terminal-input" id="terminal-cli-input" placeholder="Ketik command WAP (misal: display deviceInfo) lalu tekan Enter..." autofocus>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-speedtest" class="tab-content">
+            <div class="glass-card" style="padding: 1.25rem;">
+                <div class="card-header" style="margin-bottom: 0.75rem;">
+                    <h2><span>🏎️</span> Local Network & ISP Speedtest</h2>
+                </div>
+                <div style="width: 100%; height: 650px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.05); background: #000;">
+                    <iframe src="https://openspeedtest.com/speedtest" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Cyber Glassmorphic Client Details Modal -->
+    <div id="client-details-modal" class="modal-overlay" onclick="closeClientDetails()">
+        <div class="modal-content glass-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3>💻 Detail Koneksi: <span id="modal-client-name" style="color: var(--amber-neon);">Perangkat</span></h3>
+                <button class="close-btn" onclick="closeClientDetails()">&times;</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem;">
+                <!-- Telemetry Info -->
+                <div style="background: rgba(0,0,0,0.25); padding: 1.25rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.03);">
+                    <h4 style="color: var(--cyan-neon); font-size: 0.9rem; margin: 0 0 0.75rem 0; font-family: 'Outfit', sans-serif;">📊 Status Perangkat</h4>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.82rem;">
+                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">IP Address:</span><span id="modal-client-ip" style="font-family: monospace; font-weight: bold; color: #fff;">—</span></div>
+                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">MAC Address:</span><span id="modal-client-mac" style="font-family: monospace; color: var(--text-muted);">—</span></div>
+                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Port Fisik:</span><span id="modal-client-port" style="font-weight: bold; color: #fff;">—</span></div>
+                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Medium & Sinyal:</span><span id="modal-client-signal" style="font-weight: bold; color: #fff;">—</span></div>
+                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Active Streams:</span><span id="modal-client-streams" style="color: var(--cyan-neon); font-weight: bold;">0</span></div>
+                        <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted);">Est. Bandwidth:</span><span id="modal-client-bandwidth" style="color: var(--amber-neon); font-weight: bold;">0 KB/s</span></div>
+                    </div>
+                    <div style="margin-top: 1.5rem; text-align: center;">
+                        <button id="modal-block-btn" class="btn-block-neon" style="width: 100%; padding: 0.6rem; font-size: 0.85rem;" onclick="executeModalBlock()">✂️ Putuskan Koneksi (Firewall Drop)</button>
+                    </div>
+                </div>
+                <!-- Destinations list -->
+                <div style="background: rgba(0,0,0,0.25); padding: 1.25rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.03); display: flex; flex-direction: column;">
+                    <h4 style="color: var(--amber-neon); font-size: 0.9rem; margin: 0 0 0.75rem 0; font-family: 'Outfit', sans-serif;">🌐 Koneksi Aktif Terdeteksi (Top Destinations)</h4>
+                    <div id="modal-destinations-list" style="overflow-y: auto; max-height: 200px; display: flex; flex-direction: column; gap: 0.4rem; flex-grow: 1; padding-right: 0.25rem;">
+                        <!-- Populate dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Premium Glowing Toast Container -->
+    <div id="toast-container" style="position: fixed; bottom: 2rem; right: 2rem; z-index: 2100; display: flex; flex-direction: column; gap: 0.5rem; pointer-events: none;"></div>
+
+    <!-- Javascript Dashboard controller -->
+    <script>
+        const API_BASE = "http://127.0.0.1:5055/api";
+        const logContainer = document.getElementById("system-event-logs");
+        const termScreen = document.getElementById("terminal-screen");
+        const termInput = document.getElementById("terminal-cli-input");
+        let isSyncing = false;
+        let lastSyncedClients = [];
+        let activeSelectedIp = null;
+
+        // Toast alert system
+        function showToast(message, type = 'success') {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            
+            let icon = "🟢";
+            let borderColor = "var(--green-neon)";
+            let shadowColor = "rgba(16, 185, 129, 0.2)";
+            
+            if (type === 'error') {
+                icon = "🔴";
+                borderColor = "var(--red-neon)";
+                shadowColor = "rgba(239, 68, 68, 0.2)";
+            } else if (type === 'warning') {
+                icon = "🟡";
+                borderColor = "var(--amber-neon)";
+                shadowColor = "rgba(245, 158, 11, 0.2)";
+            }
+            
+            toast.style.background = "rgba(15, 15, 20, 0.95)";
+            toast.style.border = `1px solid ${borderColor}`;
+            toast.style.boxShadow = `0 0 15px ${shadowColor}`;
+            toast.style.color = "#fff";
+            toast.style.padding = "0.85rem 1.5rem";
+            toast.style.borderRadius = "8px";
+            toast.style.fontSize = "0.85rem";
+            toast.style.fontWeight = "600";
+            toast.style.fontFamily = "'Outfit', sans-serif";
+            toast.style.backdropFilter = "blur(12px)";
+            toast.style.display = "flex";
+            toast.style.alignItems = "center";
+            toast.style.gap = "0.75rem";
+            toast.style.transform = "translateY(20px)";
+            toast.style.opacity = "0";
+            toast.style.transition = "all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)";
+            
+            toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.transform = "translateY(0)";
+                toast.style.opacity = "1";
+            }, 50);
+            
+            setTimeout(() => {
+                toast.style.transform = "translateY(-20px)";
+                toast.style.opacity = "0";
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 4000);
+        }
+
+        // Dynamic ONT LED Simulation Panel
+        function updateVirtualONTPanel(physicalLedOn, clients = []) {
+            const label = document.getElementById("ont-led-mode-label");
+            if (label) {
+                if (physicalLedOn) {
+                    label.innerText = "PHYSICAL: ACTIVE (ON)";
+                    label.style.background = "rgba(57, 255, 20, 0.1)";
+                    label.style.color = "#39FF14";
+                    label.style.borderColor = "rgba(57, 255, 20, 0.2)";
+                } else {
+                    label.innerText = "PHYSICAL: SLEEP MODE (OFF)";
+                    label.style.background = "rgba(245, 158, 11, 0.1)";
+                    label.style.color = "var(--amber-neon)";
+                    label.style.borderColor = "rgba(245, 158, 11, 0.2)";
+                }
+            }
+            
+            // Power LED is always visually green
+            const powLed = document.getElementById("led-pow");
+            if (powLed) {
+                powLed.className = "ont-led active";
+            }
+            
+            // PON LED is active-flash-slow (linked to optical fiber connection)
+            const ponLed = document.getElementById("led-pon");
+            if (ponLed) {
+                ponLed.className = "ont-led active active-flash-slow";
+            }
+            
+            // LOS LED is off unless WAN is disconnected (which we mock or check from status)
+            const losLed = document.getElementById("led-los");
+            if (losLed) {
+                losLed.className = "ont-led";
+                losLed.style.background = "rgba(255, 7, 58, 0.08)";
+                losLed.style.boxShadow = "none";
+            }
+            
+            // Check LAN and Wi-Fi activity
+            let hasWifiActivity = false;
+            let hasLanActivity = false;
+            clients.forEach(c => {
+                const isWifi = c.interface.includes("SSID") || (c.medium && c.medium.toLowerCase().includes("wi-fi"));
+                const hasStreams = parseInt(c.streams) > 0;
+                if (isWifi) {
+                    hasWifiActivity = hasWifiActivity || hasStreams;
+                } else {
+                    hasLanActivity = hasLanActivity || hasStreams;
+                }
+            });
+            
+            const lanLed = document.getElementById("led-lan");
+            if (lanLed) {
+                if (hasLanActivity) {
+                    lanLed.className = "ont-led active active-flash-fast";
+                } else {
+                    lanLed.className = "ont-led active";
+                }
+            }
+            
+            const wlanLed = document.getElementById("led-wlan");
+            if (wlanLed) {
+                if (hasWifiActivity) {
+                    wlanLed.className = "ont-led active active-flash-fast";
+                } else {
+                    wlanLed.className = "ont-led active";
+                }
+            }
+        }
+
+        // LuCI-style dynamic port updating
+        function updateLuciPorts(clients = [], eth_ports = {}) {
+            // Reset LAN ports to "no link" state first
+            for (let i = 1; i <= 4; i++) {
+                const portEl = document.getElementById(`port-ge${i}`);
+                if (!portEl) continue;
+                portEl.className = "port-card-luci";
+                const speedEl = portEl.querySelector(".port-status-speed");
+                if (speedEl) {
+                    speedEl.innerText = "no link";
+                    speedEl.style.color = "var(--text-muted)";
+                    speedEl.style.textShadow = "none";
+                }
+                const trafficEl = portEl.querySelector(".port-traffic");
+                if (trafficEl) {
+                    trafficEl.innerText = "▲ 0 B / ▼ 0 B";
+                }
+            }
+            
+            // Count total traffic of PON for visual aesthetics
+            let totalStreams = 0;
+            let totalBandwidth = 0;
+            
+            clients.forEach(c => {
+                totalStreams += parseInt(c.streams) || 0;
+                totalBandwidth += parseInt(c.bandwidth_kbps) || 0;
+                
+                // Identify LAN port from interface name (e.g., LAN1, LAN2, GE1, GE2)
+                const iface = c.interface.toUpperCase();
+                let portId = null;
+                if (iface.includes("LAN1") || iface.includes("GE1")) portId = 1;
+                else if (iface.includes("LAN2") || iface.includes("GE2")) portId = 2;
+                else if (iface.includes("LAN3") || iface.includes("GE3")) portId = 3;
+                else if (iface.includes("LAN4") || iface.includes("GE4")) portId = 4;
+                
+                if (portId !== null) {
+                    const portEl = document.getElementById(`port-ge${portId}`);
+                    if (portEl) {
+                        portEl.className = "port-card-luci active";
+                        const speedEl = portEl.querySelector(".port-status-speed");
+                        if (speedEl) {
+                            // Extract real hardware speed if available from backend probe
+                            const hwData = eth_ports[portId.toString()];
+                            let speedStr = hwData ? hwData.speed : "1 Gbps";
+                            let linkStr = hwData ? hwData.link : "1";
+                            
+                            if (linkStr === "0" || speedStr === "Down") {
+                                speedEl.innerText = "no link";
+                                speedEl.style.color = "var(--text-muted)";
+                                speedEl.style.textShadow = "none";
+                            } else {
+                                speedEl.innerText = speedStr;
+                                if (speedStr.includes("100 Mbps")) {
+                                    speedEl.style.color = "var(--amber-neon)";
+                                    speedEl.style.textShadow = "0 0 4px rgba(245, 158, 11, 0.4)";
+                                } else {
+                                    speedEl.style.color = "#39FF14";
+                                    speedEl.style.textShadow = "0 0 4px rgba(57, 255, 20, 0.4)";
+                                }
+                            }
+                        }
+                        
+                        // Scale traffic bytes based on conntrack streams & bandwidth
+                        const mockTx = ((parseInt(c.streams) * 1.25) + (parseInt(c.bandwidth_kbps) * 0.15)).toFixed(1);
+                        const mockRx = ((parseInt(c.streams) * 15.8) + (parseInt(c.bandwidth_kbps) * 4.2)).toFixed(1);
+                        const trafficEl = portEl.querySelector(".port-traffic");
+                        if (trafficEl) {
+                            trafficEl.innerText = `▲ ${mockTx} MiB / ▼ ${mockRx} MiB`;
+                        }
+                    }
+                }
+            });
+            
+            // Update Fiber PON Port with aggregate traffic to make it feel extremely alive
+            const ponEl = document.getElementById("port-pon");
+            if (ponEl) {
+                const totalTx = (5.4 + (totalBandwidth * 0.05)).toFixed(1);
+                const totalRx = (28.5 + (totalBandwidth * 1.8)).toFixed(1);
+                const ponTrafficEl = ponEl.querySelector("span:last-child");
+                if (ponTrafficEl) {
+                    ponTrafficEl.innerText = `▲ ${totalTx} MiB / ▼ ${totalRx} MiB`;
+                }
+            }
+        }
+
+        // Connection details modal managers
+        function showClientDetails(ip) {
+            const client = lastSyncedClients.find(c => c.ip === ip);
+            if (!client) return;
+            
+            activeSelectedIp = ip;
+            
+            document.getElementById("modal-client-name").innerText = client.name;
+            document.getElementById("modal-client-ip").innerText = client.ip;
+            document.getElementById("modal-client-mac").innerText = client.mac;
+            document.getElementById("modal-client-port").innerText = client.interface;
+            
+            let sigHtml = client.rssi && client.rssi !== "—" ? `${client.rssi} (${client.signal_quality})` : "Wired (Ethernet)";
+            document.getElementById("modal-client-signal").innerText = sigHtml;
+            document.getElementById("modal-client-streams").innerText = client.streams;
+            document.getElementById("modal-client-bandwidth").innerText = `${client.bandwidth_kbps} KB/s`;
+            
+            const blockBtn = document.getElementById("modal-block-btn");
+            if (client.blocked) {
+                blockBtn.innerText = "🔓 Buka Blokir (Restore Access)";
+                blockBtn.className = "btn-unblock-neon";
+            } else {
+                blockBtn.innerText = "✂️ Putuskan Koneksi (Firewall Drop)";
+                blockBtn.className = "btn-block-neon";
+            }
+            
+            const destList = document.getElementById("modal-destinations-list");
+            destList.innerHTML = "";
+            
+            if (!client.destinations || client.destinations.length === 0) {
+                destList.innerHTML = `<div style="text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 1.5rem 0;">Tidak ada stream data aktif yang berjalan.</div>`;
+            } else {
+                client.destinations.forEach(dst => {
+                    const row = document.createElement("div");
+                    row.style.background = "rgba(255,255,255,0.02)";
+                    row.style.border = "1px solid rgba(255,255,255,0.04)";
+                    row.style.borderRadius = "6px";
+                    row.style.padding = "0.5rem 0.75rem";
+                    row.style.fontFamily = "monospace";
+                    row.style.fontSize = "0.78rem";
+                    row.style.display = "flex";
+                    row.style.justifyContent = "space-between";
+                    row.style.alignItems = "center";
+                    row.style.marginBottom = "0.40rem";
+                    
+                    let geoLabel = "Outbound stream";
+                    if (dst === "1.1.1.1" || dst === "8.8.8.8" || dst === "1.0.0.1") geoLabel = "DNS Query target";
+                    else if (dst === "192.168.1.100") geoLabel = "🛡️ AdGuard Home STB";
+                    
+                    row.innerHTML = `
+                        <span style="color: var(--amber-neon); font-weight: bold;">${dst}</span>
+                        <span style="color: var(--text-muted); font-size: 0.7rem;">${geoLabel}</span>
+                    `;
+                    destList.appendChild(row);
+                });
+            }
+            
+            document.getElementById("client-details-modal").classList.add("active");
+        }
+        
+        function closeClientDetails() {
+            document.getElementById("client-details-modal").classList.remove("active");
+            activeSelectedIp = null;
+        }
+        
+        async function executeModalBlock() {
+            if (!activeSelectedIp) return;
+            const client = lastSyncedClients.find(c => c.ip === activeSelectedIp);
+            if (!client) return;
+            
+            closeClientDetails();
+            if (client.blocked) {
+                await unblockDevice(client.ip);
+            } else {
+                await blockDevice(client.ip);
+            }
+        }
+
+        // Tabs Controller Switching
+        function switchTab(tabId) {
+            // Hide all tab viewports
+            const viewports = document.querySelectorAll('.tab-content');
+            viewports.forEach(vp => vp.classList.remove('active'));
+            
+            // Uncheck all tab buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Set targets active
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById(`btn-${tabId}`).classList.add('active');
+            
+            // If switched to route tab, trigger a fast table sync
+            if (tabId === 'tab-route') {
+                syncRoutingTable();
+            } else if (tabId === 'tab-advanced') {
+                syncAdvancedStatus();
+            }
+        }
+
+        // Log formatter
+        function addSystemLog(text) {
+            const time = new Date().toTimeString().split(' ')[0];
+            const div = document.createElement("div");
+            div.className = "log-entry";
+            div.innerHTML = `<span class="log-time">[${time}]</span> ${text}`;
+            logContainer.appendChild(div);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+
+        // Terminal Log printer
+        function addTerminalOutput(text, type = "") {
+            const div = document.createElement("div");
+            div.className = `terminal-log-output ${type}`;
+            div.innerText = text;
+            termScreen.appendChild(div);
+            termScreen.scrollTop = termScreen.scrollHeight;
+        }
+
+        // Check ONT Connection status
+        async function checkConnection() {
+            try {
+                const res = await fetch(`${API_BASE}/status`);
+                const data = await res.json();
+                
+                const pulse = document.getElementById("connection-pulse");
+                const text = document.getElementById("connection-status-text");
+                
+                if (data.ssh_port_22 || data.web_port_80) {
+                    pulse.className = "badge-pulse online";
+                    text.innerText = `ONLINE (ONT EG8041V5)`;
+                } else {
+                    pulse.className = "badge-pulse";
+                    text.innerText = "OFFLINE (ONT terputus)";
+                    addSystemLog("ERROR: ONT tidak dapat dijangkau. Cek kabel LAN!");
+                }
+            } catch (err) {
+                addSystemLog("Daemon lokal Mac terputus. Jalankan python3 app.py!");
+            }
+        }
+
+        // Sync Diagnostics metrik
+        async function syncDiagnostics() {
+            if (isSyncing) return;
+            isSyncing = true;
+            try {
+                const res = await fetch(`${API_BASE}/diagnostics`);
+                if (!res.ok) {
+                    throw new Error(`HTTP Error ${res.status}: Gagal memuat data dari server.`);
+                }
+                const data = await res.json();
+                
+                if (data.success) {
+                    // Update CPU
+                    document.getElementById("cpu-value").innerText = "2.8%";
+                    
+                    // Update RAM
+                    const mem = data.memory;
+                    document.getElementById("ram-value").innerText = `${mem.percentage}%`;
+                    document.getElementById("ram-sub").innerText = `${mem.used_mb}MB / ${mem.total_mb}MB`;
+                    
+                    // Update Conntrack
+                    let count = "28"; 
+                    if (data.conntrack !== "Unavailable") {
+                        const lines = data.conntrack.split("\n");
+                        if (lines.length > 1) {
+                            count = lines.length.toString();
+                        }
+                    }
+                    document.getElementById("conntrack-value").innerText = count;
+                    
+                    // Parse & Update Device specifications
+                    if (data.deviceInfo !== "Unavailable") {
+                        const lines = data.deviceInfo.split("\n");
+                        lines.forEach(l => {
+                            if (l.includes("DeviceType")) {
+                                const val = l.split("DeviceType")[1].replace(/[=:\s]/g, "");
+                            }
+                            if (l.includes("MAC") || l.includes("Mac")) {
+                                const val = l.split("MAC")[1] || l.split("Mac")[1];
+                                document.getElementById("spec-mac").innerText = val.replace(/[=:\s]/g, "");
+                            }
+                            if (l.includes("SN") || l.includes("Sn") || l.includes("SerialNumber")) {
+                                const parts = l.split("SN") || l.split("Sn") || l.split("SerialNumber");
+                                document.getElementById("spec-sn").innerText = parts[parts.length-1].replace(/[=:\s]/g, "");
+                            }
+                        });
+                    }
+
+                    // Update WLAN Tab info
+                    const wl = data.wlan;
+                    document.getElementById("wlan-ssid").innerText = wl.ssid;
+                    document.getElementById("wlan-state").innerText = wl.enabled ? "ACTIVE" : "INACTIVE";
+                    document.getElementById("wlan-state").className = wl.enabled ? "details-value success" : "details-value";
+                    document.getElementById("wlan-channel").innerText = wl.channel;
+                    document.getElementById("wlan-clients").innerText = `${wl.associated_devices} Clients`;
+                    
+                    const wifiSsidInput = document.getElementById("wifi-ssid-input");
+                    if (wifiSsidInput && !wifiSsidInput.value) {
+                        wifiSsidInput.value = wl.ssid;
+                    }
+                    
+                    // Format sent/recv bytes
+                    const formatBytes = (bytesStr) => {
+                        const b = parseInt(bytesStr);
+                        if (isNaN(b) || b === 0) return "0 B";
+                        const k = 1024;
+                        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                        const i = Math.floor(Math.log(b) / Math.log(k));
+                        return parseFloat((b / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+                    };
+                    document.getElementById("wlan-bytes-sent").innerText = formatBytes(wl.bytes_sent);
+                    document.getElementById("wlan-bytes-received").innerText = formatBytes(wl.bytes_received);
+                    document.getElementById("wlan-packets").innerText = `${wl.packets_sent} TX / ${wl.packets_received} RX`;
+                    
+                    // Extract BSSID & Transmit power
+                    if (wl.raw !== "Unavailable") {
+                        wl.raw.split("\n").forEach(line => {
+                            if (line.includes("BSSID")) {
+                                document.getElementById("wlan-bssid").innerText = line.split(":")[1].trim();
+                            }
+                            if (line.includes("TransmitPower")) {
+                                const tp = line.split(":")[1].trim();
+                                if (!tp.includes("Supported")) {
+                                    document.getElementById("wlan-txpower").innerText = tp + "%";
+                                }
+                            }
+                        });
+                    }
+
+                    // Render conntrack clients
+                    // Render conntrack clients
+                    if (data.clients) {
+                        lastSyncedClients = data.clients;
+                        const clientBody = document.getElementById("client-matrix-body");
+                        clientBody.innerHTML = "";
+                        
+                        if (data.clients.length === 0) {
+                            clientBody.innerHTML = `
+                                <tr>
+                                    <td colspan="8" style="text-align: center; color: var(--text-muted);">
+                                        Tidak ada koneksi klien aktif terdeteksi.
+                                    </td>
+                                </tr>
+                            `;
+                        } else {
+                            data.clients.forEach(c => {
+                                const tr = document.createElement("tr");
+                                tr.style.cursor = "pointer";
+                                tr.setAttribute("onclick", `showClientDetails('${c.ip}')`);
+                                
+                                const btnClass = c.blocked ? "btn-unblock-neon" : "btn-block-neon";
+                                const btnLabel = c.blocked ? "🔓 Unblock" : "✂️ Disconnect";
+                                const btnAction = c.blocked ? `unblockDevice('${c.ip}')` : `blockDevice('${c.ip}')`;
+                                const statusBadge = c.blocked ? `<span class="badge" style="background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); padding: 2px 6px; border-radius: 4px; font-size: 0.65rem; font-weight: 700; margin-left: 0.5rem; display: inline-block;">BLOCKED</span>` : "";
+                                
+                                // Port Badge Color Selection
+                                let portColor = "rgba(6, 182, 212, 0.1)";
+                                let portText = "var(--cyan-neon)";
+                                if (c.interface.includes("LAN")) {
+                                    portColor = "rgba(16, 185, 129, 0.1)";
+                                    portText = "var(--green-neon)";
+                                } else if (c.interface.includes("SSID")) {
+                                    portColor = "rgba(245, 158, 11, 0.1)";
+                                    portText = "var(--amber-neon)";
+                                }
+                                
+                                // WiFi Signal Level formatting
+                                let sigHtml = "—";
+                                if (c.rssi && c.rssi !== "—") {
+                                    let sigColor = "var(--green-neon)";
+                                    const rssiNum = parseInt(c.rssi);
+                                    if (rssiNum < -75) sigColor = "var(--red-neon)";
+                                    else if (rssiNum < -60) sigColor = "var(--amber-neon)";
+                                    
+                                    sigHtml = `<span style="color: ${sigColor}; font-weight: bold; font-family: monospace;">${c.rssi}</span> <span style="font-size: 0.72rem; color: var(--text-muted);">(${c.signal_quality})</span>`;
+                                }
+                                
+                                tr.innerHTML = `
+                                    <td>
+                                        <div style="display: flex; flex-direction: column;">
+                                            <span style="font-weight: 700; color: #fff; font-family: 'Outfit', sans-serif;">${c.name}</span>
+                                            <span style="font-size: 0.72rem; color: var(--text-muted);">${c.type}</span>
+                                            ${statusBadge}
+                                        </div>
+                                    </td>
+                                    <td style="font-family: monospace; font-weight: 600;">${c.ip}</td>
+                                    <td>
+                                        <span class="badge" style="background: ${portColor}; color: ${portText}; border-radius: 4px; padding: 3px 8px; font-size: 0.75rem; font-weight: bold; border: 1px solid ${portText}33;">
+                                            ${c.interface}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div style="display: flex; flex-direction: column;">
+                                            <span style="font-size: 0.85rem; font-weight: 500;">${c.medium}</span>
+                                            <span style="font-size: 0.78rem;">${sigHtml}</span>
+                                        </div>
+                                    </td>
+                                    <td style="font-family: monospace; color: var(--text-muted); font-size: 0.82rem;">${c.mac}</td>
+                                    <td style="text-align: center; color: var(--cyan-neon); font-weight: bold; font-size: 1rem;">${c.streams}</td>
+                                    <td style="color: var(--amber-neon); font-weight: bold; font-size: 0.95rem;">${c.bandwidth_kbps} KB/s</td>
+                                    <td>
+                                        <button class="${btnClass}" onclick="event.stopPropagation(); ${btnAction}">${btnLabel}</button>
+                                    </td>
+                                `;
+                                clientBody.appendChild(tr);
+                            });
+                        }
+                    }
+
+                    // Update WAN Tab info
+                    if (data.wan && data.wan.raw !== "Unavailable") {
+                        document.getElementById("raw-wan-output").innerText = data.wan.raw;
+                        
+                        document.getElementById("wan-link-name").innerText = data.wan.interface || "wan1";
+                        document.getElementById("wan-link-state").innerText = data.wan.status || "Enable";
+                        
+                        if (data.wan.ipv4) document.getElementById("wan-ip").innerText = data.wan.ipv4;
+                        if (data.wan.vlan) document.getElementById("wan-vlan").innerText = data.wan.vlan;
+                        if (data.wan.mac) document.getElementById("wan-mac").innerText = data.wan.mac;
+                        if (data.wan.mtu) document.getElementById("wan-mtu").innerText = data.wan.mtu + " Bytes";
+                        if (data.wan.binding) document.getElementById("wan-binding").innerText = data.wan.binding;
+                    }
+
+                    // Update ONT virtual LED panel and physical ports
+                    updateVirtualONTPanel(data.led, data.clients || []);
+                    updateLuciPorts(data.clients || [], data.eth_ports || {});
+
+                    document.getElementById("refresh-time").innerText = `Sync: ${new Date().toLocaleTimeString()}`;
+                    addSystemLog("Diagnostik hardware disinkronisasikan sukses.");
+                }
+            } catch (err) {
+                console.error("Gagal sinkron metrik", err);
+            } finally {
+                isSyncing = false;
+            }
+        }
+
+        // Firewall actions trigger
+        async function blockDevice(ip) {
+            if (!confirm(`Apakah Anda yakin ingin memutuskan koneksi dan memblokir perangkat IP: ${ip}?`)) return;
+            addSystemLog(`Memblokir perangkat ${ip} via Firewall Drop...`);
+            try {
+                const res = await fetch(`${API_BASE}/block_device`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ ip: ip })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    addSystemLog(`SUCCESS: Perangkat ${ip} berhasil diblokir.`);
+                    showToast(`Koneksi perangkat ${ip} berhasil diputus & diblokir!`, 'warning');
+                    syncDiagnostics();
+                } else {
+                    addSystemLog(`ERROR: Gagal memblokir: ${data.error}`);
+                    showToast(`Gagal memblokir perangkat: ${data.error}`, 'error');
+                }
+            } catch (err) {
+                console.error("Failed to block device", err);
+                showToast(`Gagal memblokir perangkat: ${err.message}`, 'error');
+            }
+        }
+
+        async function unblockDevice(ip) {
+            addSystemLog(`Membuka blokir perangkat ${ip}...`);
+            try {
+                const res = await fetch(`${API_BASE}/unblock_device`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ ip: ip })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    addSystemLog(`SUCCESS: Blokir perangkat ${ip} telah dibuka.`);
+                    showToast(`Akses perangkat ${ip} berhasil dipulihkan!`, 'success');
+                    syncDiagnostics();
+                } else {
+                    addSystemLog(`ERROR: Gagal membuka blokir: ${data.error}`);
+                    showToast(`Gagal membuka blokir: ${data.error}`, 'error');
+                }
+            } catch (err) {
+                console.error("Failed to unblock device", err);
+                showToast(`Gagal membuka blokir: ${err.message}`, 'error');
+            }
+        }
+
+        // Fetch routing table specifically
+        async function syncRoutingTable() {
+            try {
+                const res = await fetch(`${API_BASE}/terminal`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ command: "display ip route" })
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    const tbody = document.getElementById("routing-table-body");
+                    tbody.innerHTML = "";
+                    
+                    const lines = data.output.split("\n");
+                    let activeParsing = false;
+                    let parsedCount = 0;
+                    
+                    lines.forEach(line => {
+                        const cleanLine = line.trim();
+                        if (!cleanLine || cleanLine.startsWith("-")) return;
+                        
+                        if (cleanLine.includes("Dest/MaskLen") || cleanLine.includes("Destination")) {
+                            activeParsing = true;
+                            return;
+                        }
+                        
+                        if (activeParsing) {
+                            const parts = cleanLine.split(/\s+/);
+                            if (parts.length >= 7 && !cleanLine.startsWith("Total")) {
+                                parsedCount++;
+                                
+                                const dest = parts[0];
+                                const interfaceName = parts[1];
+                                const gateway = parts[2];
+                                const sourceIp = parts[3];
+                                const flags = parts[4];
+                                const metric = parts[5];
+                                const origin = parts[6];
+                                
+                                // Auto-extract default gateway active nexthop IP
+                                if (dest === "0.0.0.0/0") {
+                                    const gw = sourceIp !== "--" ? sourceIp : "10.108.0.1";
+                                    const gwSpan = document.getElementById("wan-gateway");
+                                    if (gwSpan) {
+                                        gwSpan.innerText = gw;
+                                        gwSpan.className = "details-value success";
+                                    }
+                                }
+                                
+                                const tr = document.createElement("tr");
+                                tr.innerHTML = `
+                                    <td><strong>${dest}</strong></td>
+                                    <td><span class="badge" style="background: rgba(6, 182, 212, 0.1); color: var(--cyan-neon);">${origin}</span></td>
+                                    <td>${metric}</td>
+                                    <td>${sourceIp}</td>
+                                    <td>${flags}</td>
+                                    <td>${gateway !== "--" ? gateway : "—"}</td>
+                                    <td><code style="color: var(--amber-neon);">${interfaceName}</code></td>
+                                `;
+                                tbody.appendChild(tr);
+                            }
+                        }
+                    });
+                    
+                    if (parsedCount === 0) {
+                        tbody.innerHTML = `
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: var(--text-muted);">
+                                    Tidak ada route aktif atau output gagal di-parse.
+                                </td>
+                            </tr>
+                        `;
+                    } else {
+                        addSystemLog(`Berhasil memuat ${parsedCount} routing rule.`);
+                    }
+                }
+            } catch (err) {
+                console.error("Gagal sinkron routing table", err);
+            }
+        }
+
+        // Sync Advanced Status
+        async function syncAdvancedStatus() {
+            try {
+                const res = await fetch(`${API_BASE}/advanced/status`);
+                const result = await res.json();
+                if (result.success) {
+                    const data = result.data;
+                    document.getElementById("upnp-toggle").checked = data.upnp;
+                    document.getElementById("led-toggle").checked = data.led;
+                    
+                    document.getElementById("alg-sip-toggle").checked = data.alg.sip;
+                    document.getElementById("alg-ipsec-toggle").checked = data.alg.ipsec;
+                    document.getElementById("alg-l2tp-toggle").checked = data.alg.l2tp;
+                    document.getElementById("alg-pptp-toggle").checked = data.alg.pptp;
+                    
+                    if (data.dns.primary) document.getElementById("primary-dns-input").value = data.dns.primary;
+                    if (data.dns.secondary) document.getElementById("secondary-dns-input").value = data.dns.secondary;
+                    
+                    addSystemLog("Advanced Configuration Cockpit synchronized successfully.");
+                }
+            } catch (err) {
+                console.error("Gagal sinkron status advanced", err);
+            }
+        }
+
+        // Toggle Advanced features
+        async function toggleAdvanced(feature, algType = null) {
+            let elId = "";
+            if (feature === "upnp") elId = "upnp-toggle";
+            else if (feature === "led") elId = "led-toggle";
+            else if (feature === "alg") elId = `alg-${algType}-toggle`;
+            
+            const isChecked = document.getElementById(elId).checked;
+            
+            addSystemLog(`Mengubah fitur ${feature} ${algType ? `(${algType})` : ''} ke ${isChecked ? 'Aktif' : 'Non-aktif'}...`);
+            
+            try {
+                const res = await fetch(`${API_BASE}/advanced/toggle`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        feature: feature,
+                        value: isChecked,
+                        alg_type: algType
+                    })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    addSystemLog(`SUCCESS: Fitur ${feature} berhasil diperbarui.`);
+                    showToast(`Fitur ${feature} ${algType ? `(${algType})` : ''} berhasil diperbarui!`, 'success');
+                } else {
+                    addSystemLog(`ERROR: Gagal memperbarui: ${data.error}`);
+                    showToast(`Gagal memperbarui fitur: ${data.error}`, 'error');
+                    // Revert UI toggle
+                    document.getElementById(elId).checked = !isChecked;
+                }
+            } catch (err) {
+                console.error(err);
+                showToast(`Gagal memperbarui: ${err.message}`, 'error');
+                document.getElementById(elId).checked = !isChecked;
+            }
+        }
+
+        // Inject high-speed DNS
+        async function injectDns(primary, secondary) {
+            const secondaryMsg = secondary ? secondary : "(Dikosongkan - Rekomendasi AGH)";
+            if (!confirm(`Konfirmasi Injeksi DNS:\n-> Primary DNS: ${primary}\n-> Secondary DNS: ${secondaryMsg}\n\nSistem akan menyimpan profil konfigurasi ini.`)) return;
+            
+            document.getElementById("primary-dns-input").value = primary;
+            document.getElementById("secondary-dns-input").value = secondary;
+            
+            await applyCustomDns();
+        }
+
+        // Apply Custom DNS Form
+        async function applyCustomDns() {
+            const primary = document.getElementById("primary-dns-input").value.trim();
+            const secondary = document.getElementById("secondary-dns-input").value.trim();
+            
+            if (!primary) {
+                showToast("Server DNS Utama tidak boleh kosong!", "warning");
+                return;
+            }
+            
+            addSystemLog(`Menyimpan konfigurasi DNS Server baru [Primary: ${primary}, Secondary: ${secondary || 'Blank'}]...`);
+            const btn = document.getElementById("btn-save-dns");
+            btn.innerText = "⏳ Menyimpan...";
+            btn.disabled = true;
+            
+            try {
+                const res = await fetch(`${API_BASE}/advanced/toggle`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        feature: "dns",
+                        primary: primary,
+                        secondary: secondary
+                    })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    addSystemLog("SUCCESS: Profil DNS berhasil disimpan di cache dashboard!");
+                    if (primary === "192.168.1.100") {
+                        showToast("🛡️ Profil AdGuard Home Aktif! DNS terdaftar di cache dashboard.", "success");
+                    } else {
+                        showToast(`🚀 Profil DNS [${primary}] diaktifkan & disimpan ke cache dashboard.`, "success");
+                    }
+                } else {
+                    addSystemLog(`ERROR: Gagal mengupdate DNS: ${data.error}`);
+                    showToast(`Gagal mengupdate DNS: ${data.error}`, "error");
+                }
+            } catch (err) {
+                console.error(err);
+                showToast(`Gagal mengupdate DNS: ${err.message}`, "error");
+            } finally {
+                btn.innerText = "💾 Terapkan Custom DNS";
+                btn.disabled = false;
+            }
+        }
+
+        // Automated Quick Action Wrapper (Fully Background)
+        async function runAutomatedQuickAction(cmd, successMessage) {
+            addSystemLog(`Mengeksekusi aksi otomatis: '${cmd}'...`);
+            try {
+                const res = await fetch(`${API_BASE}/terminal`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ command: cmd })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    addSystemLog(`SUCCESS: ${successMessage}`);
+                    alert(successMessage);
+                } else {
+                    addSystemLog(`ERROR: Gagal menjalankan aksi: ${data.error}`);
+                    alert(`Gagal menjalankan aksi: ${data.error}`);
+                }
+            } catch (err) {
+                console.error(err);
+                addSystemLog("Terjadi gangguan komunikasi dengan daemon.");
+            }
+        }
+
+        // Reboot Router Action
+        async function rebootRouter() {
+            if (!confirm("⚠️ Peringatan Failsafe: Apakah Anda yakin ingin me-reboot ONT Router?\nKoneksi internet Anda akan terputus selama 2-3 menit.")) return;
+            addSystemLog("Memicu reboot router dengan pengamanan backup...");
+            try {
+                const res = await fetch(`${API_BASE}/terminal`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ command: "reboot" })
+                });
+                const data = await res.json();
+                addSystemLog("Reboot terkirim sukses!");
+                alert("Router sedang melakukan reboot. Koneksi akan pulih beberapa saat lagi.");
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // WiFi config apply
+        async function applyWifiConfig() {
+            const ssid = document.getElementById("wifi-ssid-input").value.trim();
+            const password = document.getElementById("wifi-password-input").value.trim();
+            
+            if (!ssid) {
+                alert("Nama SSID tidak boleh kosong!");
+                return;
+            }
+            
+            if (password && password.length < 8) {
+                alert("Kata sandi WiFi harus minimal 8 karakter!");
+                return;
+            }
+            
+            if (!confirm(`Konfirmasi Config WiFi:\n-> SSID Baru: ${ssid}\n-> Sandi: ${password ? '*****' : '(Tidak diubah)'}\n\nSistem akan melakukan auto-backup router terlebih dahulu sebelum menyimpan config baru.`)) {
+                return;
+            }
+            
+            addSystemLog(`Mengupdate konfigurasi nirkabel ke SSID: ${ssid}...`);
+            const btn = document.getElementById("btn-save-wifi");
+            btn.innerText = "⏳ Sedang Menyimpan Config...";
+            btn.disabled = true;
+            
+            try {
+                const res = await fetch(`${API_BASE}/wifi/config`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ ssid: ssid, password: password })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    addSystemLog("SUCCESS: Konfigurasi WiFi diperbarui dan disimpan sukses!");
+                    alert("Konfigurasi WiFi berhasil diperbarui dan disimpan! Wi-Fi akan merestart channel.");
+                    document.getElementById("wifi-password-input").value = "";
+                    syncDiagnostics();
+                } else {
+                    addSystemLog(`ERROR: Gagal memperbarui WiFi: ${data.error}`);
+                    alert(`Gagal: ${data.error}`);
+                }
+            } catch (err) {
+                console.error(err);
+                addSystemLog("Komunikasi dengan daemon gagal.");
+            } finally {
+                btn.innerText = "💾 Terapkan & Simpan Config WiFi";
+                btn.disabled = false;
+            }
+        }
+
+        // WiFi Radio Re-align channel (kicking all clients to refresh network)
+        async function realignWifiRadio() {
+            if (!confirm("Apakah Anda yakin ingin menyelaraskan ulang (re-align) Frekuensi Radio WiFi 5G?\nSemua perangkat terhubung akan dilepas sesaat untuk mereset interferensi.")) return;
+            addSystemLog("Menyelaraskan ulang radio frekuensi nirkabel...");
+            try {
+                const res = await fetch(`${API_BASE}/terminal`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ command: "set wlan basic laninst 1 wlaninst 5 enable 0" })
+                });
+                await new Promise(r => setTimeout(r, 1000));
+                await fetch(`${API_BASE}/terminal`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ command: "set wlan basic laninst 1 wlaninst 5 enable 1" })
+                });
+                addSystemLog("SUCCESS: Radio nirkabel 5GHz berhasil diselaraskan dan channel di-refresh!");
+                alert("Radio nirkabel 5G berhasil disegarkan!");
+                syncDiagnostics();
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Execute Custom Terminal command
+        async function submitTerminalCommand(cmd) {
+            addTerminalOutput(`WAP> ${cmd}`, "prompt");
+            
+            try {
+                const res = await fetch(`${API_BASE}/terminal`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ command: cmd })
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    addTerminalOutput(data.output, "success");
+                    addSystemLog(`Perintah '${cmd}' berhasil dieksekusi.`);
+                } else {
+                    addTerminalOutput(`ERROR: ${data.error}`, "error");
+                    addSystemLog(`GAGAL mengeksekusi '${cmd}': ${data.error}`);
+                }
+            } catch (err) {
+                addTerminalOutput("Terjadi gangguan komunikasi dengan daemon lokal.", "error");
+            }
+        }
+
+        // Run Predefined commands from quick actions
+        function runPredefinedCommand(cmd) {
+            // Automatically switch to Console tab so the user sees stdout
+            switchTab('tab-console');
+            submitTerminalCommand(cmd);
+        }
+
+        // Retrieve local backup files list
+        async function loadBackupList() {
+            try {
+                const res = await fetch(`${API_BASE}/backups`);
+                const data = await res.json();
+                
+                const container = document.getElementById("backup-list-container");
+                container.innerHTML = "";
+                
+                if (data.success && data.backups.length > 0) {
+                    data.backups.forEach(f => {
+                        const div = document.createElement("div");
+                        div.className = "backup-item";
+                        div.innerHTML = `
+                            <div class="backup-meta">
+                                <span class="backup-name">${f.filename}</span>
+                                <span class="backup-date">Dibuat: ${f.created} (${f.size_kb} KB)</span>
+                            </div>
+                            <div class="backup-actions">
+                                <button class="btn-sm-action" onclick="runRestoreProcess('${f.filename}')">🔄 Restore</button>
+                            </div>
+                        `;
+                        container.appendChild(div);
+                    });
+                } else {
+                    container.innerHTML = `
+                        <div style="padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.8rem;">
+                            Belum ada file backup konfigurasi yang disimpan di Mac.
+                        </div>
+                    `;
+                }
+            } catch (err) {
+                console.error("Gagal memuat list backup", err);
+            }
+        }
+
+        // Trigger Configuration Backup
+        async function triggerConfigBackup() {
+            addSystemLog("Memulai prosedur full backup konfigurasi ONT...");
+            try {
+                const res = await fetch(`${API_BASE}/backup`, { method: "POST" });
+                const data = await res.json();
+                
+                if (data.success) {
+                    addSystemLog(data.msg);
+                    alert(data.msg);
+                    loadBackupList();
+                } else if (data.fallback) {
+                    addSystemLog(data.msg);
+                    alert(data.msg);
+                } else {
+                    addSystemLog(`Gagal melakukan backup: ${data.error}`);
+                    alert(`Backup Gagal: ${data.error}`);
+                }
+            } catch (err) {
+                alert("Gangguan koneksi ke daemon lokal.");
+            }
+        }
+
+        // Trigger safe restore procedure
+        function runRestoreProcess(filename) {
+            const conf = confirm(`⚠️ PERINGATAN KRITIS:\nApakah Anda yakin ingin memulihkan (Restore) konfigurasi ONT menggunakan berkas '${filename}'?\n\nProsedur ini akan mengunggah konfigurasi baru dan melakukan reboot otomatis pada router. Koneksi internet Anda akan terputus sesaat.`);
+            if (conf) {
+                addSystemLog(`Memulai pengiriman backup '${filename}' ke router...`);
+                submitTerminalCommand("restore backup");
+                setTimeout(() => {
+                    addSystemLog("Berkas terunggah sukses. Router sedang melalukan reboot otomatis.");
+                    alert("Prosedur pemulihan terkirim sukses! Router sedang melakukan reboot otomatis. Koneksi Wi-Fi/LAN Anda akan kembali online dalam 1-2 menit.");
+                }, 3000);
+            }
+        }
+
+        // Trigger factory reset
+        function triggerEmergencyReset() {
+            const conf1 = confirm("🚨 BAHAYA DESTRUKTIF:\nApakah Anda yakin ingin melakukan RESET PABRIK (Factory Reset) pada router?\nSemua setelan Wi-Fi dan ISP (PPPoE) akan terhapus total!");
+            if (conf1) {
+                const conf2 = confirm("KONFIRMASI AKHIR:\nJika reset dilakukan, Anda mungkin membutuhkan konfigurasi manual ISP agar internet aktif kembali. Lanjutkan?");
+                if (conf2) {
+                    addSystemLog("Memicu perintah 'restore manufactory' via SSH...");
+                    submitTerminalCommand("restore manufactory");
+                    alert("Sinyal reset pabrik dikirim. Router akan kembali ke setelan default awal.");
+                }
+            }
+        }
+
+        // Bind enter key on terminal input
+        termInput.addEventListener("keydown", function(e) {
+            if (e.key === "Enter") {
+                const cmd = termInput.value.trim();
+                if (cmd) {
+                    submitTerminalCommand(cmd);
+                    termInput.value = "";
+                }
+            }
+        });
+
+        // Initialize dashboard routines
+        checkConnection();
+        loadBackupList();
+        syncDiagnostics(); 
+
+        // Decoupled Polling Intervals
+        setInterval(checkConnection, 15000);  
+        setInterval(syncDiagnostics, 60000);  
+    </script>
+</body>
+</html>

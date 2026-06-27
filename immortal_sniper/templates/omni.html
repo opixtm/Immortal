@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔭 OMNI GHOST DASHBOARD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/omni.css">
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+</head>
+<body>
+<!-- TILT RADAR PUNISHMENT OVERLAY -->
+<div id="tilt-punishment-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(220, 38, 38, 0.15); border:8px solid #dc2626; z-index:9999; pointer-events:none; box-sizing:border-box; flex-direction:column; justify-content:center; align-items:center; text-align:center; transition:all 0.3s; animation:pulse-tilt 1.5s infinite alternate;">
+  <div style="background:rgba(0,0,0,0.9); padding:40px 60px; border-radius:24px; border:2px solid #dc2626; box-shadow:0 0 50px rgba(220, 38, 38, 0.5);">
+    <div style="font-size:64px; margin-bottom:16px;">☢️</div>
+    <div style="font-family:'Outfit', sans-serif; font-size:32px; font-weight:bold; color:#f87171; letter-spacing:2px; margin-bottom:8px;">TOXIC BAG DETECTED</div>
+    <div style="font-family:'JetBrains Mono', monospace; font-size:24px; color:#fff; margin-bottom:8px;">LIVE ROE: <span id="tilt-live-roe" style="color:#ef4444; font-weight:bold;">—</span></div>
+    <div style="font-family:'JetBrains Mono', monospace; font-size:18px; color:#a1a1aa; margin-bottom:8px;">EST. PNL: <span id="tilt-live-pnl" style="color:#ef4444; font-weight:bold;">—</span></div>
+    <div style="font-family:'JetBrains Mono', monospace; font-size:16px; color:#f59e0b; margin-bottom:16px;">ACC. DRAWDOWN: <span id="tilt-live-drawdown" style="color:#f59e0b; font-weight:bold;">—</span></div>
+    <div style="font-family:'Outfit', sans-serif; font-size:16px; color:#a1a1aa; max-width:400px; margin:0 auto; line-height:1.5;">DO NOT AVERAGE DOWN. ACCEPT THE LOSS OR SYSTEM WILL REMAIN DIMMED.</div>
+  </div>
+</div>
+<style>
+  @keyframes pulse-tilt {
+    0% { background: rgba(220, 38, 38, 0.05); border-color: rgba(220, 38, 38, 0.5); }
+    100% { background: rgba(220, 38, 38, 0.2); border-color: rgba(220, 38, 38, 1); }
+  }
+  body.tilt-mode #main {
+    filter: brightness(0.3) grayscale(0.5);
+    pointer-events: none;
+  }
+  body.tilt-mode #tilt-punishment-overlay {
+    display: flex !important;
+  }
+</style>
+
+<!-- STALE OVERLAY REMOVED — logic disabled since v18.x -->
+
+<!-- STYLE / LAYOUT DRAWER -->
+<div id="layout-overlay" onclick="toggleLayoutDrawer()"></div>
+<div id="layout-drawer">
+  <div class="drawer-header">
+    <div class="drawer-title">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#10b981"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+      STYLE & LAYOUT
+    </div>
+    <button class="drawer-close" onclick="toggleLayoutDrawer()">&times;</button>
+  </div>
+  <div style="font-size:11px; color:#71717a; margin-bottom:16px; font-weight:normal; text-transform:uppercase; letter-spacing:1.5px;">Component Visibility</div>
+  
+  <div class="layout-toggle-row">
+    <span class="layout-toggle-label">🎯 Exit Radar</span>
+    <label class="layout-switch"><input type="checkbox" id="toggle-exit-radar" onchange="updateLayoutPref(this.id, 'exit-radar-card')"><span class="layout-slider"></span></label>
+  </div>
+  <div class="layout-toggle-row">
+    <span class="layout-toggle-label">Forensic Pulse</span>
+    <label class="layout-switch"><input type="checkbox" id="toggle-cmd-card" onchange="updateLayoutPref(this.id, 'cmd-card')"><span class="layout-slider"></span></label>
+  </div>
+  <div class="layout-toggle-row">
+    <span class="layout-toggle-label">Psychology Forensic</span>
+    <label class="layout-switch"><input type="checkbox" id="toggle-psy-card" onchange="updateLayoutPref(this.id, 'psy-card')"><span class="layout-slider"></span></label>
+  </div>
+  <div class="layout-toggle-row">
+    <span class="layout-toggle-label">Wall Intel</span>
+    <label class="layout-switch"><input type="checkbox" id="toggle-wall-card" onchange="updateLayoutPref(this.id, 'wall-card')"><span class="layout-slider"></span></label>
+  </div>
+  <div class="layout-toggle-row">
+    <span class="layout-toggle-label">Squeeze Proximity</span>
+    <label class="layout-switch"><input type="checkbox" id="toggle-sq-card" onchange="updateLayoutPref(this.id, 'sq-card-wrapper')"><span class="layout-slider"></span></label>
+  </div>
+  <div class="layout-toggle-row">
+    <span class="layout-toggle-label">Macro Sentiment</span>
+    <label class="layout-switch"><input type="checkbox" id="toggle-macro-panel" onchange="updateLayoutPref(this.id, 'macro-panel-wrapper')"><span class="layout-slider"></span></label>
+  </div>
+  <div class="layout-toggle-row">
+    <span class="layout-toggle-label">Tactical Targets</span>
+    <label class="layout-switch"><input type="checkbox" id="toggle-entry-setup-top" onchange="updateLayoutPref(this.id, 'entry-setup-top')"><span class="layout-slider"></span></label>
+  </div>
+  <div class="layout-toggle-row">
+    <span class="layout-toggle-label">Engine Observer</span>
+    <label class="layout-switch"><input type="checkbox" id="toggle-counter-arm-panel" onchange="updateLayoutPref(this.id, 'counter-arm-panel')"><span class="layout-slider"></span></label>
+  </div>
+  <div class="layout-toggle-row">
+    <span class="layout-toggle-label">Shadow Tracker</span>
+    <label class="layout-switch"><input type="checkbox" id="toggle-shadow-tracker-card" onchange="updateLayoutPref(this.id, 'shadow-tracker-card')"><span class="layout-slider"></span></label>
+  </div>
+  <div class="layout-toggle-row">
+    <span class="layout-toggle-label">Deviation Grids</span>
+    <label class="layout-switch"><input type="checkbox" id="toggle-grid-card" onchange="updateLayoutPref(this.id, 'grid-card')"><span class="layout-slider"></span></label>
+  </div>
+  <div class="layout-toggle-row">
+    <span class="layout-toggle-label">Orderflow Footprint</span>
+    <label class="layout-switch"><input type="checkbox" id="toggle-footprint-card" onchange="updateLayoutPref(this.id, 'footprint-card')"><span class="layout-slider"></span></label>
+  </div>
+  <div class="layout-toggle-row">
+    <span class="layout-toggle-label">🌊 Volume Regime</span>
+    <label class="layout-switch"><input type="checkbox" id="toggle-volume-card" onchange="updateLayoutPref(this.id, 'volume-card')"><span class="layout-slider"></span></label>
+  </div>
+  <div class="layout-toggle-row">
+    <span class="layout-toggle-label">⚡ MTF Bias Matrix</span>
+    <label class="layout-switch"><input type="checkbox" id="toggle-mtf-bias-card" onchange="updateLayoutPref(this.id, 'mtf-bias-card')"><span class="layout-slider"></span></label>
+  </div>
+  <div class="layout-toggle-row">
+    <span class="layout-toggle-label">📜 Event Audit Log</span>
+    <label class="layout-switch"><input type="checkbox" id="toggle-event-log-card" onchange="updateLayoutPref(this.id, 'event-log-card')"><span class="layout-slider"></span></label>
+  </div>
+  <div class="layout-toggle-row">
+    <span class="layout-toggle-label">🏦 Smart Money Concepts</span>
+    <label class="layout-switch"><input type="checkbox" id="toggle-smc-card" onchange="updateLayoutPref(this.id, 'smc-card')"><span class="layout-slider"></span></label>
+  </div>
+
+  <div style="font-size:11px; color:#71717a; margin:24px 0 16px; font-weight:normal; text-transform:uppercase; letter-spacing:1.5px; border-top:1px solid rgba(255,255,255,0.05); padding-top:24px;">SRSI Engine Settings</div>
+  <div style="display:flex; flex-direction:column; gap:8px;">
+    <span style="font-size:11px; color:var(--text2)">Calculation Mode</span>
+    <select id="srsi-mode" onchange="changeSrsiMode()" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:#fff;font-family:var(--mono);;font-size:12px;padding:10px;cursor:pointer;outline:none;width:100%;">
+      <option value="standard">Standard (STD)</option>
+      <option value="adaptive">Adaptive (ADP)</option>
+      <option value="ehlers">Ehlers Smoothed (EHL)</option>
+    </select>
+    <p style="font-size:10px; color:#71717a; line-height:1.4; margin-top:4px;">EHL mode activates granular K-smoothing controls on the dashboard grid.</p>
+  </div>
+</div>
+
+<!-- CONNECTION STATUS BAR -->
+<div id="conn-status"></div>
+
+<!-- STICKY HEADER WRAPPER -->
+<div id="omni-top-sticky">
+  <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+    <a href="/terminal" id="sys-pill" title="OpenWRT Terminal" style="text-decoration:none;font-weight:normal;font-size:11px;color:#a1a1aa;padding:8px 10px;background:rgba(255,255,255,0.05);border-radius:12px;border:1px solid rgba(255,255,255,0.08);display:flex;gap:6px;align-items:center;">
+        <span id="st-temp">--°C</span> | <span id="st-mem">--%</span>
+    </a>
+    <button onclick="toggleLayoutDrawer()" style="background:transparent;border:1px solid rgba(255,255,255,0.1);padding:7px 12px;border-radius:12px;color:#a1a1aa;cursor:pointer;font-size:11px;font-family:var(--body),sans-serif;font-weight:normal;display:flex;align-items:center;gap:6px;transition:all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.05)';this.style.color='#fff'" onmouseout="this.style.background='transparent';this.style.color='#a1a1aa'">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      STYLE
+    </button>
+    <div class="search-box" style="display:flex;gap:8px;align-items:center">
+      <input type="text" id="asset-input" placeholder="SYMBOL..." list="asset-list" aria-label="Trading symbol input" style="border-radius:12px;background:rgba(255,255,255,0.05);color:#fff;border:1px solid rgba(255,255,255,0.1);padding:6px 12px;width:110px;outline:none;font-family:var(--mono);">
+      <datalist id="asset-list"></datalist>
+      <button id="start-btn" onclick="toggleOmni()" style="padding:6px 16px;border-radius:12px;background:#10b981;color:#000;font-weight:normal;border:none;cursor:pointer;font-family:var(--mono);">▶</button>
+      <button id="telegram-btn" onclick="sendTelegramAlert()" style="padding:6px 12px;border-radius:12px;background:rgba(59,130,246,0.2);color:#3b82f6;font-weight:normal;border:1px solid rgba(59,130,246,0.5);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;" title="Kirim Snapshot ke Telegram">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+      </button>
+      <div id="price-big" class="sticky-price" style="margin-left:8px;">—</div>
+      <a href="#" target="_blank" id="asset-class-badge" style="display:none; text-decoration:none; cursor:pointer; font-family:var(--mono); font-size:10px; padding:4px 8px; border-radius:6px; margin-left:8px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.05); color:#a1a1aa; font-weight:bold; letter-spacing:0.5px;"></a>
+    </div>
+    <!-- 5-GATE -->
+    <div id="five-gate-tracker" style="display:flex; justify-content:center; gap:8px;">
+      <div id="five-gate-dir-label" style="font-family:var(--mono); font-size:10px; padding:0 8px; border-radius:6px; background:rgba(255,255,255,0.05); color:#a1a1aa; border:1px solid rgba(255,255,255,0.1); font-weight:bold; display:flex; align-items:center; height:24px;">WAIT</div>
+      <div class="gate-dot" id="g-mode" title="Macro Mode"><span class="g-lbl" style="font-size:8px;color:#71717a;font-family:var(--mono);">M</span><div class="g-light" style="width:6px;height:6px;border-radius:50%;background:#3f3f46;margin:auto;margin-top:2px;"></div></div>
+      <div class="gate-dot" id="g-srsi" title="SRSI 1H & 15m"><span class="g-lbl" style="font-size:8px;color:#71717a;font-family:var(--mono);">S</span><div class="g-light" style="width:6px;height:6px;border-radius:50%;background:#3f3f46;margin:auto;margin-top:2px;"></div></div>
+      <div class="gate-dot" id="g-flow" title="Order Flow"><span class="g-lbl" style="font-size:8px;color:#71717a;font-family:var(--mono);">O</span><div class="g-light" style="width:6px;height:6px;border-radius:50%;background:#3f3f46;margin:auto;margin-top:2px;"></div></div>
+      <div class="gate-dot" id="g-tens" title="Tension"><span class="g-lbl" style="font-size:8px;color:#71717a;font-family:var(--mono);">T</span><div class="g-light" style="width:6px;height:6px;border-radius:50%;background:#3f3f46;margin:auto;margin-top:2px;"></div></div>
+      <div class="gate-dot" id="g-aix" title="AIx Gate"><span class="g-lbl" style="font-size:8px;color:#71717a;font-family:var(--mono);">A</span><div class="g-light" style="width:6px;height:6px;border-radius:50%;background:#3f3f46;margin:auto;margin-top:2px;"></div></div>
+    </div>
+  </div>
+
+  <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; max-width:100%; overflow-x:hidden;">
+    <div id="atr-badge" class="sticky-signal" style="background:rgba(255,255,255,0.05);color:#a1a1aa; border:1px solid rgba(255,255,255,0.1); font-size:10px;">
+      <span style="color:#71717a; font-weight:700;">ATR</span>
+      <span id="atr-multi-vals" style="color:#fff; margin-left:6px; font-family:var(--mono);">—</span>
+    </div>
+    <div id="aix-gate-badge" class="sticky-signal" style="display:none;background:rgba(244,63,94,0.1);color:#f43f5e;">AIx BLOCK</div>
+    <div id="macro-risk-gate-badge" class="sticky-signal" style="display:none;background:rgba(244,63,94,0.15);border:1px solid rgba(244,63,94,0.3);color:#f43f5e;font-weight:bold;font-size:11px;">☢️ TOXIC MACRO</div>
+    <div id="header-mtf-confluence-badge" class="mtf-confluence-badge sticky-signal" style="display:flex;align-items:center;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#a1a1aa;white-space:nowrap;font-size:11px;">WAITING FUSION</div>
+    <div id="usdt-d-badge" class="sticky-signal" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#a1a1aa;font-size:10px;display:flex;align-items:center;">
+      <span style="color:#71717a;font-weight:700;">USDT.D</span>
+      <span id="usdt-d-val" style="color:#fff;font-family:var(--mono);font-weight:bold;margin-left:6px;">—</span>
+      <span id="usdt-d-trend" style="font-family:var(--mono);font-size:9px;margin-left:4px;"></span>
+    </div>
+    <div id="btc-corr-badge" class="sticky-signal" style="background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.2);color:#f59e0b;font-size:10px;">
+      <span style="color:#71717a;font-weight:700;">BTC CORR</span>
+      <span id="btc-corr-val" style="color:#f59e0b;font-family:var(--mono);font-weight:bold;margin-left:6px;">—</span>
+    </div>
+    <div id="market-session-badge" class="sticky-signal" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#a1a1aa;font-size:10px;display:flex;align-items:center;">
+      <span style="color:#71717a;font-weight:700;">SESSION</span>
+      <span id="market-session-val" style="color:#fff;font-family:var(--mono);font-weight:bold;margin-left:6px;">—</span>
+      <span id="market-session-timer" style="color:#71717a;font-family:var(--mono);margin-left:6px;font-size:9px;opacity:0.8;">—</span>
+    </div>
+  </div>
+
+  <!-- SECOND HEADER ROW: Forensic Metrics -->
+  <div class="unified-row" style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.3); padding:8px 16px; border-radius:12px; flex-wrap:nowrap; gap:12px; border:1px solid rgba(255,255,255,0.03); overflow-x:auto; scrollbar-width:none;">
+      <!-- TENSION -->
+      <div style="display:flex; flex-direction:column; align-items:flex-start; gap:2px;">
+         <span style="font-size:8px;color:#71717a;font-family:var(--body);">TENSION</span>
+         <span id="tension-val" style="font-size:11px;font-family:var(--mono);;color:#fff;font-weight:normal;">—</span>
+      </div>
+      <!-- Z-SCORE -->
+      <div style="display:flex; flex-direction:column; align-items:flex-start; gap:2px;">
+         <span style="font-size:8px;color:#71717a;font-family:var(--body);">Z-SCORE</span>
+         <span id="z-score-val" style="font-size:11px;font-family:var(--mono);;color:#fff;font-weight:normal;">—</span>
+      </div>
+      <!-- TAKER & PULSE -->
+      <div style="display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-width:50px;">
+         <span style="font-size:8px;color:#71717a;font-family:var(--body);">TAKER</span>
+         <span id="taker" style="font-size:11px;font-family:var(--mono);;color:#fff;font-weight:normal;">—</span>
+         <div class="taker-pulse-wrap" style="width:100%;height:4px;"><div id="taker-pulse" class="taker-pulse-bar" style="width:50%"></div></div>
+      </div>
+      <!-- OI TOTAL -->
+      <div style="display:flex; flex-direction:column; align-items:flex-start; gap:2px;">
+         <span style="font-size:8px;color:#71717a;font-family:var(--body);">OI TOTAL</span>
+         <span id="oi-chg-sub" class="vol-ratio" style="padding:0;background:transparent;font-size:11px;">—</span>
+         <span id="oi" class="vol-usdt" style="margin-top:0; font-size:9px;">—</span>
+      </div>
+      
+      <!-- VOLUMES -->
+       <div style="display:flex; flex-direction:column; align-items:flex-start; gap:2px;">
+           <span style="font-size:8px;color:#71717a;font-family:var(--body);">V5M</span>
+           <span id="vol-5m-ratio" class="vol-ratio" style="font-size:10px; padding:1px 4px;">—</span>
+           <span id="vol-5m-usdt" class="vol-usdt" style="font-size:9px; padding:1px 4px;">—</span>
+       </div>
+       <div style="display:flex; flex-direction:column; align-items:flex-start; gap:2px;">
+           <span style="font-size:8px;color:#71717a;font-family:var(--body);">V15M</span>
+           <span id="vol-15m-ratio" class="vol-ratio" style="font-size:10px; padding:1px 4px;">—</span>
+           <span id="vol-15m-usdt" class="vol-usdt" style="font-size:9px; padding:1px 4px;">—</span>
+       </div>
+       <div style="display:flex; flex-direction:column; align-items:flex-start; gap:2px;">
+           <span style="font-size:8px;color:#71717a;font-family:var(--body);">V24H</span>
+           <span id="vol-1d-ratio" class="vol-ratio" style="font-size:10px; padding:1px 4px;">—</span>
+           <span id="vol-1d-usdt" class="vol-usdt" style="font-size:9px; padding:1px 4px;">—</span>
+       </div>
+       
+       <div style="display:flex; align-items:center; gap:6px;">
+           <span class="fund-label" style="font-size:8px;color:#71717a;font-family:var(--body);">FUNDING</span>
+           <span id="funding" style="font-size:12px;font-family:var(--mono);;color:#10b981;font-weight:normal;">—</span>
+           <span id="funding-time" style="font-size:8px;font-family:var(--mono);;color:#71717a;">—</span>
+       </div>
+  </div>
+
+  <!-- GLOBAL REVERSAL HEAT GAUGE (INSTITUTIONAL GRADE) -->
+  <div style="width:100%; padding:0 8px; margin-top:6px; box-sizing:border-box;">
+      <div style="display:flex;justify-content:space-between;font-size:8px;font-family:var(--mono);color:#71717a;margin-bottom:2px;padding:0 4px;">
+        <span style="letter-spacing:1px;font-weight:700;">REVERSAL HEAT GAUGE</span>
+        <span id="global-reversal-val" style="color:var(--green);font-weight:bold;">0%</span>
+      </div>
+      <div style="width:100%; height:3px; background:rgba(255,255,255,0.05); border-radius:2px; overflow:hidden;">
+        <div id="global-reversal-bar" style="height:100%; width:0%; background:var(--green); transition:width 0.6s cubic-bezier(0.16, 1, 0.3, 1), background 0.6s, box-shadow 0.6s; box-shadow: 0 0 6px var(--green);"></div>
+      </div>
+  </div>
+
+  <!-- GOLDEN FINGERPRINT GAUGE (TENSION) -->
+  <div style="width:100%; padding:0 8px; margin-top:6px; box-sizing:border-box;">
+      <div style="display:flex;justify-content:space-between;font-size:8px;font-family:var(--mono);color:#71717a;margin-bottom:2px;padding:0 4px;">
+        <span style="letter-spacing:1px;font-weight:700;">GOLDEN FINGERPRINT (MATCH)</span>
+        <span id="golden-val" style="color:#71717a;font-weight:bold;">0%</span>
+      </div>
+      <div style="width:100%; height:3px; background:rgba(255,255,255,0.05); border-radius:2px; overflow:hidden;">
+        <div id="golden-bar" style="height:100%; width:0%; background:#71717a; transition:width 0.6s cubic-bezier(0.16, 1, 0.3, 1), background 0.6s, box-shadow 0.6s;"></div>
+      </div>
+  </div>
+
+</div>
+
+<div id="main" class="sentinel-grid" style="padding-top:80px; padding-bottom:120px; max-width: 100vw; overflow-x: hidden; box-sizing: border-box;">
+
+  <div id="sortable-grid" class="dashboard-masonry">
+    <!-- EXIT RADAR (DUAL DIRECTIONAL) -->
+    <div class="glass-panel-v2" id="exit-radar-card" data-id="exit-radar-card">
+      <div class="zone-title emerald" style="margin-bottom:8px; color:var(--text1);" title="Drag to move">🎯 EXIT RADAR (DUAL DIRECTIONAL)</div>
+      <div style="display:flex; justify-content:space-between; gap:12px;">
+        <!-- LONG RADAR -->
+        <div style="flex:1; background:rgba(0,0,0,0.3); padding:16px; border-radius:12px; border:1px solid rgba(255,255,255,0.05); text-align:center;">
+          <div style="font-size:12px; color:#71717a; font-family:var(--body); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">LONG POSITION</div>
+          <div id="radar-long-status" style="font-size:28px; font-family:var(--mono); font-weight:bold; color:#a1a1aa; letter-spacing:2px; transition:all 0.3s; margin-bottom:12px; text-shadow: 0 0 10px rgba(0,0,0,0.5);">STANDBY</div>
+          <div id="radar-long-tags" style="font-size:11px; color:#71717a; font-family:var(--mono); letter-spacing:0.5px; min-height:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+        </div>
+        <!-- SHORT RADAR -->
+        <div style="flex:1; background:rgba(0,0,0,0.3); padding:16px; border-radius:12px; border:1px solid rgba(255,255,255,0.05); text-align:center;">
+          <div style="font-size:12px; color:#71717a; font-family:var(--body); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">SHORT POSITION</div>
+          <div id="radar-short-status" style="font-size:28px; font-family:var(--mono); font-weight:bold; color:#a1a1aa; letter-spacing:2px; transition:all 0.3s; margin-bottom:12px; text-shadow: 0 0 10px rgba(0,0,0,0.5);">STANDBY</div>
+          <div id="radar-short-tags" style="font-size:11px; color:#71717a; font-family:var(--mono); letter-spacing:0.5px; min-height:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Forensic Pulse -->
+    <div class="glass-panel-v2" id="cmd-card" data-id="cmd-card">
+      <div class="zone-title emerald" title="Drag to move">FORENSIC PULSE</div>
+      
+      <!-- Primary Alerts (Moved from Header) -->
+      <div style="display:flex; justify-content:center; gap:12px; margin-bottom:12px; flex-wrap:wrap;">
+        <div id="signal-badge" style="padding:4px 16px; border-radius:24px; font-weight:normal; font-size:11px; letter-spacing:1px; border:1px solid rgba(255,255,255,0.2); text-transform:uppercase; transition:all 0.4s; font-family:var(--mono); background:rgba(255,255,255,0.05); color:#a1a1aa; text-align:center;">STANDBY</div>
+        <div id="macd-badge" style="padding:4px 12px; border-radius:20px; font-weight:normal; font-size:11px; letter-spacing:1px; border:1px solid transparent; transition:all 0.4s; font-family:var(--mono); background:rgba(59,130,246,0.1); color:#3b82f6;">—</div>
+        <div id="engine-confidence-badge" style="padding:4px 12px; border-radius:20px; font-weight:normal; font-size:11px; letter-spacing:1px; border:1px solid transparent; transition:all 0.4s; font-family:var(--mono); background:rgba(255,255,255,0.05); color:#a1a1aa; display:none;">CONF: 50%</div>
+      </div>
+      
+      <!-- SCALP-GRADE -->
+      <div class="scalp-bar" style="margin-bottom:16px; background:rgba(0,0,0,0.4); padding:10px 16px; border-radius:16px; display:flex; gap:16px; align-items:center; border:1px solid rgba(255,255,255,0.03);">
+        <div class="scalp-item" style="display:flex; flex-direction:column; gap:2px;"><span class="scalp-lbl" style="font-size:9px;color:#71717a;font-family:var(--body);;letter-spacing:1px;">SPREAD</span><span id="ob-spread" class="scalp-val" style="font-family:var(--mono);;font-size:12px;color:#a1a1aa;">—</span></div>
+        <div class="scalp-item" style="display:flex; flex-direction:column; gap:2px;"><span class="scalp-lbl" style="font-size:9px;color:#71717a;font-family:var(--body);;letter-spacing:1px;">IMBALANCE</span><span id="ob-imbalance" class="scalp-val" style="font-family:var(--mono);;font-size:12px;color:#a1a1aa;">—</span></div>
+        <div class="scalp-item scalp-flash" style="margin-left:auto;"><span id="whale-flash" style="opacity:0.4;font-family:var(--mono);font-size:10px;">HFT —</span></div>
+        <div class="scalp-item scalp-flash"><span id="liq-flash" style="opacity:0.4;font-family:var(--mono);;font-size:10px;">LIQ —</span></div>
+      </div>
+      
+      <!-- MTF CONFLUENCE (SRSI HORIZONTAL ROW) -->
+      <div class="srsi-horizontal-row" style="margin-bottom:16px; background:rgba(255,255,255,0.02); padding:16px 24px; border-radius:16px; border:1px solid rgba(255,255,255,0.05); display:grid; grid-template-columns: repeat(6, 1fr); gap:12px; align-items:center;">
+        
+        <!-- SRSI items horizontally (clickable for canvas TF selection) -->
+        <div class="srsi-tf-btn active-tf" onclick="setSrsiCanvasTf('1m')" data-srsi-tf="1m" style="display:flex; flex-direction:column; align-items:center; gap:6px;"><div style="display:flex;align-items:center;gap:4px;"><span style="font-size:10px;color:#71717a;font-family:var(--body);;">1M</span><input type="number" class="ehlers-k-inline" data-tf="1m" onclick="event.stopPropagation()" onchange="changeEhlersK(event)" style="display:none; width:22px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:4px; color:#00ccff; font-family:var(--mono);; font-size:9px; padding:2px 0; text-align:center; outline:none;"></div><span id="srsi-1m" style="font-size:10px;font-family:var(--mono);;color:#fff;font-weight:normal;">—</span></div>
+        <div class="srsi-tf-btn" onclick="setSrsiCanvasTf('3m')" data-srsi-tf="3m" style="display:flex; flex-direction:column; align-items:center; gap:6px;"><div style="display:flex;align-items:center;gap:4px;"><span style="font-size:10px;color:#71717a;font-family:var(--body);;">3M</span><input type="number" class="ehlers-k-inline" data-tf="3m" onclick="event.stopPropagation()" onchange="changeEhlersK(event)" style="display:none; width:22px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:4px; color:#00ccff; font-family:var(--mono);; font-size:9px; padding:2px 0; text-align:center; outline:none;"></div><span id="srsi-3m" style="font-size:10px;font-family:var(--mono);;color:#fff;font-weight:normal;">—</span></div>
+        <div class="srsi-tf-btn" onclick="setSrsiCanvasTf('5m')" data-srsi-tf="5m" style="display:flex; flex-direction:column; align-items:center; gap:6px;"><div style="display:flex;align-items:center;gap:4px;"><span style="font-size:10px;color:#71717a;font-family:var(--body);;">5M</span><input type="number" class="ehlers-k-inline" data-tf="5m" onclick="event.stopPropagation()" onchange="changeEhlersK(event)" style="display:none; width:22px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:4px; color:#00ccff; font-family:var(--mono);; font-size:9px; padding:2px 0; text-align:center; outline:none;"></div><span id="srsi-5" style="font-size:10px;font-family:var(--mono);;color:#fff;font-weight:normal;">—</span></div>
+        <div class="srsi-tf-btn" onclick="setSrsiCanvasTf('15m')" data-srsi-tf="15m" style="display:flex; flex-direction:column; align-items:center; gap:6px;"><div style="display:flex;align-items:center;gap:4px;"><span style="font-size:10px;color:#71717a;font-family:var(--body);;">15M</span><input type="number" class="ehlers-k-inline" data-tf="15m" onclick="event.stopPropagation()" onchange="changeEhlersK(event)" style="display:none; width:22px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:4px; color:#00ccff; font-family:var(--mono);; font-size:9px; padding:2px 0; text-align:center; outline:none;"></div><span id="srsi-15" style="font-size:10px;font-family:var(--mono);;color:#fff;font-weight:normal;">—</span></div>
+        <div class="srsi-tf-btn" onclick="setSrsiCanvasTf('1h')" data-srsi-tf="1h" style="display:flex; flex-direction:column; align-items:center; gap:6px;"><div style="display:flex;align-items:center;gap:4px;"><span style="font-size:10px;color:#71717a;font-family:var(--body);;">1H</span><input type="number" class="ehlers-k-inline" data-tf="1h" onclick="event.stopPropagation()" onchange="changeEhlersK(event)" style="display:none; width:22px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:4px; color:#00ccff; font-family:var(--mono);; font-size:9px; padding:2px 0; text-align:center; outline:none;"></div><span id="srsi-1" style="font-size:10px;font-family:var(--mono);;color:#fff;font-weight:normal;">—</span></div>
+        <div class="srsi-tf-btn" onclick="setSrsiCanvasTf('4h')" data-srsi-tf="4h" style="display:flex; flex-direction:column; align-items:center; gap:6px;"><div style="display:flex;align-items:center;gap:4px;"><span style="font-size:10px;color:#71717a;font-family:var(--body);;">4H</span><input type="number" class="ehlers-k-inline" data-tf="4h" onclick="event.stopPropagation()" onchange="changeEhlersK(event)" style="display:none; width:22px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:4px; color:#00ccff; font-family:var(--mono);; font-size:9px; padding:2px 0; text-align:center; outline:none;"></div><span id="srsi-4" style="font-size:10px;font-family:var(--mono);;color:#fff;font-weight:normal;">—</span></div>
+      </div>
+
+      <!-- SRSI CANVAS SPARKLINE (%K / %D Lines) -->
+      <div class="stat-box" id="srsi-canvas-wrap" style="margin-bottom:16px; background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);padding:12px 16px;border-radius:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-size:9px;color:#71717a;font-family:var(--body);;text-transform:uppercase;letter-spacing:1px;">SRSI %K / %D — <span id="srsi-canvas-tf-label" style="color:#00ccff;">1M</span></span>
+            <span id="srsi-div-badge" style="display:none; font-size:8px; padding:2px 4px; border-radius:4px; font-weight:bold;">DIV</span>
+            <button onclick="openAdvConfigModal()" style="background:transparent;border:none;cursor:pointer;opacity:0.6;font-size:11px;padding:0;margin-left:4px;" title="Advanced Indicator Config">⚙️</button>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span style="font-size:8px;font-family:var(--mono);;color:#00ccff;">━ %K</span>
+            <span style="font-size:8px;font-family:var(--mono);;color:#5eead4;">┅ %D</span>
+          </div>
+        </div>
+        <canvas id="srsi-canvas"></canvas>
+      </div>
+
+      <!-- FUSED WITH HEADER -->
+
+      <!-- RSI CANVAS SPARKLINE + SMA Smoothing -->
+      <div class="stat-box" id="rsi-canvas-wrap" style="margin-bottom:16px; background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);padding:12px 16px;border-radius:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <div style="display:flex;align-items:center;gap:6px;position:relative;">
+            <span style="font-size:9px;color:#71717a;font-family:var(--body);text-transform:uppercase;letter-spacing:1px;">RSI — <span id="rsi-canvas-tf-label" style="color:#f59e0b;">1M</span></span>
+            <button onclick="openAdvConfigModal()" style="background:transparent;border:none;cursor:pointer;opacity:0.6;font-size:11px;padding:0;margin-left:4px;" title="Advanced Indicator Config">⚙️</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span id="rsi-val-label" style="font-size:10px;font-family:var(--mono);color:#f59e0b;font-weight:bold;">—</span>
+            <span id="rsi-sma-label" style="font-size:10px;font-family:var(--mono);color:#a78bfa;font-weight:bold;">—</span>
+          </div>
+        </div>
+        <canvas id="rsi-canvas"></canvas>
+      </div>
+
+      <!-- CVD SPARKLINE (Canvas — Directional Coloring) -->
+      <div class="stat-box" style="margin-bottom:16px; background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);padding:16px;border-radius:16px;text-align:center;">
+        <div style="display:flex;justify-content:center;align-items:center; gap:8px;">
+          <span class="stat-lbl" style="font-size:10px;color:#71717a;font-family:var(--body);">CVD/MIN</span>
+          <span class="stat-sub" id="cvd-vel" style="font-size:10px;font-family:var(--mono);;color:#f59e0b;font-weight:normal;">—</span>
+        </div>
+        <b class="stat-val" id="cvd" style="font-size:24px;font-family:var(--mono);;color:#fff;display:block;margin:8px 0;">—</b>
+        <canvas id="cvd-canvas"></canvas>
+      </div>
+
+      <!-- POC ACCORDION BAR -->
+      <div class="accordion-header no-mt" style="--acc-bg:rgba(251,191,36,0.03); --acc-border:rgba(251,191,36,0.08);">
+        <div class="accordion-header-title" style="--acc-color:#fbbf24;">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span>POC MATRIX</span>
+        </div>
+        <button id="toggle-poc-btn" class="accordion-toggle-btn" onclick="togglePocGroup()" style="--acc-btn-bg:rgba(251,191,36,0.08); --acc-btn-border:rgba(251,191,36,0.2); --acc-color:#fbbf24;">
+          <span id="poc-toggle-icon">👁️</span> <span id="poc-toggle-text">HIDE</span>
+        </button>
+      </div>
+
+      <!-- COLLAPSIBLE POC CONTAINER -->
+      <div id="poc-group-container" style="transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); max-height: 1200px; opacity: 1; overflow: hidden;">
+        <!-- POC SPARKLINE (Canvas — Value Area Trend) -->
+        <div class="stat-box" style="margin-bottom:16px; background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);padding:16px;border-radius:16px;text-align:center;">
+          <div style="display:flex;justify-content:center;align-items:center; gap:8px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <span class="stat-lbl" style="font-size:10px;color:#71717a;font-family:var(--body);">VALUE POC</span>
+            </div>
+            <span class="stat-sub" id="poc-trend-val" style="font-size:9px;font-family:var(--mono);;color:#fbbf24;font-weight:normal;opacity:0.8;">HISTORICAL RAIL</span>
+          </div>
+          <b class="stat-val" id="poc-price-val" style="font-size:24px;font-family:var(--mono);;color:#fff;display:block;margin:8px 0;">—</b>
+          <canvas id="poc-canvas"></canvas>
+        </div>
+
+        <!-- FRVP (Persistent Fixed Range Volume Profile) -->
+        <div id="frvp-section" class="stat-box" style="margin-bottom:16px; background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);padding:16px;border-radius:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center; margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6M6 20V10M18 20V4"></path></svg>
+              <span class="stat-lbl" style="font-size:10px;color:#71717a;font-family:var(--body);">PERSISTENT FRVP</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <div class="srsi-tf-btn active-tf" onclick="_setFrvpRange(3600, this)" style="font-size:8px;">1H</div>
+              <div class="srsi-tf-btn" onclick="_setFrvpRange(14400, this)" style="font-size:8px;">4H</div>
+              <div class="srsi-tf-btn" onclick="_setFrvpRange(86400, this)" style="font-size:8px;">24H</div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-family:var(--mono);; font-size:16px; font-weight:700;">
+              <div style="color:rgba(34,211,238,0.8);">VAH: <span id="frvp-vah">—</span></div>
+              <div style="color:#fbbf24;">POC: <span id="frvp-poc">—</span></div>
+              <div style="color:rgba(34,211,238,0.8);">VAL: <span id="frvp-val">—</span></div>
+          </div>
+          <canvas id="frvp-canvas" style="width:100%; height:140px; display:block;"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ZONE 2: 🧠 PSYCHOLOGY FORENSIC (SENTINEL MODE) -->
+    <div class="glass-panel-v2" id="psy-card" data-id="psy-card">
+    <div class="zone-title" style="color:var(--text1)" title="Drag to move">🧠 PSYCHOLOGY FORENSIC - SENTINEL MODE</div>
+    <div class="psy-grid" style="display:flex;flex-direction:column;gap:16px;margin-top:16px;">
+      <!-- Verdict & Flow -->
+      <div class="psy-status-box">
+        <div class="psy-status-title psy-verdict-text" id="psy-verdict">BALANCED FLOW</div>
+        <div class="psy-status-desc" id="psy-desc">Market psychology is neutral. Calibrating volume DNA...</div>
+        
+        <!-- Absorption Intensity Bar (EVR) -->
+        <div id="evr-bar-wrap" style="margin-top:16px; display:none;">
+          <div style="display:flex;justify-content:space-between;font-size:9px;font-family:var(--body);;color:#71717a;margin-bottom:6px;letter-spacing:1px;text-transform:uppercase;">
+            <span>ABSORPTION INTENSITY (EVR)</span>
+            <span id="evr-val-label" style="color:#fff; font-weight:normal;">0x</span>
+          </div>
+          <div style="background:rgba(255,255,255,0.05);border-radius:4px;height:4px;position:relative;overflow:hidden;">
+            <div id="evr-bar" style="position:absolute;left:0;top:0;height:100%;width:0%;background:var(--blue);box-shadow:0 0 10px var(--blue);transition:width 0.6s cubic-bezier(0.16, 1, 0.3, 1);"></div>
+          </div>
+        </div>
+
+        <div class="psy-div-container" id="psy-div-container" style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;"></div>
+        
+         <!-- Directional Bias — THE answer to "naik atau turun?" -->
+         <div id="dir-bias-wrap" style="margin-top:16px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:space-between;">
+           <div style="display:flex;align-items:center;gap:8px;">
+             <span style="font-size:11px;font-family:var(--body);color:#ffffff;letter-spacing:1px;text-transform:uppercase;">DIRECTIONAL BIAS</span>
+             <span id="dir-bias-label" style="font-size:13px;font-family:var(--mono);;font-weight:normal;color:#a1a1aa;">⚖️ NEUTRAL</span>
+           </div>
+           <div style="display:flex;align-items:center;gap:8px;">
+             <span id="tri-abs-badge" style="display:none;font-size:10px;font-family:var(--mono);;padding:3px 8px;border-radius:6px;letter-spacing:0.5px;font-weight:700;"></span>
+             <span id="trap-badge" style="display:none;font-size:10px;font-family:var(--mono);padding:3px 8px;border-radius:6px;letter-spacing:0.5px;font-weight:700;border:1px solid transparent;"></span>
+             <span id="dir-bias-detail" style="font-size:11px;font-family:var(--mono);color:#ffffff;"></span>
+           </div>
+         </div>
+
+        <!-- Probability Bar -->
+        <div id="pressure-bar-wrap" style="margin-top:20px;">
+          <div style="display:flex;justify-content:space-between;font-size:10px;font-family:var(--mono),monospace;color:#a1a1aa;margin-bottom:8px;">
+            <span>REVERSAL PROBABILITY</span>
+            <span id="psy-sentiment-val" style="color:#fff; font-weight:normal;">0%</span>
+          </div>
+          <div style="background:rgba(255,255,255,0.05);border-radius:8px;height:8px;position:relative;overflow:hidden;">
+            <div id="psy-pressure-bar" style="position:absolute;left:0;top:0;height:100%;width:0%;background:var(--blue);border-radius:8px;transition:width 0.6s cubic-bezier(0.16, 1, 0.3, 1), background 0.6s;"></div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+
+      <!-- DNA PILLS -->
+      <div class="psy-dna-wrap" id="psy-dna-wrap" style="border-top:1px solid rgba(255,255,255,0.05); padding-top:16px; margin-top:16px;">
+        <div class="psy-dna-container" id="psy-dna-container" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div class="dna-pill dna-neut" style="background:rgba(255,255,255,0.05);padding:4px 10px;border-radius:12px;font-size:10px;font-family:var(--mono);;color:#a1a1aa;"><span>EFFORT</span> NEUTRAL</div>
+        </div>
+      </div>
+    
+    <!-- Wyckoff Phase Badge -->
+    <div id="wyckoff-badge" style="display:none;margin-top:20px;width:100%;"></div>
+
+    <!-- TAPE ACCORDION BAR -->
+    <div class="accordion-header" style="--acc-bg:rgba(0,204,255,0.03); --acc-border:rgba(0,204,255,0.08);">
+      <div class="accordion-header-title" style="--acc-color:#00ccff;">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#00ccff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+        <span>FORENSIC TAPE</span>
+      </div>
+      <button id="toggle-tape-btn" class="accordion-toggle-btn" onclick="toggleTapeGroup()" style="--acc-btn-bg:rgba(0,204,255,0.08); --acc-btn-border:rgba(0,204,255,0.2); --acc-color:#00ccff;">
+        <span id="tape-toggle-icon">👁️</span> <span id="tape-toggle-text">HIDE</span>
+      </button>
+    </div>
+
+    <!-- COLLAPSIBLE TAPE CONTAINER -->
+    <div id="tape-group-container" style="transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); max-height: 400px; opacity: 1; overflow: hidden;">
+      <div id="tape-wrap" style="background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.05); border-radius:16px; padding:2px; position:relative; overflow:hidden;">
+        <canvas id="tape-canvas" style="height:90px;width:100%;display:block;"></canvas>
+        
+        <!-- Velocity Lane -->
+        <div style="border-top:1px solid rgba(255,255,255,0.03); margin:4px 8px; padding-top:8px;">
+          <div style="font-size:8px;font-family:var(--body);;color:#ffffff;letter-spacing:1px;margin-bottom:6px;display:flex;align-items:center;gap:6px;text-transform:uppercase;opacity:0.85;">
+            <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:#f59e0b"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+            CVD VELOCITY TREND
+          </div>
+          <canvas id="momentum-canvas" style="height:30px;width:100%;display:block;"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORENSIC SIGNALS ACCORDION BAR -->
+    <div class="accordion-header" style="--acc-bg:rgba(244,63,94,0.03); --acc-border:rgba(244,63,94,0.08);">
+      <div class="accordion-header-title" style="--acc-color:#f43f5e;">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <span>FORENSIC SIGNALS & RISKS</span>
+      </div>
+      <button id="toggle-signals-btn" class="accordion-toggle-btn" onclick="toggleSignalsGroup()" style="--acc-btn-bg:rgba(244,63,94,0.08); --acc-btn-border:rgba(244,63,94,0.2); --acc-color:#f43f5e;">
+        <span id="signals-toggle-icon">👁️</span> <span id="signals-toggle-text">HIDE</span>
+      </button>
+    </div>
+
+    <!-- COLLAPSIBLE SIGNALS CONTAINER -->
+    <div id="signals-group-container" style="transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); max-height: 400px; opacity: 1; overflow: hidden;">
+      <div id="psy-tactical-container" style="display:flex;flex-direction:column;gap:8px;margin-top:0px;border-top:none;padding-top:0px;"></div>
+    </div>
+
+    </div>
+
+    <!-- ORDERFLOW FOOTPRINT (v17.11) -->
+    <div class="glass-panel-v2" id="footprint-card" data-id="footprint-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <div class="zone-title emerald" style="margin-bottom:0;" title="Drag to move">ORDERFLOW FOOTPRINT</div>
+        <div id="fp-reset-timer" style="font-size:9px;font-family:var(--mono);;color:#71717a;">ACTIVE</div>
+      </div>
+      <div class="footprint-ladder" id="fp-ladder">
+        <div style="padding:20px;text-align:center;color:#71717a;font-size:10px;">WAITING FOR ACTIVE SYMBOL...</div>
+      </div>
+    </div>
+
+    <!-- VOLUME & ORDERFLOW CARD -->
+    <div class="glass-panel-v2" id="volume-card" data-id="volume-card">
+      <div class="zone-title" style="color:var(--text1); display:flex; justify-content:space-between; align-items:center;" title="Drag to move">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span>🌊 VOLUME REGIME & LIQUIDITY</span>
+        </div>
+      </div>
+      
+      <!-- Volume Regime Display -->
+      <div id="volume-regime-display" style="background:rgba(0,0,0,0.3); border-radius:14px; padding:16px; border:1px solid rgba(255,255,255,0.04); margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size:9px; color:#71717a; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:4px;">INSTITUTIONAL REGIME</div>
+            <div style="font-family:var(--mono); font-size:var(--fs-lg); font-weight:700;" id="volume-state-label">—</div>
+          </div>
+          <div id="volume-state-badge" style="font-size:10px; font-family:var(--mono); padding:3px 10px; border-radius:6px; background:rgba(255,255,255,0.05); color:#a1a1aa;">WAITING</div>
+        </div>
+      </div>
+
+      <!-- Liquidity Matrix (Replaces LTE) -->
+      <div style="background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.05); padding:16px; border-radius:16px; margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div style="display:flex; flex-direction:column; gap:2px;">
+            <span style="font-size:10px;color:#a1a1aa;font-family:var(--body);letter-spacing:1px;font-weight:700;">LIQUIDITY MATRIX</span>
+            <span style="font-size:9px;color:#71717a;font-family:var(--mono);">Forward Heatmap & Ghost Pivots</span>
+          </div>
+          <span class="sq-badge" id="lm-status" style="background:rgba(255,255,255,0.05);padding:6px 12px;border-radius:8px;font-family:var(--body);font-size:10px;color:#fff;">SCANNING</span>
+        </div>
+        
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; font-family:var(--mono); font-size:11px;">
+          <!-- Left Col: Walls -->
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="background:rgba(244, 63, 94, 0.05); border: 1px solid rgba(244, 63, 94, 0.2); padding: 8px; border-radius: 8px;">
+              <div style="color:#71717a; font-size:9px; margin-bottom:2px;">FW ASK WALL 🧱</div>
+              <div id="lm-ask-wall" style="color:#f43f5e;">—</div>
+            </div>
+            <div style="background:rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); padding: 8px; border-radius: 8px;">
+              <div style="color:#71717a; font-size:9px; margin-bottom:2px;">FW BID WALL 🛡️</div>
+              <div id="lm-bid-wall" style="color:#10b981;">—</div>
+            </div>
+          </div>
+          
+          <!-- Right Col: Ghosts -->
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="background:rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); padding: 8px; border-radius: 8px;">
+              <div style="color:#71717a; font-size:9px; margin-bottom:2px;">GHOST HIGH 👻</div>
+              <div id="lm-ghost-high" style="color:#e4e4e7;">—</div>
+            </div>
+            <div style="background:rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); padding: 8px; border-radius: 8px;">
+              <div style="color:#71717a; font-size:9px; margin-bottom:2px;">GHOST LOW 👻</div>
+              <div id="lm-ghost-low" style="color:#e4e4e7;">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SMC CARD -->
+    <div class="glass-panel-v2" id="smc-card" data-id="smc-card">
+      <div class="zone-title emerald" style="margin-bottom:12px;" title="Drag to move">🏦 SMART MONEY CONCEPTS</div>
+
+      <!-- Section 1: Market Structure -->
+      <div style="background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.05); padding:14px; border-radius:14px; margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div style="font-size:9px; color:#71717a; text-transform:uppercase; letter-spacing:1.5px;">MARKET STRUCTURE</div>
+          <div id="smc-trend-badge" style="font-family:var(--mono); font-size:10px; padding:3px 10px; border-radius:6px; background:rgba(255,255,255,0.05); color:#71717a; font-weight:600; letter-spacing:0.5px;">WAITING</div>
+        </div>
+        <div id="smc-trend-label" style="font-family:'Outfit'; font-size:15px; font-weight:700; color:#a1a1aa; margin-bottom:8px;">—</div>
+        <!-- Swing Timeline -->
+        <div id="smc-swing-timeline" style="display:flex; align-items:center; gap:4px; flex-wrap:wrap; font-family:var(--mono); font-size:9px; color:#71717a; min-height:18px;">
+          LOADING SWINGS...
+        </div>
+      </div>
+
+      <!-- Section 2: Structural Events -->
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <div id="smc-bos-badge" style="flex:1; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.05); padding:10px; border-radius:12px; text-align:center; display:none;">
+          <div style="font-size:8px; color:#71717a; text-transform:uppercase; margin-bottom:4px;">BOS</div>
+          <div id="smc-bos-label" style="font-family:var(--mono); font-size:12px; font-weight:600;">—</div>
+        </div>
+        <div id="smc-choch-badge" style="flex:1; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.05); padding:10px; border-radius:12px; text-align:center; display:none;">
+          <div style="font-size:8px; color:#71717a; text-transform:uppercase; margin-bottom:4px;">CHoCH</div>
+          <div id="smc-choch-label" style="font-family:var(--mono); font-size:12px; font-weight:600;">—</div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:10px;">
+        <div style="flex:1; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.05); padding:10px; border-radius:12px; text-align:center;">
+          <div style="font-size:8px; color:#71717a; text-transform:uppercase; margin-bottom:4px;">LAST HIGH DIST</div>
+          <div id="smc-dist-sh" style="font-family:var(--mono); font-size:14px; color:#f43f5e;">—</div>
+        </div>
+        <div style="flex:1; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.05); padding:10px; border-radius:12px; text-align:center;">
+          <div style="font-size:8px; color:#71717a; text-transform:uppercase; margin-bottom:4px;">LAST LOW DIST</div>
+          <div id="smc-dist-sl" style="font-family:var(--mono); font-size:14px; color:#10b981;">—</div>
+        </div>
+      </div>
+
+      <!-- Section 3: Order Blocks & FVG -->
+      <div style="background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.05); padding:12px; border-radius:14px; margin-bottom:10px;">
+        <div style="font-size:9px; color:#71717a; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">ORDER BLOCKS & FVG</div>
+        <div id="smc-ob-fvg-container" style="font-family:var(--mono); font-size:10px; color:#a1a1aa; line-height:1.8;">
+          <span style="color:#71717a;">SCANNING...</span>
+        </div>
+      </div>
+
+      <!-- Section 4: Liquidity & DNA -->
+      <div style="background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.05); padding:12px; border-radius:14px;">
+        <div style="font-size:9px; color:#71717a; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px;">LIQUIDITY & DNA</div>
+        <div id="smc-liquidity-container" style="font-family:var(--mono); font-size:10px; color:#a1a1aa; line-height:1.8; margin-bottom:8px;">
+          <span style="color:#71717a;">SCANNING...</span>
+        </div>
+        <!-- DNA Probabilities (from Quant Lab) -->
+        <div id="smc-dna-content" style="font-family:var(--mono); font-size:11px; color:#a1a1aa; line-height:1.5;">
+          WAITING FOR DNA DATA...
+        </div>
+      </div>
+    </div>
+
+    <!-- MULTI-TIMEFRAME BIAS MATRIX CARD -->
+    <div class="glass-panel-v2" id="mtf-bias-card" data-id="mtf-bias-card">
+      <div class="zone-title" style="color:var(--text1); display:flex; justify-content:space-between; align-items:center;" title="Drag to move">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span>⚡ MULTI-TIMEFRAME BIAS MATRIX</span>
+        </div>
+        <span id="mtf-confluence-badge" class="mtf-confluence-badge">MIXED CHOP</span>
+      </div>
+      
+      <div class="mtf-matrix-table-wrap">
+        <table class="mtf-matrix-table">
+          <thead>
+            <tr>
+              <th>TF</th>
+              <th>AUTO BIAS (8/21)</th>
+              <th>STRUCTURAL (21/55)</th>
+              <th>EHLERS CURVATURE</th>
+              
+            </tr>
+          </thead>
+          <tbody id="mtf-matrix-body">
+            <tr><td colspan="4" style="text-align:center; padding:20px; color:#71717a; font-size:10px;">WAITING FOR ACTIVE SYMBOL...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FORENSIC EVENT LOG CARD -->
+    <div class="glass-panel-v2 section-hidden" id="event-log-card" data-id="event-log-card">
+      <div class="zone-title" style="color:var(--text1); display:flex; justify-content:space-between; align-items:center;" title="Drag to move">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span>📜 FORENSIC EVENT LOG</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button onclick="exportForensicLog()" style="background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.3); border-radius:4px; cursor:pointer; color:#3b82f6; font-family:var(--mono); font-size:9px; padding:2px 8px; font-weight:bold;">CSV</button>
+          <button onclick="document.getElementById('event-log-content').innerHTML = ''; window.omniEventLog = [];" style="background:transparent;border:none;cursor:pointer;opacity:0.6;font-size:10px;padding:0;color:#71717a;">CLEAR</button>
+        </div>
+      </div>
+      
+      <div id="event-log-content" style="background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.05); padding:12px; border-radius:12px; height:200px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; font-family:var(--mono); font-size:10px; color:#a1a1aa;">
+      </div>
+    </div>
+
+    <!-- Wall Intel -->
+    <div class="glass-panel-v2" id="wall-card" data-id="wall-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <div class="zone-title blue" style="margin-bottom:0;" title="Drag to move">WALL INTEL</div>
+        <div style="display:flex;gap:4px;">
+          <button id="wall-view-orig" onclick="_wallView('orig')" style="font-size:9px;font-family:var(--mono);;font-weight:normal;padding:3px 8px;border-radius:6px;background:rgba(59,130,246,0.2);border:1px solid rgba(59,130,246,0.5);color:#3b82f6;cursor:pointer;">INTEL</button>
+          <button id="wall-view-depth" onclick="_wallView('depth')" style="font-size:9px;font-family:var(--mono);;font-weight:normal;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#71717a;cursor:pointer;">DEPTH</button>
+        </div>
+      </div>
+      <!-- Original intel view -->
+      <div id="wall-intel-box" style="display:flex;flex-direction:column;gap:12px">
+        <div class="wall-split-row bid-row">
+          <span class="wall-side-label" style="color:#10b981;">BID</span>
+          <div style="flex:1;display:flex;justify-content:space-between;padding:0 12px;"><span class="wall-side-price" id="bid-wall-price">—</span> <span class="wall-side-size" id="bid-wall-size" style="color:#10b981;">—</span></div>
+          <span class="wall-side-badge wsb-cal" id="bid-wall-badge" style="background:rgba(16,185,129,0.2);color:#10b981;">—</span>
+        </div>
+        
+        <div style="display:flex;align-items:center;gap:8px;padding:0 12px;">
+          <span style="font-size:10px;font-family:var(--mono);;color:#10b981;">BID</span>
+          <div class="wall-ratio-bar-wrap"><div id="wall-ratio-bar" class="wall-ratio-bar-bid"></div></div>
+          <span style="font-size:10px;font-family:var(--mono);;color:#f43f5e;">ASK</span>
+          <span style="font-size:11px;font-family:var(--mono);;color:#a1a1aa;margin-left:8px;" id="wall-ratio-val">—</span>
+        </div>
+
+        <div class="wall-split-row ask-row">
+          <span class="wall-side-label" style="color:#f43f5e;">ASK</span>
+          <div style="flex:1;display:flex;justify-content:space-between;padding:0 12px;"><span class="wall-side-price" id="ask-wall-price">—</span> <span class="wall-side-size" id="ask-wall-size" style="color:#f43f5e;">—</span></div>
+          <span class="wall-side-badge wsb-cal" id="ask-wall-badge" style="background:rgba(244,63,94,0.2);color:#f43f5e;">—</span>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+          <div id="wall-dot-timeline" style="display:flex;gap:6px;"></div>
+          <div id="wall-pattern-label" style="font-size:10px;font-family:var(--mono);;color:#71717a"></div>
+        </div>
+      </div>
+      <!-- Depth chart view -->
+      <div id="wall-depth-box" style="display:none;overflow:hidden;width:100%;">
+        <canvas id="depth-canvas" style="width:100%;height:160px;border-radius:8px;display:block;"></canvas>
+        <div style="display:flex;justify-content:space-between;margin-top:6px;padding:0 4px;">
+          <span style="font-size:9px;font-family:var(--mono);;color:#10b981;">BID</span>
+          <span id="depth-midprice" style="font-size:9px;font-family:var(--mono);;color:#a1a1aa;">—</span>
+          <span style="font-size:9px;font-family:var(--mono);;color:#f43f5e;">ASK</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:4px;padding:0 4px;">
+          <span id="depth-bid-total" style="font-size:9px;font-family:var(--mono);;color:#10b981;">—</span>
+          <span id="depth-ask-total" style="font-size:9px;font-family:var(--mono);;color:#f43f5e;">—</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Squeeze & Dump Risk -->
+    <div class="glass-panel-v2" id="sq-card-wrapper" data-id="sq-card-wrapper">
+      <div class="zone-title rose" title="Drag to move">SQUEEZE PROXIMITY</div>
+      <div class="sq-row" style="display:flex;align-items:center;gap:12px;">
+        <span class="sq-label" style="color:#a1a1aa;font-family:var(--body);;font-size:10px;width:60px;">LONG SQZ</span>
+        <div class="sq-bar-wrap" style="flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,0.05);"><div class="sq-bar sq-long-bar" id="sq-long-bar" style="height:100%;background:#10b981;border-radius:4px;transition:width 0.3s;"></div></div>
+        <span class="sq-pct" id="sq-long-pct" style="font-family:var(--mono);;font-size:12px;color:#fff;width:36px;text-align:right;">—</span>
+        <span class="sq-badge" id="sq-long-badge" style="font-family:var(--body);;font-size:9px;padding:2px 6px;border-radius:4px;background:rgba(255,255,255,0.1);color:#a1a1aa;">—</span>
+      </div>
+      <div class="sq-row" style="margin-top:16px;display:flex;align-items:center;gap:12px;">
+        <span class="sq-label" style="color:#a1a1aa;font-family:var(--body);;font-size:10px;width:60px;">SHORT SQZ</span>
+        <div class="sq-bar-wrap" style="flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,0.05);"><div class="sq-bar sq-short-bar" id="sq-short-bar" style="height:100%;background:#f43f5e;border-radius:4px;transition:width 0.3s;"></div></div>
+        <span class="sq-pct" id="sq-short-pct" style="font-family:var(--mono);;font-size:12px;color:#fff;width:36px;text-align:right;">—</span>
+        <span class="sq-badge" id="sq-short-badge" style="font-family:var(--body);;font-size:9px;padding:2px 6px;border-radius:4px;background:rgba(255,255,255,0.1);color:#a1a1aa;">—</span>
+      </div>
+      <div id="conflict-score-row" style="display:none;margin-top:16px;padding:12px;border-radius:12px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2)">
+        <span style="font-size:11px;font-family:var(--mono);;color:#f59e0b;font-weight:normal;">CONFLICT SCORE: <span id="conflict-score-val">0</span>% — <span id="conflict-score-label"></span></span>
+      </div>
+    </div>
+    
+    <!-- Macro Sentiment (Compact) -->
+    <div class="glass-panel-v2" id="macro-panel-wrapper" data-id="macro-panel-wrapper">
+      <div class="zone-title" style="color:var(--text1);display:flex;justify-content:space-between;align-items:center;" title="Drag to move">
+        MACRO POSITIONING
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span id="whale-signal-dot" style="width:6px;height:6px;border-radius:50%;background:#71717a"></span>
+          <span id="whale-macro-badge" style="font-size:9px;font-family:var(--body);padding:2px 6px;border-radius:4px;background:rgba(14,165,233,0.1);color:#0ea5e9;">NEUTRAL</span>
+          <span id="spring-signal-dot" style="width:6px;height:6px;border-radius:50%;background:#71717a"></span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+        <!-- Whale Row -->
+        <div style="display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.02);border-left:3px solid #0ea5e9;">
+          <span style="font-size:9px;color:#71717a;font-family:var(--body);width:48px;">🏛️ HFT/INST</span>
+          <span id="whale-ls-ratio" style="font-size:12px;font-family:var(--mono);color:#fff;width:36px;">1.00</span>
+          <span id="whale-long-pct" style="font-size:10px;font-family:var(--mono);color:#a1a1aa;width:36px;">50%</span>
+          <div style="flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,0.05);display:flex;overflow:hidden;"><div id="whale-bar-long" style="background:#10b981;height:100%;"></div><div id="whale-bar-short" style="background:#f43f5e;height:100%;"></div></div>
+        </div>
+        <!-- Retail Row -->
+        <div style="display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.02);border-left:3px solid #71717a;">
+          <span style="font-size:9px;color:#71717a;font-family:var(--body);width:48px;">👤 RETAIL</span>
+          <span id="retail-ls-ratio" style="font-size:12px;font-family:var(--mono);color:#fff;width:36px;">1.00</span>
+          <span id="retail-long-pct" style="font-size:10px;font-family:var(--mono);color:#a1a1aa;width:36px;">50%</span>
+          <div style="flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,0.05);display:flex;overflow:hidden;"><div id="retail-bar-long" style="background:#10b981;height:100%;"></div><div id="retail-bar-short" style="background:#f43f5e;height:100%;"></div></div>
+        </div>
+        <!-- Spring Row -->
+        <div style="display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.02);border-left:3px solid var(--cyan);" id="spring-card">
+          <span style="font-size:9px;color:#71717a;font-family:var(--body);width:48px;">⚡ SPRING</span>
+          <span id="spring-bandwidth" style="font-size:12px;font-family:var(--mono);color:#fff;width:36px;">0.0%</span>
+          <span id="spring-atr-ratio" style="font-size:10px;font-family:var(--mono);color:#a1a1aa;width:36px;">1.00</span>
+          <span id="spring-status-badge" style="font-size:9px;font-family:var(--body);padding:2px 6px;border-radius:4px;background:rgba(255,255,255,0.05);color:#71717a;">NORMAL</span>
+          <span id="spring-msg" style="font-size:8px;color:rgba(255,255,255,0.3);font-family:var(--body);flex:1;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Energy building: NORMAL</span>
+        </div>
+        <!-- Cross-Coin Macro Row -->
+        <div style="display:flex;flex-direction:column;gap:8px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.02);border-left:3px solid #8b5cf6;" id="cross-macro-card">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;width:100%;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:9px;color:#71717a;font-family:var(--body);">📡 MACRO</span>
+              <span id="cross-macro-phase" style="font-size:10px;font-family:var(--mono);color:#fff;">UNKNOWN</span>
+            </div>
+          </div>
+          <div style="width:100%;height:5px;border-radius:3px;background:rgba(255,255,255,0.05);display:flex;overflow:hidden;" id="cross-macro-bar"></div>
+          <div id="cross-macro-msg" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;">Syncing radar...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tactical Targets -->
+    <div class="glass-panel-v2" id="entry-setup-top" data-id="entry-setup-top">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="zone-title emerald" style="margin:0;" title="Drag to move">TACTICAL TARGETS</div>
+          <div style="display:flex;align-items:center;background:rgba(255,255,255,0.05);border-radius:4px;padding:2px 6px;">
+            <input type="number" id="tac-leverage" value="20" min="1" max="200" style="width:36px;background:transparent;border:none;color:#fff;font-family:var(--mono);font-size:11px;font-weight:bold;text-align:center;outline:none;appearance:textfield;-moz-appearance:textfield;">
+            <span style="font-size:10px;color:#a1a1aa;margin-left:2px;">x</span>
+          </div>
+        </div>
+        <span id="tac-source-badge" style="font-size:8px;font-family:var(--mono);padding:3px 8px;border-radius:6px;background:rgba(255,255,255,0.05);color:#a1a1aa;letter-spacing:0.5px;"></span>
+      </div>
+      <div id="tac-confidence-wrap">
+        <div class="tac-pillar-grid">
+          <!-- ENTRY -->
+          <div class="tac-pillar-card tac-pillar-entry">
+            <div class="tac-pillar-header">
+              <span class="tac-pillar-lbl" id="tac-entry-lbl">ENTRY</span>
+              <span class="tac-pillar-dist" id="tac-entry-dist">—</span>
+            </div>
+            <div class="tac-pillar-val" id="tac-entry">—</div>
+            <div class="tac-pillar-sub" id="tac-entry-sub">—</div>
+          </div>
+          <!-- TARGET -->
+          <div class="tac-pillar-card tac-pillar-target">
+            <div class="tac-pillar-header">
+              <span class="tac-pillar-lbl" id="tac-tp-lbl">TARGET</span>
+              <span class="tac-pillar-dist" id="tac-tp-dist" style="color:var(--green)">—</span>
+            </div>
+            <div class="tac-pillar-val" id="tac-tp">—</div>
+            <div class="tac-pillar-sub" id="tac-tp-sub">—</div>
+          </div>
+          <!-- STOP LOSS -->
+          <div class="tac-pillar-card tac-pillar-sl">
+            <div class="tac-pillar-header">
+              <span class="tac-pillar-lbl">STOP LOSS</span>
+              <span class="tac-pillar-dist" id="tac-sl-dist" style="color:var(--red)">—</span>
+            </div>
+            <div class="tac-pillar-val" id="tac-sl">—</div>
+            <div class="tac-pillar-sub" id="tac-sl-sub"></div>
+            <div class="tac-sl-prox" id="tac-sl-prox" style="margin-top:4px"><div class="tac-sl-prox-fill" id="tac-sl-prox-fill"></div></div>
+          </div>
+          <!-- DEFENSE -->
+          <div class="tac-pillar-card tac-pillar-defense">
+            <div class="tac-pillar-header">
+              <span class="tac-pillar-lbl">DEFENSE</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;">
+              <div class="tac-pillar-val" id="sh-price" style="color:#60a5fa">—</div>
+              <div class="tac-pillar-val" id="ds-price" style="color:#a5b4fc;font-size:14px;">—</div>
+            </div>
+            <div class="tac-pillar-sub">
+              <span id="sh-lbl" style="color:#60a5fa;font-weight:bold;">—</span>
+              <span id="ds-lbl" style="color:#a5b4fc;font-weight:bold;">—</span>
+            </div>
+            <div class="tac-pillar-sub" style="margin-top:2px;">
+              <span id="sh-sub" style="flex:1;">—</span>
+              <span id="ds-sub" style="flex:1;text-align:right;">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+      <!-- COUNTER ARM PANEL -->
+      <div class="glass-panel-v2" id="counter-arm-panel" data-id="counter-arm-panel">
+        <div class="counter-arm-header" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="zone-title amber" style="margin:0;" title="Drag to move">ENGINE OBSERVER</span>
+            <span id="risk-sizing-badge" style="background:rgba(255,255,255,0.05);color:#a1a1aa;padding:3px 8px;border-radius:6px;font-size:9px;font-family:var(--mono);font-weight:bold;letter-spacing:0.5px;border:1px solid rgba(255,255,255,0.1);">CALCULATING RISK...</span>
+          </div>
+          <span class="counter-arm-badge" id="counter-arm-dir" style="background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:8px;font-size:10px;font-family:var(--body);;font-weight:normal;color:#fff;">SHORT</span>
+        </div>
+        <div class="counter-arm-grid" style="display:flex;gap:12px;">
+          <div class="counter-arm-item" style="background:rgba(255,255,255,0.02); border-radius:12px; padding:12px; flex:1;">
+            <div class="counter-arm-lbl" style="font-size:10px;color:#71717a;font-family:var(--body);;margin-bottom:4px;">Entry</div><div class="counter-arm-val" style="color:#0ea5e9;font-family:var(--mono);;font-size:14px;" id="ca-entry">—</div>
+          </div>
+          <div class="counter-arm-item" style="background:rgba(255,255,255,0.02); border-radius:12px; padding:12px; flex:1;">
+            <div class="counter-arm-lbl" style="font-size:10px;color:#71717a;font-family:var(--body);;margin-bottom:4px;">Target</div><div class="counter-arm-val" style="color:#10b981;font-family:var(--mono);;font-size:14px;" id="ca-tp">—</div>
+          </div>
+          <div class="counter-arm-item" style="background:rgba(255,255,255,0.02); border-radius:12px; padding:12px; flex:1;">
+            <div class="counter-arm-lbl" style="font-size:10px;color:#71717a;font-family:var(--body);;margin-bottom:4px;">Stop Loss</div><div class="counter-arm-val" style="color:#f43f5e;font-family:var(--mono);;font-size:14px;" id="ca-sl">—</div>
+          </div>
+        </div>
+        <div class="counter-arm-pnl" style="margin-top:16px; background:rgba(0,0,0,0.2); padding:16px; border-radius:16px; display:flex; justify-content:space-between; align-items:center;">
+          <div><div style="font-size:10px;color:#71717a;font-family:var(--body);;margin-bottom:4px;">Dist to Entry</div><div style="font-size:16px;font-weight:normal;font-family:var(--mono);;color:#fff;" id="ca-pnl">—</div></div>
+          <div style="text-align:center"><div style="font-size:10px;color:#71717a;font-family:var(--body);;margin-bottom:4px;">Target ROE</div><div style="font-size:16px;font-weight:normal;font-family:var(--mono);;color:#10b981;" id="ca-cur-tp">—</div></div>
+          <div style="text-align:right"><div style="font-size:10px;color:#71717a;font-family:var(--body);;margin-bottom:4px;">R:R</div><div style="font-size:16px;font-weight:normal;font-family:var(--mono);;color:#f59e0b" id="ca-rr">—</div></div>
+        </div>
+      </div>
+      
+      <!-- SHADOW TRACKER CARD -->
+      <div class="glass-panel-v2" id="shadow-tracker-card" data-id="shadow-tracker-card">
+        <span class="zone-title amber" style="margin:0; margin-bottom:16px;" title="Drag to move">SHADOW TRACKER</span>
+        <div style="font-size:11px; color:var(--text2); margin-bottom:16px; line-height:1.4;">
+          Personal execution tracker. Manual entry tracking with Tilt Radar integration (ROE < -25% triggers lockdown).
+        </div>
+        
+        <div style="display:flex; gap:12px; margin-bottom:12px;">
+          <div style="flex:1;">
+            <div style="font-size:10px; color:#a1a1aa; margin-bottom:6px; text-transform:uppercase; letter-spacing:1px;">Entry Price</div>
+            <input type="number" id="shadow-input-price" placeholder="0.00" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.1); color:#fff; font-family:var(--mono); font-size:14px; outline:none;">
+          </div>
+          <div style="width:100px;">
+            <div style="font-size:10px; color:#a1a1aa; margin-bottom:6px; text-transform:uppercase; letter-spacing:1px;">Direction</div>
+            <select id="shadow-input-dir" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.1); color:#fff; font-family:var(--mono); font-size:14px; outline:none; appearance:none;">
+              <option value="LONG">LONG</option>
+              <option value="SHORT">SHORT</option>
+            </select>
+          </div>
+        </div>
+        
+        <div style="display:flex; gap:12px; margin-bottom:12px;">
+          <div style="flex:1;">
+            <div style="font-size:10px; color:#a1a1aa; margin-bottom:6px; text-transform:uppercase; letter-spacing:1px;">Margin (USDT)</div>
+            <input type="number" id="shadow-input-margin" placeholder="Ex: 500" value="500" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.1); color:#fff; font-family:var(--mono); font-size:14px; outline:none;">
+          </div>
+          <div style="width:100px;">
+            <div style="font-size:10px; color:#a1a1aa; margin-bottom:6px; text-transform:uppercase; letter-spacing:1px;">Leverage</div>
+            <input type="number" id="shadow-input-lev" value="20" min="1" max="125" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.1); color:#fff; font-family:var(--mono); font-size:14px; outline:none; text-align:center;">
+          </div>
+        </div>
+        
+        <div style="margin-bottom:16px;">
+          <div style="font-size:10px; color:#a1a1aa; margin-bottom:6px; text-transform:uppercase; letter-spacing:1px;">Total Wallet Balance (USDT)</div>
+          <input type="number" id="shadow-input-balance" placeholder="Ex: 5000 (For Cross Margin Acc Drawdown)" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.1); color:#fff; font-family:var(--mono); font-size:14px; outline:none;">
+        </div>
+
+        <!-- LIVE TELEMETRY (HIDDEN BY DEFAULT) -->
+        <div id="shadow-telemetry" style="display:none; margin-bottom:16px; padding:12px; border-radius:12px; background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.05);">
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+            <span style="font-size:10px; color:#a1a1aa; font-family:var(--body); text-transform:uppercase;">Live ROE</span>
+            <span id="shadow-live-roe" style="font-size:14px; font-family:var(--mono); font-weight:bold; color:#fff;">—</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+            <span style="font-size:10px; color:#a1a1aa; font-family:var(--body); text-transform:uppercase;">Est PNL</span>
+            <span id="shadow-live-pnl" style="font-size:14px; font-family:var(--mono); font-weight:bold; color:#fff;">—</span>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span style="font-size:10px; color:#a1a1aa; font-family:var(--body); text-transform:uppercase;">Acc Drawdown</span>
+            <span id="shadow-live-dd" style="font-size:14px; font-family:var(--mono); font-weight:bold; color:#fff;">—</span>
+          </div>
+        </div>
+
+        <button id="btn-engage-shadow" onclick="toggleShadowTracker()" style="width:100%; padding:14px; border-radius:12px; background:rgba(16, 185, 129, 0.1); border:1px solid rgba(16, 185, 129, 0.3); color:#10b981; font-family:var(--mono); font-size:13px; font-weight:bold; cursor:pointer; transition:all 0.3s; pointer-events:auto; display:flex; justify-content:center; align-items:center; gap:8px;">
+          <span>🎯</span> ENGAGE TILT RADAR
+        </button>
+      </div>
+    
+
+    
+    <!-- Grids -->
+    <div class="glass-panel-v2" id="grid-card" data-id="grid-card">
+      <div class="grid-section-header" onclick="toggleGrids()" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;" title="Drag to move">
+        <div class="zone-title blue" style="margin:0;">DEVIATION GRIDS</div>
+        <div class="grid-toggle-btn" id="grid-toggle-btn" style="border-radius:12px;background:rgba(255,255,255,0.05);padding:6px 12px;font-size:10px;font-family:var(--body);;color:#a1a1aa;">▼ SHOW</div>
+      </div>
+      <div class="grid-collapsible" id="grid-collapsible">
+        <div id="grid-container" style="margin-top:20px;">
+          <div>
+            <div style="font-size:10px;color:#71717a;margin-bottom:8px;font-family:var(--body);;letter-spacing:1px;">ACTUAL GAP (%)</div>
+            <table style="width:100%;text-align:left;font-family:var(--mono);;font-size:11px;color:#a1a1aa;">
+              <thead style="color:#71717a;"><tr><th style="padding:6px;">ESS</th><th style="padding:6px;">1M</th><th style="padding:6px;">3M</th><th style="padding:6px;">5M</th><th style="padding:6px;">15M</th></tr></thead>
+              <tbody id="grid-actual"></tbody>
+            </table>
+          </div>
+          <div style="margin-top:24px;">
+            <div style="font-size:10px;color:#71717a;margin-bottom:8px;font-family:var(--body);;letter-spacing:1px;">15D MAX DEV (%)</div>
+            <table style="width:100%;text-align:left;font-family:var(--mono);;font-size:11px;color:#a1a1aa;">
+              <thead style="color:#71717a;"><tr><th style="padding:6px;">ESS</th><th style="padding:6px;">1M</th><th style="padding:6px;">3M</th><th style="padding:6px;">5M</th><th style="padding:6px;">15M</th></tr></thead>
+              <tbody id="grid-hist"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- /#sortable-grid -->
+
+  <!-- AI -->
+  <div class="glass-panel-v2" id="gemini-card" style="margin-bottom:60px;">
+    <div class="zone-title amber">OMNI AI BRAIN</div>
+    <button id="gemini-btn" onclick="callGemini()" style="width:100%;padding:16px;border-radius:24px;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;font-family:var(--body);;font-weight:normal;font-size:14px;border:none;cursor:pointer;letter-spacing:1px;transition:transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);display:flex;align-items:center;justify-content:center;gap:8px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"></path><path d="M12 12 2.1 7.1"></path><path d="M12 12l9.9 4.9"></path></svg>
+      EXECUTE DEEP AI SCAN
+    </button>
+    <div id="gemini-result" style="margin-top:20px;padding:24px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.05);border-radius:16px;font-size:13px;line-height:1.8;color:#f4f4f5;display:none;font-family:var(--mono), monospace;"></div>
+  </div>
+
+</div><!-- /#main -->
+
+
+<!-- MOBILE BOTTOM NAV -->
+<nav id="mobile-nav">
+  <button class="mob-nav-btn" onclick="document.getElementById('entry-setup-top').scrollIntoView({behavior:'smooth'})"><span>🎯</span>SETUP</button>
+  <button class="mob-nav-btn" onclick="document.getElementById('psy-card').scrollIntoView({behavior:'smooth'})"><span>🧠</span>PSY</button>
+  <a class="mob-nav-btn" href="http://192.168.1.100:5003/omni-performance"><span>📈</span>AUDITOR</a>
+  <button class="mob-nav-btn" onclick="callGemini()"><span>🤖</span>AI</button>
+  <a class="mob-nav-btn" href="/awacs"><span>🔎</span>AWACS</a>
+  <a class="mob-nav-btn" href="/manual" target="_blank"><span>📖</span>MANUAL</a>
+</nav>
+
+<script>
+  // ── UNIFIED ACCORDION TOGGLE SYSTEM ──
+  const _accordions = [
+    { container: 'poc-group-container', btn: 'toggle-poc-btn', icon: 'poc-toggle-icon', text: 'poc-toggle-text', key: 'poc_collapsed', maxH: '1200px', color: '#fbbf24', colorBg: 'rgba(251,191,36,0.08)', colorBorder: 'rgba(251,191,36,0.2)' },
+    { container: 'tape-group-container', btn: 'toggle-tape-btn', icon: 'tape-toggle-icon', text: 'tape-toggle-text', key: 'tape_collapsed', maxH: '400px', color: '#00ccff', colorBg: 'rgba(0,204,255,0.08)', colorBorder: 'rgba(0,204,255,0.2)' },
+    { container: 'signals-group-container', btn: 'toggle-signals-btn', icon: 'signals-toggle-icon', text: 'signals-toggle-text', key: 'signals_collapsed', maxH: '400px', color: '#f43f5e', colorBg: 'rgba(244,63,94,0.08)', colorBorder: 'rgba(244,63,94,0.2)' }
+  ];
+
+  function _toggleAccordion(cfg) {
+      const container = document.getElementById(cfg.container);
+      const btn = document.getElementById(cfg.btn);
+      const icon = document.getElementById(cfg.icon);
+      const text = document.getElementById(cfg.text);
+      if (!container || !btn) return;
+
+      const isCollapsed = localStorage.getItem(cfg.key) === '1';
+      if (isCollapsed) {
+          container.style.maxHeight = cfg.maxH;
+          container.style.opacity = '1';
+          container.style.pointerEvents = 'auto';
+          container.style.marginTop = '0px';
+          btn.style.background = cfg.colorBg;
+          btn.style.border = '1px solid ' + cfg.colorBorder;
+          btn.style.color = cfg.color;
+          if (icon) icon.textContent = '👁️';
+          if (text) text.textContent = 'HIDE';
+          localStorage.setItem(cfg.key, '0');
+      } else {
+          container.style.maxHeight = '0px';
+          container.style.opacity = '0';
+          container.style.pointerEvents = 'none';
+          container.style.marginTop = '-12px';
+          btn.style.background = 'rgba(255,255,255,0.03)';
+          btn.style.border = '1px solid rgba(255,255,255,0.08)';
+          btn.style.color = '#71717a';
+          if (icon) icon.textContent = '🙈';
+          if (text) text.textContent = 'SHOW';
+          localStorage.setItem(cfg.key, '1');
+      }
+  }
+
+  function togglePocGroup() { _toggleAccordion(_accordions[0]); }
+  function toggleTapeGroup() { _toggleAccordion(_accordions[1]); }
+  function toggleSignalsGroup() { _toggleAccordion(_accordions[2]); }
+
+  // Initialize collapsed state on page load
+  document.addEventListener('DOMContentLoaded', () => {
+      _accordions.forEach(cfg => {
+          const container = document.getElementById(cfg.container);
+          const btn = document.getElementById(cfg.btn);
+          const icon = document.getElementById(cfg.icon);
+          const text = document.getElementById(cfg.text);
+          if (container && btn && localStorage.getItem(cfg.key) === '1') {
+              container.style.transition = 'none';
+              container.style.maxHeight = '0px';
+              container.style.opacity = '0';
+              container.style.pointerEvents = 'none';
+              container.style.marginTop = '-12px';
+              btn.style.background = 'rgba(255,255,255,0.03)';
+              btn.style.border = '1px solid rgba(255,255,255,0.08)';
+              btn.style.color = '#71717a';
+              if (icon) icon.textContent = '🙈';
+              if (text) text.textContent = 'SHOW';
+              setTimeout(() => {
+                  container.style.transition = 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)';
+              }, 50);
+          }
+      });
+  });
+</script>
+
+<script src="/static/precision.js?v=2"></script>
+<script src="/static/omni-state.js?v=2"></script>
+<script src="/static/omni-ws.js?v=2"></script>
+<script src="/static/omni-render.js?v=2"></script>
+<script src="/static/omni-canvas.js?v=2"></script>
+<script src="/static/omni.js?v=2"></script>
+  <!-- ADVANCED INDICATOR MODAL -->
+  <div id="adv-config-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; justify-content:center; align-items:center; backdrop-filter:blur(4px);">
+    <div style="background:#09090b; border:1px solid rgba(255,255,255,0.1); border-radius:12px; width:340px; padding:20px; box-shadow:0 10px 40px rgba(0,0,0,0.8);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:12px;">
+        <h3 style="margin:0; font-size:12px; font-weight:bold; color:var(--blue); font-family:var(--mono); display:flex; align-items:center; gap:6px;">
+          <span>⚙️</span>
+          <span>ADVANCED CONFIG</span>
+          <span style="font-size:8px; padding:2px 4px; background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.3); border-radius:4px; color:#3b82f6;">PER-TIMEFRAME</span>
+        </h3>
+        <button onclick="document.getElementById('adv-config-modal').style.display='none'" style="background:transparent; border:none; color:#71717a; cursor:pointer; font-size:16px;">&times;</button>
+      </div>
+      
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:8px; margin-bottom:8px; font-size:9px; font-family:var(--mono); color:#71717a; text-align:center; padding-bottom:8px; border-bottom:1px solid rgba(255,255,255,0.05);">
+        <div style="text-align:left;">TF</div>
+        <div title="RSI Calculation Period">RSI Len</div>
+        <div title="RSI Smoothing SMA Period">SMA Len</div>
+        <div title="Ehlers SuperSmoother %K Pole">SRSI %K</div>
+      </div>
+      
+      <div id="adv-config-rows" style="display:flex; flex-direction:column; gap:8px;">
+        <!-- JS will populate rows here -->
+      </div>
+      
+      <div style="margin-top:20px; text-align:right;">
+        <button onclick="_saveAdvConfig()" style="background:var(--blue); color:#fff; border:none; padding:8px 16px; border-radius:6px; font-size:10px; font-family:var(--mono); font-weight:bold; cursor:pointer; width:100%; transition:background 0.2s;" onmouseover="this.style.background='#2563eb'" onmouseout="this.style.background='var(--blue)'">APPLY & SAVE</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,169 @@
+
+
+Transcript
+Search transcript
+Chapter 1: Hermes Agent Just Got a Huge Update
+0:00Permy's agent just had a brand new update with a desktop version. Together, we're going to be building a powerful
+0:077 secondstrading floor where the agents will be back testing trading strategies and even proposing you live trades. And guys, if
+0:1515 secondsyou don't know who I am, my name is David. I have been back testing and live trading trading strategies here on YouTube for the past 5 years. Top users
+0:2424 secondson by bit have been using my strategies and 2bit rewarded me this last year for my performance. And talking of
+0:3131 secondsperformance, last year I did a $10,000 challenge which I'm going to be doing again this year using AI which I'll talk to you a little bit more about at the
+0:3939 secondsend. Hermes, what is it and how does it actually work? Well, I've been using it for a couple of weeks myself and I've got to be honest, I'm pretty impressed.
+Chapter 2: What Hermes Agent Actually Does
+0:5050 secondsI've back tested hundreds of trading strategies, whether it's on gold, forex, or crypto. And thanks to its self-improvement mechanisms, it's been
+0:5959 secondslearning from its own mistakes and making the strategies even better over time. So, what actually makes it unique is it is the first actual AI that
+1:081 minute, 8 secondsremembers context and the conversations that [music] it had with you before. In my personal case, it learns from strategies and improves them, making
+1:171 minute, 17 secondsthem [music] better. Unlike Claude and chat GBT where you have to go back to zero because it has forgotten everything that you spoke about before. Guys,
+Chapter 3: Free Workbook + AI Agent Setup
+1:261 minute, 26 secondsbefore I touch anything, everything in this video that I install is free. I'm going to be providing you with a
+1:331 minute, 33 secondsbeautiful workbook where I include all of the prompts and install instructions.
+1:381 minute, 38 secondsJust comment AI agent down below and I will send it to you. Every prompt, every oneliner install, the whole setup is in
+1:461 minute, 46 secondsthis free workbook that I've put together. Right, let's get over to my computer. Let's have a look at Hermes and how we install it and how we can
+Chapter 4: Building an AI Trading Floor
+1:541 minute, 54 secondsbuild our own AI trading floor that will fit inside your pocket. Let's go. Okay,
+2:002 minutesso here we are on the new research lab based in the US website on their opensource agent called Hermes agent.
+Chapter 5: Hermes Agent vs Normal Chatbots
+2:112 minutes, 11 secondsSo, as it says here, it isn't a coding pilot or a chatbot. It's an autonomous
+2:172 minutes, 17 secondsagent that lives on your server or on your computer. It remembers what it learns and gets more capable as it runs.
+2:262 minutes, 26 secondsNow, this is something that I have actually really experienced over the past couple of days as it is building better and better strategies for me.
+2:352 minutes, 35 secondsOkay, so there is two ways of actually installing this. is either through the terminal or actually desktop version.
+2:412 minutes, 41 secondsI'm going to start with the terminal version and then we will upgrade to the desktop version if you prefer. As a developer myself, I actually prefer the
+2:502 minutes, 50 secondsterminal version, but it depends where you are in your journey and that is the most important. Okay, let's speak about very quickly the desktop version, which
+Chapter 6: Terminal Install Walkthrough
+2:582 minutes, 58 secondsI believe is an absolute gamecher and is maybe a killer of open claw. We all know with all of these agents, the problem is
+3:073 minutes, 7 secondsis when we run into problems or we want to switch out models or things like that, having to do that directly inside the terminal can sometimes be a bit
+3:153 minutes, 15 secondschallenging. So, what we're going to do is we're going to go up to here and we're going to type in terminal. If you're on Mac, it's terminal or you can
+3:223 minutes, 22 secondsopen the equivalent on your Windows machine. It is a oneline installer.
+3:273 minutes, 27 secondsVery, very simple. We're going to go here and we're going to copy this just here. go back to our terminal and paste it in just like this. Now, this will
+3:363 minutes, 36 secondstake you through the full installation process, which will take literally a couple of minutes. It's going to update what's needed and do everything for you, so you don't have to do any of it.
+3:503 minutes, 50 secondsOkay, so first things first, it's asking us if we want to do a full setup or a quick setup. I'm going to go use the quick setup today. It will then ask us
+3:583 minutes, 58 secondswhat we'd like to use as our provider for the AI. Now, I have accounts on open router. I've been told not to use
+4:064 minutes, 6 secondsdirectly anthropic because you will get banned if you're trying to use their or code, but you can use co open aisai's
+4:154 minutes, 15 secondscodeex. So, I've got that installed. So, I'm going to use open AI's codeex. It's going to ask me to sign in. I'm going to copy and paste this over to my computer.
+4:294 minutes, 29 secondsIt's going to ask us to copy and paste this secret code. And boom. Okay, perfect. So now we get to choose the AI
+4:374 minutes, 37 secondsmodel. I'm going to use the most expensive one and the one that works the best. We're going to use CJ GPT 5.5. I'm
+Chapter 7: Choosing Your AI Model
+4:444 minutes, 44 secondsgoing to skip on to the next steps and set up our messaging. Now Hermes is integrated into a huge stack of
+4:524 minutes, 52 secondsmessaging apps. You can choose anything from Slack to Telegram to WhatsApp. I actually prefer to keep all of my bots personally on Telegram, but that's up to
+5:015 minutes, 1 secondyou. You have to press the space bar on your keyboard to activate the messaging app of your choice and then hit enter. And it will ask for a Telegram token.
+Chapter 8: Connecting Hermes to Telegram
+5:105 minutes, 10 secondsOkay, so we're going to go over to Telegram on our computer. We're going to go and find the bot father. To do so, you literally have to go over to search
+5:185 minutes, 18 secondsand search for bot father. Press start and it will ask you if you want to create a new bot. So I'm going to click create new bot. We're going to give it a
+5:265 minutes, 26 secondsname. Going to call mine Jarvis and then we're going to call it another name. So I'm going to call it Jarvis strategy factory. Let me just give it a name like
+5:355 minutes, 35 secondsthis. And hopefully it's going to be free. And it is. Okay. Perfect. So now we have our token just here which I will
+5:435 minutes, 43 secondsdelete straight after this video. And then we're going to paste that token. So we just click on that token. and it will copy it to your clipboard. We're going
+5:515 minutes, 51 secondsto paste it over here and that will install Telegram for you. Next, once it's installed your Telegram bot, the
+5:595 minutes, 59 secondsnext thing we're going to have to do is find out your user ID. To do so, we're just looking for user ID. And once again, we are in Telegram. We're just
+6:076 minutes, 7 secondsgoing to be looking for our user ID. I'm going to copy mine over. The instructions are just here on exactly
+6:146 minutes, 14 secondshow to go and find your user ID. I'm going to copy and paste my one over here. And then it's going to ask a couple of questions. And we're going to yes to everything. And off it goes.
+6:246 minutes, 24 secondsBoom. And we're installed. That was one of the simplest things I've done in a long time. So so much easier to install
+6:326 minutes, 32 secondsand things like Open Claw and some other ones. A couple of questions and we're ready to go. We're going to go back over
+Chapter 9: First Conversation With Your Agent
+6:396 minutes, 39 secondsto Jarvis and our Telegram bot. We're going to hit start and say hello to our brand new Hermes install. And boom, your
+6:476 minutes, 47 secondsHermes install is ready to roll. We have our first conversation with Hermes here inside of Telegram, which allows us to
+6:566 minutes, 56 secondsstart building our AI trading firm with an autonomous agent. Okay, guys. So, we've taken a huge leap. We've managed
+Chapter 10: Installing Trader Dev MCP
+7:057 minutes, 5 secondsto install an autonomous agent onto our servers or onto our laptop. So, a bit of a pat on the back. In step two, we're
+7:147 minutes, 14 secondsgoing to install these skills and the tools that Hermes needs to be able to back test trading strategies so that it
+7:217 minutes, 21 secondscan go away and do all of the work whilst we're doing other things. To do this, we're going to be using Trader Dev, which is a free tool for AI, which
+7:307 minutes, 30 secondsgives it the power to be able to back test trading strategies in Pinescript.
+7:357 minutes, 35 secondsPinescript is the language that Trading View uses for its indicators and strategies. So, we will be able to take
+7:437 minutes, 43 secondsthose strategies, put them onto Trading View, and even automate every single process a bit later. Okay. So, we're
+7:507 minutes, 50 secondsgoing to go over to trader.dev. Like I said earlier, you just need to sign up for a free account up just here. And once you have a free account, we go up
+7:587 minutes, 58 secondsto my accounts up here and copy this line of code. And we're going to go back over to Telegram because this is where
+8:058 minutes, 5 secondseverything's happening now. And we're going to paste that line of code in here and we're going to say, "Hey there, buddy. could you install this MCP server
+8:138 minutes, 13 secondsfor trader dev into Hermes so that we can back test trading strategies? And it's going to go away and do all of the
+8:218 minutes, 21 secondswork for us. If there comes across a problem, it will let you know. But generally, this will take a couple of minutes, which will give us enough time just to have a glass of water. Cheers.
+Chapter 11: Building the AI Trading Firm Structure
+8:348 minutes, 34 secondsOkay, whilst that's installing, let's not lose any time. We're going to go over and let's talk about how we
+8:418 minutes, 41 secondsactually build our AI trading firm. So the AI trading firm is pretty simple really. What we're doing is we're going
+8:498 minutes, 49 secondsto be building a group inside of Telegram with topics. Each of those topics is going to be a little bit like
+8:568 minutes, 56 secondsan office where each and every office has a specialized quant. So for example, we'll have a topic which is [music]
+9:059 minutes, 5 secondstrend following strategies. Now this office will be specialized in coding and back testing strategies that are trend
+9:139 minutes, 13 secondsfollowing. It doesn't matter whether it's on crypto, forex or on gold. It will just be looking for an edge by using trend following systems. In
+9:219 minutes, 21 secondsanother topic, we'd have an office of optimizers that download strategies that have already been made by users of
+9:299 minutes, 29 secondstrader dev, optimize them, and try and find best settings. Now, all of this will happen in the background and Hermes
+9:379 minutes, 37 secondswill interact with each other via a database. So, you don't have to do anything other than watch strategies
+9:449 minutes, 44 secondsroll in and optimize and selflearn from mistakes, hopefully building you more profitable strategies in the background.
+9:539 minutes, 53 secondsOkay, so we're going to go back over to Telegram. As you can see, it has actually finished installing the Trader Dev MCP server, which is absolutely
+Chapter 12: Creating Telegram Rooms for Each Agent
+10:0210 minutes, 2 secondsamazing. Let's go over up here and create a new group. We're going to add the bot to that group. We're going to
+10:0910 minutes, 9 secondsclick next and give it a name. Mine's going to be called Jarvis AI Trader and we're going to click on
+10:1910 minutes, 19 secondscreate and that's going to create our room. Okay, so let's set this up. First of all, we need to click on the three dots over here and press info. Click on
+10:2810 minutes, 28 secondsedit. Click on topics. And we're going to enable topics. Now, what topics does is allows us to add multiple rooms
+10:3710 minutes, 37 secondsinside of our group, which I just explained earlier are then going to be our offices where each and every agent is doing a specific task. We're going to
+10:4610 minutes, 46 secondsgo back. We're going to click done up the top here. And then we're going to click again on this edit button just here. We're going to click administrators and add a new admin.
+10:5510 minutes, 55 secondsWe're going to make our bot admin and we are done. We're going to go back over to our chat. We're going to ask Jarvis if
+11:0311 minutes, 3 secondshe's there. Hey there, buddy. Are you there? Let's tag him as well just in case. And boom. As you can see, Jarvis
+11:1111 minutes, 11 secondsis typing. Yep, I'm here. What do you want to work on? Amazing. Okay. So, the first thing we're going to be doing is
+11:1811 minutes, 18 secondscreating our rooms or or our topics so that we can separate the whole of this into smaller rooms. We've already
+11:2611 minutes, 26 secondsinstalled Trader Dev. So, we can easily take that over to our brand new group.
+11:3211 minutes, 32 secondsOkay. So, we have everything inside of our workbook, which I talked about earlier. Everything from actually
+11:3811 minutes, 38 secondsinstalling Hermes all the way down to creating our Telegram group and the quant rooms I was talking about earlier
+11:4711 minutes, 47 secondsand a step-by-step guide to installing the MCP server. Couldn't be easier. Just copy and paste all of these prompts
+11:5411 minutes, 54 secondsdirectly into Telegram and Hummies will do everything. So, I'm going to copy this one up here. Once again, guys, if you want this free workbook, just
+12:0112 minutes, 1 secondcomment AI agent down below and I will send it directly to you. It's free and so are all of the tools that we're using today. Okay, so we're going back over to
+Chapter 13: Scheduling Strategy Research
+12:1012 minutes, 10 secondsTelegram. I'm going to paste in the prompt which is asking our Jarvis AI agent to create all of the rooms with
+12:1812 minutes, 18 secondsall of their missions. Okay, so as you can see, we've actually created all of these rooms ready for us to actually
+12:2712 minutes, 27 secondstalk to Jarvis and create our AI trading quantes. Okay, so we have multiple rooms
+12:3512 minutes, 35 secondsin here. Okay, so let me explain a little bit further. Each room inside of our Discord has its own function. If we
+12:4412 minutes, 44 secondsgo over to the workbook, we're going to literally go down to the prompts and we're going to copy those prompts
+12:5412 minutes, 54 secondsdirectly over to Telegram. We're going to ask very simply, hey there buddy, could you please loop this or schedule
+13:0213 minutes, 2 secondsthis for every 15 minutes and also add it to your self-improving system. The
+13:0913 minutes, 9 secondsobjective is to build better and better strategies. I'm going to hit this over here. It's going to start by building a
+13:1613 minutes, 16 secondswhat we call a crone, a schedule, and every 15 minutes is going to start building strategies. It's going to add them to a database which is in one of
+13:2513 minutes, 25 secondsthe prompts that I'll show you in a minute. [music] And it will also create a dashboard. So, I'm not going to go through every single one of them and
+Chapter 14: The AI Quant Dashboard
+13:3213 minutes, 32 secondscopy and paste them. I'm going to show you exactly what my dashboard looks like and the bots actually in action. Okay.
+13:3913 minutes, 39 secondsSo, this quant firm I've been running for around 7 days. [music] As you can see, it is back testing and all of the
+13:4713 minutes, 47 secondsagents are working together to find the best strategies. It doesn't matter whether we're looking on the USD, JPY,
+13:5513 minutes, 55 secondson gold or on crypto. They're all working to try and find the best strategies and the best settings for
+14:0314 minutes, 3 secondsthat pair. All of this is connected together with a database which is built in one of the last prompts here, which
+14:1114 minutes, 11 secondsis our dashboard and build prompt. So, let me go over to the dashboard that I have built and you'll be able to see how
+14:1914 minutes, 19 secondsI've hooked up my AI brain so that Hams can actually improve as it goes along and detect indicators that actually work
+14:2614 minutes, 26 secondstogether. Okay, so this is the dashboard, the amy's quant lab dashboard
+14:3414 minutes, 34 secondswhere everything is being recorded alongside with trader dev where you can see all of the strategies from the
+14:4114 minutes, 41 secondsentire community all working together, but our quant dashboard is a little bit special. It's dedicated to what you're
+Chapter 15: The AI Brain + Strategy Learning
+14:4914 minutes, 49 secondsactually working on and is an easy way to see each and every strategy and how they're performing. I've also created an
+14:5714 minutes, 57 secondsAI brain which is part of the prompt where you can see the power of all of the indicators working together to
+15:0615 minutes, 6 secondsactually build profitable strategies. So instead of just shooting in the dark is learning that maybe a MACD works
+15:1415 minutes, 14 secondsextremely well with certain strategies and and maybe a volume indicator works better with other ones. You can easily
+15:2215 minutes, 22 secondsremove the types of indicators so that you can work out yourself and maybe even direct it in the right direction. We
+15:3015 minutes, 30 secondshave forward testing journal and you're even able to add your own little notes to the AI to ask it to maybe build a
+15:3815 minutes, 38 secondsstrategy that you may have seen on YouTube. Once again, all of these strategies are recorded here on Trader Dev and you can see how each and every iteration is being improved over time.
+15:5015 minutes, 50 secondsAnd if there's maybe a strategy that you feel as though is interested and you can even improve on it, you can fork it or download it to your computer and you get
+15:5815 minutes, 58 secondsthe full source code so your AI agent can improve on these settings and make the equity curve even better. So this is
+16:0716 minutes, 7 secondswhat I personally use the desktop version for. I prefer to chat with my agent directly from Telegram or your
+Chapter 16: Hermes Desktop App Setup
+16:1416 minutes, 14 secondspreferred messenger, but that all is down to personal preference. So to install the desktop app, we go over to
+16:2116 minutes, 21 secondsHermes agentnewressearch.com and literally click on desktop app. It will auto detect what kind of device
+16:2916 minutes, 29 secondsyou're on. You click it and it will download to your computer. We're going to literally copy and paste that over to applications just here. And when you
+16:3816 minutes, 38 secondsclick on it, Hermes agent looks very much like this. As you can see, it looks very much like the claw desktop or the
+16:4616 minutes, 46 secondschat GPT desktop. You can see all of your messages in there and your sessions. But one thing I absolutely
+16:5416 minutes, 54 secondslove is just being able to configure things like your messaging agents where you're actually talking to your AI agent
+17:0117 minutes, 1 secondlike Telegram, Discord, Slack, or whatever you're using. You can just come in here and change things so much easier than having to do it inside of the
+17:0917 minutes, 9 secondsterminal. You can also click here and see whether your data gateways are actually working. You can see that the API server is working fine. And I'm
+Chapter 17: Managing Models, Gateways, and Schedules
+17:1717 minutes, 17 secondscurrently having a problem with the Telegram bot. You can choose and swap out your model, which is insane because we know how fast all of these models are
+17:2617 minutes, 26 secondsgetting new updates. And just being able to do that with a click just makes things so so much easier. And one last thing that I absolutely love is being
+17:3517 minutes, 35 secondsable to see where all of our scheduling is. It's very easy to ask the agent to set up schedules, but it's also very
+17:4317 minutes, 43 secondseasy to forget the number of things that you have scheduled in the background running every hour, eating up all of
+17:5017 minutes, 50 secondsthose tokens. So, in one single place, we can come here, we can delete, we can execute, or we can simply modify the schedule of all of the agents. So,
+17:5817 minutes, 58 secondsthat's what I use it for personally myself. I continue to talk with Hermes directly in Telegram. But if I've got something that I want to do very quickly
+18:0618 minutes, 6 secondsinside of my desktop or debug, I can use the new desktop version. My ultimate goal here is to build my own Jarvis
+Chapter 18: My Jarvis Vision for AI Trading
+18:1318 minutes, 13 secondssystem where it will take care of all of my trades, my bots, all in one single place so that I can increase my edge on the market and let AI trade for me.
+18:2518 minutes, 25 secondsGuys, I really do hope you enjoyed that one. Don't forget, you'll be able to find the workbook down below in the description. You can also integrate my strategies from strategy factory AI.
+18:3618 minutes, 36 secondsYou'll be able to find links to that.
+18:3818 minutes, 38 secondsYou can get Hermes to pick the best trading strategies from my 5 years of experience as a trader. That will be found down below in the description.
+18:4818 minutes, 48 secondsWithout further ado, take care, keep safe, trade like a boss. And if you want another video on how to improve and even
+Chapter 19: Final Thoughts + Next Steps
+18:5518 minutes, 55 secondsget more out of amies, drop me a comment down below and I will do a full series on how to get started and become a
+19:0219 minutes, 2 secondsprofitable trader with systems just like these. Without further ado, guys, take care, keep safe, trade like a boss. Goodbye.
+19:0919 minutes, 9 secondsCome on, David. And once again, he's gone to a new strategy. He'll be back in just 5 minutes. RSI [music]
+19:1719 minutes, 17 secondsand MACD. [singing] If it doesn't run into any bucks, there will be a new strategy.
+
+Sync to video time
+

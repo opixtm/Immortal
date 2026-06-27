@@ -1,0 +1,146 @@
+#@version = 1
+strategy("Omni Sniper UMR Strategy [Binance Backtest]", overlay=True)
+
+# ==============================================================================
+# 🧠 OMNI SNIPER UMR STRATEGY - BINANCE PYTHON DSL PORT (v1.0)
+# ==============================================================================
+# Deskripsi: Porting logika makro momentum "Under-valued Momentum Reversal" (UMR)
+# dari engine production Omni Sniper (v20+) yang disesuaikan secara khusus untuk
+# compiler Python-like DSL bawaan Binance Futures Strategy Editor.
+#
+# Semua komentar menggunakan "#", penugasan dengan "=", referensi historis
+# menggunakan fungsi "prev()", dan state mesin dihitung secara sekuensial.
+# ==============================================================================
+
+# ─── INPUT PARAMETER STRATEGI ──────────────────────────────────────────────────
+ss_len    = input(defval=15, type="int", title="SuperSmoother Period")
+rsi_len   = input(defval=14, type="int", title="RSI Length")
+stoch_len = input(defval=14, type="int", title="Stoch Length")
+k_smooth  = input(defval=3, type="int", title="K Smoothing")
+d_smooth  = input(defval=3, type="int", title="D Smoothing")
+os_level  = input(defval=20, type="int", title="Oversold Level")
+ob_level  = input(defval=80, type="int", title="Overbought Level")
+
+show_rib  = input(defval=True, type="bool", title="Show Ribbons on Chart")
+sl_mult   = input(defval=1.5, type="float", title="Stop Loss Multiplier (x ATR)")
+tp_mult   = input(defval=3.0, type="float", title="Take Profit Multiplier (x ATR)")
+
+# ─── 1. EHLERS SUPERSMOOTHER FILTER ───────────────────────────────────────────
+pi = 3.14159265359
+a1 = exp(-1.41421356 * pi / ss_len)
+b1 = 2.0 * a1 * cos(1.41421356 * pi / ss_len)
+c2 = b1
+c3 = -a1 * a1
+c1 = 1.0 - c2 - c3
+
+ss = 0.0
+prev_ss1 = prev(ss, 1)
+prev_ss2 = prev(ss, 2)
+curr_ss1 = na(prev_ss1) ? close : prev_ss1
+curr_ss2 = na(prev_ss2) ? close : prev_ss2
+ss = c1 * close + c2 * curr_ss1 + c3 * curr_ss2
+
+plot(ss, title="SuperSmoother", color="orange", linewidth=2)
+
+# ─── 2. STOCHASTIC RSI (Kalkulasi manual untuk menjamin kompilasi) ─────────────
+change_val = change(close, 1)
+gain = change_val > 0.0 ? change_val : 0.0
+loss = change_val < 0.0 ? -change_val : 0.0
+avg_gain = rma(gain, rsi_len)
+avg_loss = rma(loss, rsi_len)
+
+rsi_val = avg_loss == 0.0 ? 100.0 : 100.0 - (100.0 / (1.0 + avg_gain / avg_loss))
+
+rsi_lo = lowest(rsi_val, stoch_len)
+rsi_hi = highest(rsi_val, stoch_len)
+stoch_rsi = rsi_hi != rsi_lo ? (rsi_val - rsi_lo) / (rsi_hi - rsi_lo) * 100 : 50.0
+
+k_line = sma(stoch_rsi, k_smooth)
+d_line = sma(k_line, d_smooth)
+
+# ─── 3. FIBONACCI EMA RIBBONS ─────────────────────────────────────────────────
+ema8   = ema(close, 8)
+ema21  = ema(close, 21)
+ema55  = ema(close, 55)
+ema233 = ema(close, 233)
+ema610 = ema(close, 610)
+
+plot(ema8, title="EMA 8", color=show_rib ? "cyan" : color("cyan", 100))
+plot(ema21, title="EMA 21", color=show_rib ? "blue" : color("blue", 100))
+plot(ema55, title="EMA 55", color=show_rib ? "teal" : color("teal", 100))
+plot(ema233, title="EMA 233", color=show_rib ? "red" : color("red", 100))
+plot(ema610, title="EMA 610", color=show_rib ? "maroon" : color("maroon", 100))
+
+# ─── 4. ALINEASI TREN & ATR (Kalkulasi manual True Range) ─────────────────────
+is_pullback = close < ema21 or close < ema55
+
+prev_close = prev(close, 1)
+curr_prev_close = na(prev_close) ? close : prev_close
+tr_val = max(max(high - low, abs(high - curr_prev_close)), abs(low - curr_prev_close))
+atr_val = rma(tr_val, 14)
+
+# ─── LOGIKA STATE MACHINE UNTUK POSITION TRACKING ────────────────────────────────
+# pos_state: 0.0 = Flat, 1.0 = Long
+pos_state = 0.0
+prev_pos = prev(pos_state, 1)
+curr_prev_pos = na(prev_pos) ? 0.0 : prev_pos
+
+long_sl_price = close
+long_tp_price = close
+prev_sl = prev(long_sl_price, 1)
+prev_tp = prev(long_tp_price, 1)
+curr_prev_sl = na(prev_sl) ? close : prev_sl
+curr_prev_tp = na(prev_tp) ? close : prev_tp
+
+# Logika persilangan StochRSI via histori
+prev_k = prev(k_line, 1)
+prev_d = prev(d_line, 1)
+curr_prev_k = na(prev_k) ? k_line : prev_k
+curr_prev_d = na(prev_d) ? d_line : prev_d
+
+stoch_gold_cross = k_line > d_line and curr_prev_k <= curr_prev_d and k_line < os_level
+stoch_death_cross = k_line < d_line and curr_prev_k >= curr_prev_d and k_line > ob_level
+
+long_condition = stoch_gold_cross and is_pullback and close > ss
+
+# Kondisi Exit
+sl_hit = curr_prev_pos == 1.0 and low <= curr_prev_sl
+tp_hit = curr_prev_pos == 1.0 and high >= curr_prev_tp
+exit_signal = curr_prev_pos == 1.0 and stoch_death_cross
+
+exit_condition = sl_hit or tp_hit or exit_signal
+
+# Aturan transisi posisi (Standard Python loops & conditionals)
+pos_state = curr_prev_pos
+if curr_prev_pos == 0.0 and long_condition:
+    pos_state = 1.0
+elif curr_prev_pos == 1.0 and exit_condition:
+    pos_state = 0.0
+
+# Aturan transisi target harga SL / TP
+long_sl_price = curr_prev_sl
+long_tp_price = curr_prev_tp
+
+if curr_prev_pos == 0.0 and long_condition:
+    long_sl_price = close - (atr_val * sl_mult)
+    long_tp_price = close + (atr_val * tp_mult)
+elif curr_prev_pos == 1.0 and exit_condition:
+    long_sl_price = close
+    long_tp_price = close
+elif curr_prev_pos == 0.0:
+    long_sl_price = close
+    long_tp_price = close
+
+# ─── ORDER PLACEMENT ──────────────────────────────────────────────────────────
+entry_trigger = curr_prev_pos == 0.0 and long_condition
+exit_trigger = curr_prev_pos == 1.0 and exit_condition
+
+strategy.order(strategy.long, 1.0, when = entry_trigger)
+strategy.order(strategy.short, 1.0, when = exit_trigger)
+
+# ─── VISUALISASI ON-CHART ───────────────────────────────────────────────────────
+plot(low, title="Buy Signal", color=entry_trigger ? "green" : color("green", 100), style="cross", linewidth=2)
+plot(high, title="Exit Signal", color=exit_trigger ? "red" : color("red", 100), style="cross", linewidth=2)
+
+plot(curr_prev_sl, title="Stop Loss Level", color=curr_prev_pos == 1.0 ? "red" : color("red", 100))
+plot(curr_prev_tp, title="Take Profit Level", color=curr_prev_pos == 1.0 ? "green" : color("green", 100))

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMNI CORE | OPENWRT TERMINAL</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg0: #050810; --bg1: #080d1a; --bg2: #0d1322;
+            --glass: rgba(255,255,255,0.035); --glass2: rgba(255,255,255,0.06);
+            --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.13);
+            --green: #00ff88; --red: #ff4466; --yellow: #ffd700; --blue: #4488ff;
+            --text1: #eef2ff; --text2: #7a8faa; --text3: #445566;
+            --mono: 'JetBrains Mono', monospace; --body: 'Outfit', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg0); color: var(--text1); font-family: var(--mono); padding: 20px; overflow-x: hidden; }
+
+        /* HEADER */
+        #header{
+          position:sticky;top:0;z-index:100;
+          background:rgba(5,8,16,0.85);backdrop-filter:blur(24px);
+          border-bottom:1px solid var(--border);
+          padding:12px 20px;display:flex;align-items:center;justify-content:space-between;
+          margin: -20px -20px 30px -20px;
+        }
+        .header-left { display: flex; align-items: center; gap: 20px; }
+        #logo{font-family:var(--mono);font-weight:700;font-size:16px;color:#00aaff;white-space:nowrap;letter-spacing:1px;text-decoration:none}
+        #logo small{color:var(--text3);font-size:10px;font-weight:400;display:block;letter-spacing:2px}
+        .nav-links { display: flex; gap: 10px; font-family: var(--body); }
+        .nav-btn {
+          padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; font-family: var(--mono);
+          text-decoration: none; border: 1px solid var(--border); background: var(--glass);
+          color: var(--text2); transition: 0.2s;
+        }
+        .nav-btn:hover { background: var(--glass2); color: var(--text1); border-color: var(--border2); }
+        .nav-btn.active { background: rgba(0, 170, 255, 0.1); color: var(--blue); border-color: rgba(0, 170, 255, 0.3); }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* GRID */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* CARD */
+        .card {
+            background: var(--bg1);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 12px;
+            position: relative;
+        }
+        .card h3 {
+            margin-top: 0;
+            font-size: 13px;
+            color: var(--text2);
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* METRICS */
+        .metric-big {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 15px 0 5px 0;
+            color: var(--text1);
+        }
+        .metric-label {
+            font-size: 11px;
+            color: var(--text3);
+        }
+
+        /* PROGRESS BAR */
+        .progress-bg {
+            background: var(--bg2);
+            height: 6px;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            background: var(--blue);
+            transition: 0.3s;
+        }
+
+        /* LOG WINDOW */
+        .log-window {
+            height: 400px;
+            background: #000;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            overflow-y: auto;
+            font-size: 12px;
+            color: var(--text2);
+        }
+        .log-entry {
+            margin: 6px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px dashed rgba(255,255,255,0.05);
+        }
+        .log-time { color: var(--text3); margin-right: 10px; font-size: 11px; }
+
+        .v-green { color: var(--green); }
+        .v-red { color: var(--red); }
+        .v-yellow { color: var(--yellow); }
+    </style>
+</head>
+<body>
+
+    <div id="header">
+      <div class="header-left">
+        <a href="/omni" id="logo">OPENWRT TERMINAL <small>SYSTEM CORE MONITOR</small></a>
+        <div class="nav-links">
+          <a href="/omni" class="nav-btn">🔭 DASHBOARD</a>
+          <a href="/market" class="nav-btn">📊 MARKET</a>
+          <a href="http://192.168.1.100:5002" class="nav-btn" target="_blank">🎯 SNIPER</a>
+          <a href="/omni-performance" class="nav-btn">📈 PERFORMANCE</a>
+          <a href="/omni-logs" class="nav-btn">🧬 LOGS</a>
+          <a href="/terminal" class="nav-btn active">💻 TERMINAL</a>
+          <a href="/manual" class="nav-btn">📖 MANUAL</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>STB THERMAL <span>🌡️</span></h3>
+                <div class="metric-big" id="sys-temp">--°C</div>
+                <div class="metric-label">CPU CORE TEMPERATURE</div>
+                <div class="progress-bg"><div class="progress-bar" id="temp-bar" style="width: 0%; background: var(--green);"></div></div>
+            </div>
+
+            <div class="card">
+                <h3>RAM USAGE <span>🧠</span></h3>
+                <div class="metric-big" id="sys-mem">--MB</div>
+                <div class="metric-label">USED OF <span id="mem-total">--</span></div>
+                <div class="progress-bg"><div class="progress-bar" id="mem-bar" style="width: 0%; background: var(--blue);"></div></div>
+            </div>
+
+            <div class="card">
+                <h3>CPU LOAD AVG <span>⚙️</span></h3>
+                <div class="metric-big" id="sys-load">--</div>
+                <div class="metric-label">1 MINUTE AVERAGE (OPENWRT)</div>
+                <div class="progress-bg"><div class="progress-bar" id="load-bar" style="width: 0%;"></div></div>
+            </div>
+
+            <div class="card">
+                <h3>ROM STORAGE <span>💾</span></h3>
+                <div class="metric-big" id="sys-disk">--%</div>
+                <div class="metric-label">APP STORAGE (/mnt/mmcblk2p4)</div>
+                <div class="progress-bg"><div class="progress-bar" id="disk-bar" style="width: 0%;"></div></div>
+            </div>
+            
+            <div class="card">
+                <h3>OMNI ENGINE <span>🔥</span></h3>
+                <div class="metric-big v-green" id="active-signals">0</div>
+                <div class="metric-label">ACTIVE SIGNALS FIRED</div>
+            </div>
+
+            <div class="card" style="grid-column: span 2;">
+                <h3>API CAPACITY AUDIT <span>🛰️</span></h3>
+                <div style="display:flex; gap: 20px; align-items:center;">
+                    <div style="flex:1;">
+                        <div class="metric-big" id="api-weight">--<span style="font-size:16px;color:var(--text3)">/2400</span></div>
+                        <div class="metric-label">TOTAL BINANCE WEIGHT/MIN (<span id="api-pct">--</span>%)</div>
+                        <div class="progress-bg"><div class="progress-bar" id="api-bar" style="width: 0%; background: var(--blue);"></div></div>
+                    </div>
+                    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:8px; font-size:11px; color:var(--text2); border-left:1px solid var(--border); padding-left:20px;">
+                        <div style="display:flex; justify-content:space-between"><span>OMNI FORENSIC:</span> <strong id="api-omni" style="color:var(--text1)">-- w/m (0 coins)</strong></div>
+                        <div style="display:flex; justify-content:space-between"><span>SNIPER ENGINE:</span> <strong id="api-sniper" style="color:var(--text1)">-- w/m (0 coins)</strong></div>
+                        <div style="display:flex; justify-content:space-between"><span>ALLIGATOR BOT:</span> <strong id="api-alligator" style="color:var(--green)">0 w/m (ZEN MODE)</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-bottom: 10px;">SYSTEM DIAGNOSTIC LOG (LOCAL ONLY)</h3>
+            <div class="log-window" id="log-window">
+                <div class="log-entry">> Monitoring OpenWrt hardware diagnostics...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const els = {
+            temp: document.getElementById('sys-temp'),
+            tbar: document.getElementById('temp-bar'),
+            mem: document.getElementById('sys-mem'),
+            mtot: document.getElementById('mem-total'),
+            mbar: document.getElementById('mem-bar'),
+            load: document.getElementById('sys-load'),
+            lbar: document.getElementById('load-bar'),
+            disk: document.getElementById('sys-disk'),
+            dbar: document.getElementById('disk-bar'),
+            act: document.getElementById('active-signals'),
+            logs: document.getElementById('log-window'),
+            apiW: document.getElementById('api-weight'),
+            apiP: document.getElementById('api-pct'),
+            apiB: document.getElementById('api-bar'),
+            apiO: document.getElementById('api-omni'),
+            apiS: document.getElementById('api-sniper')
+        };
+
+        function log(msg, type="info") {
+            const div = document.createElement('div');
+            div.className = 'log-entry';
+            let color = "var(--text1)";
+            if (type === "warn") color = "var(--yellow)";
+            if (type === "error") color = "var(--red)";
+            if (type === "ok") color = "var(--green)";
+            
+            div.innerHTML = `<span class="log-time">[${new Date().toLocaleTimeString()}]</span> <span style="color:${color}">${msg}</span>`;
+            els.logs.appendChild(div);
+            els.logs.scrollTop = els.logs.scrollHeight;
+            if (els.logs.children.length > 50) els.logs.firstChild.remove();
+        }
+
+        let memoryLeakWarning = false;
+        let thermalThrottling = false;
+
+        function updateSys() {
+            fetch('/api/system')
+                .then(r => r.json())
+                .then(d => {
+                    // TEMP
+                    let t = parseFloat(d.temp);
+                    els.temp.textContent = d.temp;
+                    if (!isNaN(t)) {
+                        els.temp.style.color = t > 70 ? 'var(--red)' : (t > 60 ? 'var(--yellow)' : 'var(--green)');
+                        els.tbar.style.width = Math.min((t / 85) * 100, 100) + '%';
+                        els.tbar.style.background = els.temp.style.color;
+                        
+                        if (t > 75 && !thermalThrottling) {
+                            thermalThrottling = true;
+                            log("WARNING: Thermal throttling threshold reached. STB is extremely hot.", "error");
+                        } else if (t < 65 && thermalThrottling) {
+                            thermalThrottling = false;
+                            log("OK: Thermal levels stabilized.", "ok");
+                        }
+                    }
+
+                    // MEM
+                    els.mem.textContent = d.memUsed;
+                    els.mtot.textContent = d.memTotal;
+                    els.mbar.style.width = d.memPercent + '%';
+                    els.mbar.style.background = d.memPercent > 85 ? 'var(--red)' : 'var(--blue)';
+                    
+                    if (d.memPercent > 90 && !memoryLeakWarning) {
+                        memoryLeakWarning = true;
+                        log(`WARNING: CRITICAL MEMORY UTILIZATION! RAM at ${d.memPercent}%. Potential crash imminent.`, "error");
+                    } else if (d.memPercent < 80 && memoryLeakWarning) {
+                        memoryLeakWarning = false;
+                        log("OK: RAM levels returned to normal.", "ok");
+                    }
+
+                    // LOAD
+                    let ld = parseFloat(d.load);
+                    els.load.textContent = d.load;
+                    if (!isNaN(ld)) {
+                        els.load.style.color = ld > 2.0 ? 'var(--red)' : 'var(--text1)';
+                        els.lbar.style.width = Math.min((ld / 4) * 100, 100) + '%';
+                        els.lbar.style.background = els.load.style.color;
+                    }
+
+                    // DISK
+                    els.disk.textContent = d.diskPercent + '%';
+                    els.dbar.style.width = d.diskPercent + '%';
+                    els.dbar.style.background = d.diskPercent > 90 ? 'var(--red)' : 'var(--text3)';
+                    
+                    els.act.textContent = d.active_signals;
+
+                    // API CAPACITY
+                    if (d.total_weight !== undefined) {
+                        els.apiW.innerHTML = `${d.total_weight}<span style="font-size:16px;color:var(--text3)">/2400</span>`;
+                        const pct = ((d.total_weight / 2400) * 100).toFixed(1);
+                        els.apiP.textContent = pct;
+                        els.apiB.style.width = Math.min(pct, 100) + '%';
+                        els.apiB.style.background = pct > 80 ? 'var(--red)' : (pct > 50 ? 'var(--yellow)' : 'var(--blue)');
+                        
+                        els.apiO.textContent = `${d.omni_weight} w/m (${d.omni_coins} coins, ${d.omni_ws * 6} ws)`;
+                        els.apiS.textContent = `${d.sniper_weight} w/m (${d.sniper_coins} coins, warmer)`;
+                    }
+
+                })
+                .catch(e => {
+                    log("Disconnected from Terminal Daemon or Server Crash.", "error");
+                });
+
+            fetch('/api/system/logs')
+                .then(r => r.json())
+                .then(d => {
+                    if (d.logs) {
+                        let raw = d.logs.replace(/\u001b\[[0-9;]*m/g, ""); // Strip ANSI codes just in case
+                        let lines = raw.split('\n').filter(l => l.trim().length > 0);
+                        els.logs.innerHTML = ''; // Clear previous logs
+                        lines.forEach(line => {
+                            const div = document.createElement('div');
+                            div.className = 'log-entry';
+                            if (line.match(/error|err/i)) {
+                                div.innerHTML = `<span style="color:var(--red)">${line}</span>`;
+                            } else if (line.match(/warn/i)) {
+                                div.innerHTML = `<span style="color:var(--yellow)">${line}</span>`;
+                            } else {
+                                div.textContent = line;
+                            }
+                            els.logs.appendChild(div);
+                        });
+                        els.logs.scrollTop = els.logs.scrollHeight;
+                    } else if (d.error) {
+                        els.logs.innerHTML = `<div class="log-entry" style="color:var(--red)">Log Error: ${d.error}</div>`;
+                    }
+                })
+                .catch(e => {});
+        }
+
+        setInterval(updateSys, 5000);
+        updateSys();
+    </script>
+</body>
+</html>

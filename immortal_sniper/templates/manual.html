@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Omni Sniper Manual Predator v21.1.3 - Dokumentasi resmi institutional-grade forensic trading engine">
+<title>📖 Omni Sniper Manual v21.1.3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/omni.css">
+<style>
+  :root {
+    --bg: var(--bg0);
+    --surface: var(--bg1);
+    --surface2: var(--bg2);
+    --border: var(--border2);
+    --accent: var(--cyan);
+    --accent2: var(--teal);
+    --accent3: var(--green);
+    --warn: var(--amber);
+    --danger: var(--red);
+    --text: var(--text1);
+    --muted: var(--text2);
+    --code-bg: var(--bg2);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(5, 8, 16, 0.95);
+    backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 32px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .site-header .logo {
+    font-size: 22px; font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+  .site-header .badge {
+    background: rgba(0,212,255,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(0,212,255,0.25);
+    border-radius: 6px;
+    padding: 2px 10px;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .site-header .nav-links {
+    margin-left: auto;
+    display: flex; gap: 12px; align-items: center;
+  }
+  .site-header .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px; font-weight: 600; font-family: var(--mono);
+    padding: 6px 12px; border-radius: 6px; border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .site-header .nav-links a:hover { 
+    color: var(--text); background: rgba(255,255,255,0.05); border-color: var(--border); 
+  }
+  .site-header .nav-links a.active {
+    color: var(--accent); background: rgba(0,212,255,0.1); border-color: rgba(0,212,255,0.3);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.08) 0%, rgba(68, 136, 255, 0.08) 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 52px 32px 40px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff 30%, var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p.subtitle {
+    color: var(--muted); font-size: 14px; max-width: 560px; margin: 0 auto;
+  }
+
+  /* ── LAYOUT ── */
+  .page-wrap { max-width: 920px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* ── PROSE ── */
+  .prose h1 { display: none; } /* hidden — already in hero */
+  .prose h2 {
+    font-size: 20px; font-weight: 700;
+    color: var(--accent);
+    margin: 48px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .prose h3 {
+    font-size: 16px; font-weight: 600;
+    color: #a5b4fc;
+    margin: 28px 0 10px;
+  }
+  .prose h4 {
+    font-size: 14px; font-weight: 600;
+    color: var(--warn);
+    margin: 20px 0 8px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .prose p { margin-bottom: 14px; }
+  .prose strong { color: #f1f5f9; font-weight: 600; }
+  .prose em { color: #94a3b8; }
+  .prose hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 36px 0;
+  }
+  .prose ul, .prose ol {
+    padding-left: 22px; margin-bottom: 14px;
+  }
+  .prose li { margin-bottom: 6px; }
+  .prose a { color: var(--accent); text-decoration: none; }
+  .prose a:hover { text-decoration: underline; }
+
+  /* ── CODE ── */
+  .prose code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 2px 7px;
+    color: #7dd3fc;
+  }
+  .prose pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    overflow-x: auto;
+    margin: 20px 0;
+  }
+  .prose pre code {
+    background: none; border: none; padding: 0;
+    font-size: 13px; line-height: 1.65;
+    color: #c8d6e5;
+  }
+
+  /* ── TABLE ── */
+  .prose table {
+    width: 100%; border-collapse: collapse;
+    margin: 20px 0; font-size: 13px;
+  }
+  .prose th {
+    background: var(--surface2);
+    color: var(--accent);
+    font-weight: 600;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    text-align: left;
+    font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase;
+  }
+  .prose td {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+    background: var(--surface);
+  }
+  .prose tr:hover td { background: var(--surface2); }
+
+  /* ── BLOCKQUOTE ── */
+  .prose blockquote {
+    border-left: 3px solid var(--accent2);
+    background: rgba(124,58,237,0.07);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 18px 0;
+    color: #c4b5fd;
+    font-style: italic;
+  }
+
+  /* ── TOC SIDEBAR ── */
+  .toc-wrap {
+    position: fixed; left: 20px; top: 90px;
+    width: 200px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+    font-size: 13px;
+    display: none;
+  }
+  .toc-wrap::-webkit-scrollbar { width: 4px; }
+  .toc-wrap::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+  .toc-title { font-weight: 700; color: var(--accent); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .toc-link { display: block; color: var(--muted); text-decoration: none; margin-bottom: 8px; transition: color 0.2s; }
+  .toc-link:hover { color: var(--text); }
+
+  /* ── CARDS ── */
+  .card {
+    background: rgba(13, 19, 34, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card:hover {
+    border-color: var(--border2);
+  }
+  @media (min-width: 1280px) { .toc-wrap { display: block; } }
+  .toc-wrap .toc-title {
+    font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: var(--muted); margin-bottom: 12px;
+  }
+  .toc-wrap .toc { list-style: none; padding: 0; }
+  .toc-wrap .toc li a {
+    font-size: 12px; color: var(--muted);
+    text-decoration: none; display: block;
+    padding: 4px 0; line-height: 1.4;
+    transition: color 0.15s;
+  }
+  .toc-wrap .toc li a:hover { color: var(--accent); }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── scrollbar ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <span class="logo">🔭 OMNI SNIPER</span>
+  <span class="badge" style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: #000; font-weight: 800; border-radius: 4px; padding: 4px 8px; text-shadow: none;">🏛️ INSTITUTIONAL GRADE v21.1.3</span>
+  <div class="nav-links">
+    <a href="/omni">🔭 DASHBOARD</a>
+    <a href="/market">📊 MARKET</a>
+    <a href="/awacs">🔎 AWACS</a>
+    <a href="/terminal">💻 TERMINAL</a>
+    <a href="/manual" class="active">📖 MANUAL</a>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>📖 Omni Sniper Manual v21.1.3</h1>
+  <p class="subtitle">Official Documentation — Institutional-Grade Forensic Scalping Engine (Liquidity Matrix & Ghost Pivot Architecture)</p>
+</div>
+
+<div class="toc-wrap">
+  <div class="toc-title">📋 Contents</div>
+  <div id="auto-toc"></div>
+</div>
+
+<div class="page-wrap">
+  <article class="prose" id="main-content">
+<h1 id="the-omni-sniper-manual-predator-v162">🔭 THE OMNI SNIPER: MANUAL PREDATOR v21.1.3</h1>
+<p><strong>Official Documentation for Forensic High-Frequency Trading Engine (Institutional-Grade Edition)</strong></p>
+<hr />
+<h3 id="apa-itu-omni-sniper"><strong>Apa itu Omni Sniper?</strong></h3>
+<p>Omni Sniper adalah mesin <em>forensic trading</em> yang menggabungkan analisis <strong>Order Flow, Structural Tension, Liquidity Intelligence, dan Ghost Pivot Engine</strong>. v20.2 memperkenalkan <strong>Institutional Hardening</strong>, sistem kecerdasan buatan yang menggunakan <strong>Rolling Z-Score Normalization</strong> dan <strong>Asymmetric Multiplier Matrix</strong> untuk manajemen risiko yang lebih presisi, memastikan posisi selalu selaras dengan regime pasar struktural.</p>
+<blockquote>
+<p><strong>Sistem:</strong> The Omni Universal Engine (v17.9.3)</p>
+<p><strong>Logika Utama:</strong> <em>Mean Reversion</em> + <em>Trend Alignment</em> + <em>OI Forensics</em> + <em>Order Book Integrity</em> + <em>Psychology Divergence</em> + <em>Absorption Index</em> + <em>Flow Divergence</em> + <em>Liquidity Sweep Acceptance</em> + <em>SRSI Velocity</em></p>
+<p><strong>Standard:</strong> Combined WebSocket Stream (Routed) | 100ms Depth | aggTrade Granularity | Liquidation Cascade | 2s Heartbeat Watchdog | ATR-Adaptive SL</p>
+</blockquote>
+<hr />
+<h2 id="quick-start-untuk-pengguna-baru">🚀 QUICK START — Untuk Pengguna Baru</h2>
+
+<h2 id="layout-drawer">🎛️ LAYOUT & CUSTOMIZATION DRAWER (v21.3)</h2>
+<p>Dashboard Omni sekarang 100% modular. Klik tombol <strong>STYLE</strong> di sticky header atas untuk membuka <em>Layout Drawer</em>.</p>
+<ul>
+  <li><strong>Modular Toggles:</strong> Lo bisa sembunyikan atau tampilkan 13 modul (Forensic Pulse, Psychology Forensic, Squeeze Proximity, Macro Sentiment, Tactical Targets, Shadow Tracker, Deviation Grids, Orderflow Footprint, Volume Regime, MTF Bias Matrix, dan Event Audit Log) sesuai dengan gaya trading lo.</li>
+  <li><strong>SRSI Engine Settings:</strong> Konfigurasi Calculation Mode (Standard, Adaptive, Ehlers) langsung dari UI tanpa perlu edit backend.</li>
+</ul>
+
+<h3 id="60-detik-pertama-setelah-buka-koin">60 Detik Pertama Setelah Buka Koin</h3>
+<pre><code>1. Lihat header badges dulu:
+   • Ada 🚀 PARABOLIC EXTREME?  → koin gila, gunakan Order Flow primer (§1, §4)
+   • Ada ☣ EXHAUSTION PHASE?  → koin volatile historis, awas false breakout
+   • Ada ⚠ SPOOF WALL? → ada manipulasi aktif, cek Liquidity Matrix section
+2. Lihat Sticky Header di kanan atas (sebelah Harga):
+   • 1H ATR: xx.xx% → Ekspektasi volatilitas/jarak swing 1 jam ke depan. Sangat penting untuk menentukan jarak Stop Loss!
+   • [🔍 OI: ...]   → Konteks Open Interest.
+
+3. Lihat Mode Badge (kiri header):
+   • LONG         → sistem detect ESS bullish (ESS8 > ESS21)
+   • SHORT        → sistem detect ESS bearish (ESS8 < ESS21)
+   • 🚀 LONG·PARA / SHORT·PARA → parabolic extreme + directional bias
+   • ⚡ COUNTER: SQUEEZE → ESS SHORT tapi Funding/Taker sangat bullish
+   • ⚡ COUNTER: DUMP    → ESS LONG tapi Funding/Taker sangat bearish
+
+3. Tunggu ~50 detik setelah buka koin:
+   • CVD Velocity dan Liquidity Matrix History butuh waktu warm-up
+   • Sebelum 50 detik, dot timeline Liquidity Matrix belum reliable
+
+4. Baca sinyal utama di tengah dashboard:
+   • 🔥 VALIDATED ENTRY!!          → setup sudah sinkron, bisa pertimbangkan entry
+   • ⚠ STRENGTH (WAIT) → tunggu pullback ke Entry Zone
+   • 🚨 EXHAUSTION      → jangan chase, ini ujung dari move
+   • 🔍 OI: [...]       → monitor OI context
+
+5. Cek CVD sub-line (di bawah angka CVD):
+   • ⚡ REVERSING = sinyal timing terpenting untuk entry
+   • ▲▲ ACCEL = momentum kuat, konfirmasi arah
+   • FADING = momentum melemah, hati-hati
+</code></pre>
+<blockquote>
+<p><strong>Jangan langsung entry saat pertama buka.</strong> Beri waktu dashboard untuk warm-up dan baca semua konteks sebelum eksekusi.</p>
+</blockquote>
+<hr />
+<p>v15.1 memisahkan dua <strong>Coin Regime</strong> yang memerlukan pendekatan berbeda:</p>
+<h3 id="regime-1-normal-coin-btc-eth-sol-pepe-floki">Regime 1: Normal Coin (BTC, ETH, SOL, PEPE, FLOKI...)</h3>
+<ul>
+<li>ESS ribbon terkonvergensi dan representatif terhadap harga</li>
+<li>TP dari proyeksi historical ESS deviation relevan untuk scalp</li>
+<li>Semua 5 konfirmasi VALIDATED ENTRY berlaku penuh</li>
+</ul>
+<h3 id="regime-2-parabolic extreme-coin-koin-gila-rave-siren-based">Regime 2: Parabolic Extreme Coin / "Koin Gila" (RAVE, SIREN, BASED...)</h3>
+<ul>
+<li>Deviasi harga dari ESS610 melebihi 75% dari historical extreme koin tersebut → <code>🚀 PARABOLIC EXTREME</code></li>
+<li>EMA jangka panjang belum konvergen → TP angka tidak berguna untuk scalp</li>
+<li><strong>PRIMARY TOOL: Order Flow (CVD Velocity + Taker + Squeeze)</strong>, bukan TP angka</li>
+<li>Badge dan signal tetap valid sebagai timing tool</li>
+</ul>
+<hr />
+
+<h2 id="sentinel-x-radar">🔭 SENTINEL X: HYBRID ORDERFLOW RADAR (v19.0 — MAJOR)</h2>
+<p>v19.0 memperkenalkan <strong>Sentinel X Radar</strong>, sistem pemrosesan data mikro-detik (sub-second) yang menggabungkan aliran transaksi agnostik, likuidasi, dan model divergensi harga-volume ke dalam satu visualisasi radar.</p>
+
+<div style="text-align: center; margin: 32px 0;">
+  <img src="/static/orderflow_sentinel_x.png" alt="Sentinel X Orderflow Radar" style="width: 100%; max-width: 800px; border-radius: 12px; border: 1px solid var(--border);">
+  <p style="font-size: 12px; color: var(--muted); margin-top: 8px;">Ilustrasi: Sentinel X 5-Lane Forensic Tape dan High-Frequency Orderflow Imbalance Radar.</p>
+</div>
+
+<div class="scenario-grid">
+  <div class="scenario-card sc-fire">
+    <h5>5-Lane Forensic Tape</h5>
+    <div class="sc-check">Tape utama kini memiliki 5 jalur informasi terintegrasi:<br/>
+    1. <b>FLOW</b>: Raw CVD & Delta Flow.<br/>
+    2. <b>DNA</b>: Profil sentimen (Accumulation/Distribution).<br/>
+    3. <b>ABS</b>: Penyerapan likuiditas dinding (Absorption).<br/>
+    4. <b>ABS_X</b>: Micro-tick Divergence intensity.<br/>
+    5. <b>LIQ</b>: Real-time Liquidation Magnet.</div>
+  </div>
+  <div class="scenario-card sc-counter">
+    <h5>Impact Bubble System</h5>
+    <div class="sc-check">Visualisasi partikel sub-detik yang merespons transaksi besar dan likuidasi secara instan. Gelembung (bubble) yang membesar menunjukkan konsentrasi volume yang harus diperhatikan sebagai level "S&R" mikro.</div>
+  </div>
+</div>
+
+<h4>Mekanika ABS_X (Micro-Divergence)</h4>
+<p>Sentinel X menghitung korelasi antara <b>Delta</b> (arah uang) dan <b>Price Action</b> (arah lilin) setiap 500ms. Jika harga naik tapi delta turun secara drastis dalam jendela mikro, skor <code>divergence_score</code> akan naik.</p>
+<ul>
+  <li><strong>Score > 0.8:</strong> <code style="color:#ef4444">⚠ CRITICAL DIVERGENCE</code> — Indikasi kuat jebakan (trap) atau pelemahan momentum instan.</li>
+  <li><strong>Anomaly Glow:</strong> Saat skor kritis tercapai, kartu Psychology akan memancarkan efek <em>glow pulse</em> sebagai peringatan visual tanpa perlu membaca grafik.</li>
+</ul>
+
+<h4>Thermal Guard: Auto-Throttle Engine</h4>
+<p>Untuk menjaga stabilitas router OpenWrt (STB), engine Sentinel X dilengkapi dengan <b>Load-Aware Throttling</b>:</p>
+<ul>
+  <li>Jika CPU Load < 3.0: High-Fidelity mode (500ms aggregation).</li>
+  <li>Jika CPU Load > 3.5: Eco Mode (1000ms aggregation + reduced bubble physics).</li>
+</ul>
+
+<hr />
+
+<h2 id="sentinel-grid-v2">🏗️ SENTINEL GRID V2 — High-Density Architecture</h2>
+<p>Sejak v17.9, dashboard menggunakan <strong>Grid Architecture V2</strong> yang dirancang untuk efisiensi kognitif maksimal saat trading frekuensi tinggi. Layout ini membagi informasi menjadi dua zona besar (Split 50/50):</p>
+
+<table class="decision-tbl">
+<thead>
+<tr><th>Zona</th><th>Isi Utama</th><th>Fungsi Strategis</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Kiri (MOMENTUM)</strong></td>
+  <td>Forensic Pulse, Unified Data Hub, LTE Scanner</td>
+  <td>Mendeteksi kemana uang mengalir dan kapan momentum meledak.</td>
+</tr>
+<tr>
+  <td><strong>Kanan (STRUCTURAL)</strong></td>
+  <td>Liquidity Matrix, Squeeze Proximity, Whale/Retail Sentiment</td>
+  <td>Mendeteksi manipulasi bandar, dinding palsu, dan jebakan.</td>
+</tr>
+</tbody>
+</table>
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!--  SECTION 1.4 — GHOST PIVOT ENGINE & LIQUIDITY MATRIX (NEW v21.1)     -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<h2 id="ghost-pivot-engine">⚡ SECTION 1.4 — GHOST PIVOT ENGINE & LIQUIDITY MATRIX (NEW v21.1)</h2>
+<p>v21.1 memperkenalkan perombakan arsitektur besar dengan menghapus state Daily/Weekly Sweep lama (PDH/PDL). Omni Sniper kini ditenagai oleh <strong>Ghost Pivot Engine</strong> berfrekuensi tinggi dan <strong>Liquidity Matrix</strong> yang bekerja natif dari WebSocket.</p>
+
+<h3 id="ghost-pivots">👻 GHOST PIVOTS</h3>
+<p>Engine kini melacak <code>_ghost_highs</code> dan <code>_ghost_lows</code> secara dinamis menggunakan threshold pullback ketat 0.5%. Ini memungkinkan deteksi instan terhadap jebakan struktural tanpa harus menunggu penutupan candle harian.</p>
+
+<table class="decision-tbl">
+<thead>
+<tr><th>Mode Deteksi</th><th>Warna</th><th>Karakteristik & Tindakan</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>👻 GHOST HIGH SWEEP</strong></td><td><span style="color:#ef4444">Merah Terang</span></td><td>Harga menyapu likuiditas Ghost High lokal dan berbalik arah. Sinyal kuat jebakan bullish (Bull Trap).</td></tr>
+<tr><td><strong>👻 GHOST LOW SWEEP</strong></td><td><span style="color:#00ff88">Hijau Terang</span></td><td>Harga menyapu likuiditas Ghost Low lokal dan berbalik arah. Sinyal kuat jebakan bearish (Bear Trap).</td></tr>
+</tbody>
+</table>
+
+<h3 id="liquidity-matrix">🧱 LIQUIDITY MATRIX & FORWARD HEATMAP</h3>
+<p>Menggantikan sistem Wall Intel klasik, <strong>Forward Heatmap</strong> melakukan scan O(N) dengan latensi sangat rendah di atas orderbook <code>depth20</code> untuk mengekstrak tembok likuiditas terbesar (<code>fw_bid_wall</code> dan <code>fw_ask_wall</code>) dalam radius 5% dari harga saat ini.</p>
+
+<blockquote style="border-left:3px solid #10b981; background:rgba(16,185,129,0.05);">
+<p><strong>TACTICAL GATING:</strong> Target Taktis (TP) kini digated secara fisik. Jika ada Ask/Bid Wall yang menghalangi path menuju TP, engine secara paksa memotong (<code>CAPPED</code>) TP tersebut dengan badge 🧱 untuk mendahului tembok orderbook (front-run). Setup counter-trend yang didukung oleh tembok tebal ditandai sebagai <code>REINFORCED</code> 🛡️.</p>
+</blockquote>
+
+<hr />
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!--  SECTION 1.5 — EXECUTION DECISION FLOWCHART                          -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<style>
+/* ── Flowchart Styles ── */
+.flow-chart { display:flex; flex-direction:column; align-items:center; gap:0; margin:24px 0 32px; }
+.flow-gate {
+  width:100%; max-width:520px; padding:14px 18px; border-radius:10px;
+  border:1px solid var(--border); position:relative; text-align:center;
+}
+.flow-gate .gate-num {
+  position:absolute; left:-28px; top:50%; transform:translateY(-50%);
+  width:22px; height:22px; border-radius:50%; background:var(--accent);
+  color:var(--bg); font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center;
+}
+.flow-gate h4 { margin:0 0 4px; font-size:13px; text-transform:uppercase; letter-spacing:1px; }
+.flow-gate p { margin:0; font-size:12px; color:var(--muted); line-height:1.5; }
+.flow-gate .gate-badge { display:inline-block; font-size:10px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px; }
+.flow-arrow { width:2px; height:24px; background:var(--border); position:relative; }
+.flow-arrow::after { content:'▼'; position:absolute; bottom:-6px; left:50%; transform:translateX(-50%); font-size:10px; color:var(--muted); }
+.flow-arrow.yes { background:var(--accent3); }
+.flow-arrow.yes::after { content:'✅'; color:var(--accent3); }
+.flow-arrow.no { background:var(--danger); }
+.flow-arrow.no::after { content:'❌'; color:var(--danger); }
+.flow-split { display:flex; gap:16px; width:100%; max-width:560px; }
+.flow-split .flow-gate { flex:1; }
+.flow-result {
+  width:100%; max-width:520px; padding:16px 20px; border-radius:12px; text-align:center;
+  font-weight:700; font-size:15px; letter-spacing:0.5px;
+}
+.flow-result.fire { background:rgba(0,255,136,0.08); border:2px solid var(--green); color:var(--green); animation:pulse 2s infinite; }
+.flow-result.wait { background:rgba(255,200,0,0.06); border:2px solid var(--warn); color:var(--warn); }
+.flow-result.block { background:rgba(239,68,68,0.06); border:2px solid var(--danger); color:var(--danger); }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.7} }
+
+/* ── Scenario Cards ── */
+.scenario-grid { display:grid; grid-template-columns:1fr; gap:14px; margin:16px 0; }
+@media(min-width:640px){ .scenario-grid { grid-template-columns:1fr 1fr; } }
+.scenario-card {
+  background:var(--surface); border:1px solid var(--border); border-radius:10px;
+  padding:16px; position:relative; overflow:hidden;
+}
+.scenario-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+}
+.scenario-card.sc-fire::before { background:linear-gradient(90deg,#00ff88,#00d4ff); }
+.scenario-card.sc-wait::before { background:linear-gradient(90deg,#f59e0b,#fbbf24); }
+.scenario-card.sc-block::before { background:linear-gradient(90deg,#ef4444,#f97316); }
+.scenario-card.sc-counter::before { background:linear-gradient(90deg,#0d9488,#06b6d4); }
+.scenario-card h5 { font-size:13px; margin:0 0 8px; }
+.scenario-card .sc-check { font-size:11px; color:var(--muted); line-height:1.6; }
+.scenario-card .sc-action { font-size:12px; font-weight:600; margin-top:8px; padding:6px 10px; border-radius:6px; display:inline-block; }
+.sc-fire .sc-action { background:#00ff8815; color:#00ff88; }
+.sc-wait .sc-action { background:#f59e0b15; color:#f59e0b; }
+.sc-block .sc-action { background:#ef444415; color:#ef4444; }
+.sc-counter .sc-action { background:#0d948815; color:#5eead4; }
+
+/* ── Decision Table ── */
+.decision-tbl { width:100%; border-collapse:collapse; font-size:12px; margin:16px 0; }
+.decision-tbl th { background:var(--surface2); padding:8px 10px; text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:0.5px; border-bottom:1px solid var(--border); }
+.decision-tbl td { padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+.decision-tbl .chk-pass { color:#00ff88; }
+.decision-tbl .chk-fail { color:#ef4444; }
+.decision-tbl .chk-warn { color:#f59e0b; }
+
+/* ── Execution Styles ── */
+.exec-styles { margin:24px 0; }
+.style-mode {
+  background:var(--surface); border:1px solid var(--border); border-radius:12px;
+  padding:0; margin:16px 0; overflow:hidden;
+}
+.style-mode-header {
+  padding:14px 18px; display:flex; align-items:center; gap:12px;
+  cursor:pointer; user-select:none;
+}
+.style-mode-header h4 { margin:0; font-size:14px; flex:1; }
+.style-mode-header .mode-tag {
+  font-size:10px; font-weight:700; padding:3px 10px; border-radius:20px;
+  text-transform:uppercase; letter-spacing:0.5px;
+}
+.style-mode-body { padding:0 18px 18px; font-size:12px; line-height:1.7; }
+.style-mode-body ul { padding-left:16px; margin:8px 0; }
+.style-mode-body li { margin:4px 0; }
+.mode-a .style-mode-header { border-bottom:2px solid #00ff88; }
+.mode-a .mode-tag { background:#00ff8815; color:#00ff88; }
+.mode-b .style-mode-header { border-bottom:2px solid #f59e0b; }
+.mode-b .mode-tag { background:#f59e0b15; color:#f59e0b; }
+.tension-grade {
+  display:inline-flex; align-items:center; gap:4px;
+  font-size:11px; font-weight:600; padding:3px 8px; border-radius:6px; margin:2px;
+}
+.tg-f { background:#ef444415; color:#ef4444; }
+.tg-c { background:#f59e0b15; color:#f59e0b; }
+.tg-b { background:#00ff8815; color:#00ff88; }
+.tg-a { background:#06b6d415; color:#06b6d4; }
+.style-checklist {
+  background:var(--surface2); border-radius:8px; padding:12px 16px;
+  margin:12px 0; font-size:11px;
+}
+.style-checklist .cl-title {
+  font-size:12px; font-weight:700; margin-bottom:8px;
+  text-transform:uppercase; letter-spacing:0.5px;
+}
+.style-checklist .cl-row {
+  display:flex; align-items:flex-start; gap:8px; padding:4px 0;
+  border-bottom:1px solid var(--border);
+}
+.style-checklist .cl-row:last-child { border-bottom:none; }
+.style-checklist .cl-num {
+  min-width:20px; height:20px; border-radius:50%; background:var(--accent);
+  color:var(--bg); font-size:10px; font-weight:800;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+</style>
+
+<h2 id="execution-decision-flowchart">🎯 EXECUTION DECISION FLOWCHART — "KAPAN GUE MASUK?"</h2>
+
+<blockquote>
+<p><strong>Ini halaman paling penting di seluruh manual.</strong> Semua badge, angka, dan warna yang ada di dashboard bermuara ke satu pertanyaan: <em>"Apakah sekarang aman untuk masuk?"</em></p>
+<p>Omni TIDAK menyuruh lo entry. Omni memberikan <strong>5 lampu hijau</strong> (gate) yang harus <strong>SEMUA nyala</strong> sebelum layak untuk eksekusi. v21.1 mengandalkan <strong>Liquidity Matrix & Ghost Pivot Engine</strong> sebagai konfluensi cerdas untuk memvalidasi momentum tersebut.</p>
+</blockquote>
+
+<h3 id="flow-5-gates">The 5-Gate Decision Flow (Enhanced with Liquidity Matrix)</h3>
+<p>Ini adalah algoritma filtrasi utama Omni. Sinyal <strong>VALIDATED ENTRY</strong> hanya akan muncul jika 5 gerbang ini hijau secara bersamaan. v21.1 menggunakan <strong>Ghost Pivot Engine</strong> sebagai filter kecerdasan buatan terakhir untuk memvalidasi apakah momentum tersebut didukung oleh struktur likuiditas.</p>
+
+<div class="flow-chart">
+
+  <!-- Gate 1: Mode -->
+  <div class="flow-gate" style="border-color:var(--accent)">
+    <span class="gate-num">1</span>
+    <h4 style="color:var(--accent)">🧭 Mode — Arah Pasar</h4>
+    <p>Lihat badge di header: <strong>LONG</strong> (hijau) atau <strong>SHORT</strong> (merah).</p>
+    <p>Mode ditentukan otomatis oleh ESS8 vs ESS21. <strong>Jangan pernah lawan mode.</strong></p>
+    <span class="gate-badge" style="background:#00d4ff20;color:var(--accent)">Dashboard: Header badge LONG / SHORT</span>
+  </div>
+  <div class="flow-arrow yes"></div>
+
+  <!-- Gate 2: Macro -->
+  <div class="flow-gate" style="border-color:#10b981">
+    <span class="gate-num" style="background:#10b981">2</span>
+    <h4 style="color:#10b981">📡 Macro Filter — HTF Aman?</h4>
+    <p>SRSI 1H harus <strong>TIDAK overbought</strong> (LONG: &lt;85) atau <strong>TIDAK oversold</strong> (SHORT: &gt;15).</p>
+    <p>Cek juga SRSI 15m: LONG entry harus &lt;80, SHORT entry harus &gt;20.</p>
+    <span class="gate-badge" style="background:#10b98120;color:#10b981">Dashboard: SRSI MTF → lihat angka 1H dan 15M</span>
+  </div>
+  <div class="flow-arrow yes"></div>
+
+  <!-- Gate 3: Order Flow -->
+  <div class="flow-gate" style="border-color:#fbbf24">
+    <span class="gate-num" style="background:#fbbf24;color:#000">3</span>
+    <h4 style="color:#fbbf24">💰 Order Flow — Duit Masuk ke Mana?</h4>
+    <p>Ini INTI dari Omni. Tiga data yang harus sinkron:</p>
+    <p><strong>CVD</strong>: LONG → CVD hijau (positif, buyer dominan)<br/>
+    <strong>Taker Ratio</strong>: LONG → &gt;1.15x (buyer agresif) | SHORT → &lt;0.85x<br/>
+    <strong>Momentum</strong>: Price &gt; ESS8 (LONG) atau Price &lt; ESS8 (SHORT)</p>
+    <span class="gate-badge" style="background:#fbbf2420;color:#fbbf24">Dashboard: CVD panel + Taker + Forensic Tape DNA</span>
+  </div>
+  <div class="flow-arrow yes"></div>
+
+  <!-- Gate 4: Tension -->
+  <div class="flow-gate" style="border-color:#f97316">
+    <span class="gate-num" style="background:#f97316">4</span>
+    <h4 style="color:#f97316">🎯 Tension — Elastisitas Siap?</h4>
+    <p>Harga harus cukup <em>"melar"</em> dari rata-rata EMA agar ada ruang profit.</p>
+    <p><strong>LONG</strong>: Tension ≥ 0.20x &nbsp;|&nbsp; <strong>SHORT</strong>: Tension ≥ 0.50x (lebih ketat karena squeeze risk)</p>
+    <span class="gate-badge" style="background:#f9731620;color:#f97316">Dashboard: Squeeze Proximity → Tension label di bawah</span>
+  </div>
+  <div class="flow-arrow yes"></div>
+
+  <!-- Gate 5: AIx -->
+  <div class="flow-gate" style="border-color:#06b6d4">
+    <span class="gate-num" style="background:#06b6d4">5</span>
+    <h4 style="color:#06b6d4">🧪 AIx Gate — Smart Money ke Mana?</h4>
+    <p>Absorption Index mendeteksi apakah institusi sedang <strong>akumulasi</strong> atau <strong>distribusi</strong>.</p>
+    <p>LONG + Distribution → <strong>🔒 BLOCKED</strong> (jangan beli, smart money jualan)<br/>
+    LONG + Accumulation → <strong>⚡ BOOST</strong> (boleh masuk walau taker rendah)<br/>
+    SHORT + Accumulation → <strong>🔒 BLOCKED</strong> (jangan short, smart money nampung)</p>
+    <span class="gate-badge" style="background:#06b6d420;color:#06b6d4">Dashboard: Psychology Forensic → DNA badge + Verdict</span>
+  </div>
+  <div class="flow-arrow yes"></div>
+
+  <!-- Result -->
+  <div class="flow-split">
+    <div class="flow-result fire">🔥 VALIDATED ENTRY!! 🔥<br/><span style="font-size:11px;font-weight:400;opacity:0.8">Semua 5 gate PASS → Signal layak eksekusi</span></div>
+    <div class="flow-result wait">⏳ SCANNING...<br/><span style="font-size:11px;font-weight:400;opacity:0.8">≥1 gate gagal → Tunggu & pantau</span></div>
+  </div>
+
+</div>
+
+<h3 id="flow-quick-checklist">Quick Checklist (Print & Tempel di Monitor)</h3>
+
+<table class="decision-tbl">
+<thead>
+<tr><th>#</th><th>Gate</th><th>Lihat Apa di Dashboard</th><th>LONG ✅</th><th>SHORT ✅</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td><strong>Mode</strong></td>
+  <td>Header badge (LONG/SHORT)</td>
+  <td class="chk-pass">Badge hijau LONG</td>
+  <td class="chk-pass">Badge merah SHORT</td>
+</tr>
+<tr>
+  <td>2a</td>
+  <td><strong>SRSI 1H</strong></td>
+  <td>SRSI MTF → kolom 1H</td>
+  <td class="chk-pass">&lt; 85 (ada ruang naik)</td>
+  <td class="chk-pass">&gt; 15 (ada ruang turun)</td>
+</tr>
+<tr>
+  <td>2b</td>
+  <td><strong>SRSI 15m</strong></td>
+  <td>SRSI MTF → kolom 15M</td>
+  <td class="chk-pass">&lt; 80 (entry belum mahal)</td>
+  <td class="chk-pass">&gt; 20 (entry belum murah)</td>
+</tr>
+<tr>
+  <td>3a</td>
+  <td><strong>CVD</strong></td>
+  <td>Panel CVD (angka + sparkline)</td>
+  <td class="chk-pass">Positif (+$xxxK) hijau</td>
+  <td class="chk-pass">Negatif (-$xxxK) merah</td>
+</tr>
+<tr>
+  <td>3b</td>
+  <td><strong>Taker</strong></td>
+  <td>Panel Taker (angka x)</td>
+  <td class="chk-pass">&gt; 1.15x (buyer agresif)</td>
+  <td class="chk-pass">&lt; 0.85x (seller agresif)</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><strong>Tension</strong></td>
+  <td>Squeeze Proximity → bawah</td>
+  <td class="chk-pass">≥ 0.20x</td>
+  <td class="chk-pass">≥ 0.50x</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><strong>AIx Gate</strong></td>
+  <td>Psychology → Verdict + DNA</td>
+  <td class="chk-pass">Bukan DISTRIBUTION</td>
+  <td class="chk-pass">Bukan ACCUMULATION</td>
+</tr>
+</tbody>
+</table>
+
+<blockquote>
+<p><strong>NO HOPIUM:</strong> Kalau SATU SAJA gate merah → <strong>JANGAN MASUK.</strong> Biarkan engine scan terus. Sabar menunggu 5/5 gate hijau adalah edge terbesar lo.</p>
+</blockquote>
+
+<h3 id="flow-micro-srsi">🔬 Micro-TF SRSI (1m / 3m) — Visual Timing, BUKAN Gate</h3>
+
+<blockquote style="border-left:3px solid #06b6d4">
+<p><strong>PENTING:</strong> Kolom <code>1M</code> dan <code>3M</code> di SRSI Matrix adalah <strong>alat visual untuk micro-timing</strong>. Mereka <strong>TIDAK MASUK</strong> ke dalam 5-Gate VALIDATED ENTRY logic. VALIDATED ENTRY hanya menggunakan <code>15m</code>, <code>1H</code>, dan <code>4H</code>.</p>
+</blockquote>
+
+<table class="decision-tbl">
+<thead>
+<tr><th>TF</th><th>Fungsi</th><th>Dipakai untuk VALIDATED ENTRY?</th><th>Kapan Berguna?</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>1m</code></td>
+  <td>Ultra-micro timing (scalp precision)</td>
+  <td class="chk-fail">❌ TIDAK — visual only</td>
+  <td>Saat VALIDATED ENTRY sudah active, gunakan 1m untuk timing entry exact (K≤5 = micro-bottom)</td>
+</tr>
+<tr>
+  <td><code>3m</code></td>
+  <td>Micro trend confirmation</td>
+  <td class="chk-fail">❌ TIDAK — visual only</td>
+  <td>Konfirmasi momentum sebelum klik buy/sell. K≤8 = bounce loading, K≥92 = exhaustion</td>
+</tr>
+<tr>
+  <td><code>5m</code></td>
+  <td>LTF scalp window</td>
+  <td class="chk-fail">❌ TIDAK — visual only</td>
+  <td>Scalp reversal risk indicator. K≥90 extreme = waspada</td>
+</tr>
+<tr>
+  <td><code>15m</code></td>
+  <td><strong>Gate 2b: Entry pricing</strong></td>
+  <td class="chk-pass">✅ YA — <code>srsi_entry_ok</code></td>
+  <td>LONG: &lt;80 | SHORT: &gt;20</td>
+</tr>
+<tr>
+  <td><code>1H</code></td>
+  <td><strong>Gate 2a: Macro filter</strong></td>
+  <td class="chk-pass">✅ YA — <code>htf_safe</code> + <code>srsi_dir_ok</code></td>
+  <td>LONG: &lt;85 | SHORT: &gt;15</td>
+</tr>
+<tr>
+  <td><code>4H</code></td>
+  <td><strong>Counter-Trend trigger</strong></td>
+  <td class="chk-pass">✅ YA — Counter Zone</td>
+  <td>&lt;10 = counter-LONG zone | &gt;90 = counter-SHORT zone</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Cara Baca 1m/3m di Tactical Signals:</strong></p>
+<p>Sejak v17.9.1, panel <em>⚡ TACTICAL SIGNALS</em> ditempatkan secara eksklusif (standalone full-width) tepat di atas Liquidity Matrix. Panel ini akan memunculkan sinyal micro-TF saat mencapai level ekstrem:</p>
+<ul>
+  <li><strong>LONG mode:</strong> SRSI 1m ≤ 5 → <code style="color:#00ff88">⚡ micro-bottom, entry timing NOW</code> (hijau = peluang)</li>
+  <li><strong>LONG mode:</strong> SRSI 1m ≥ 95 → <code style="color:#ef4444">⚠ micro-peak, jangan chase</code> (merah = warning)</li>
+  <li><strong>SHORT mode:</strong> Kebalikan — peak = peluang, bottom = warning squeeze</li>
+</ul>
+
+<blockquote>
+<p><strong>Gunakan 1m/3m untuk "Adu Mekanik"</strong> — saat semua gate sudah hijau dan lo siap entry, lihat 1m/3m untuk timing paling tajam. <em>Jangan pernah</em> override keputusan 5-Gate hanya karena 1m menunjukkan angka tertentu.</p>
+</blockquote>
+
+<h3 id="flow-divergence-trap"><strong>⚡ Flow Divergence Trap Detector (v17.3 — NEW)</strong></h3>
+
+<p>Fitur baru di v17.3 yang membuat sel SRSI 1m/3m/5m <strong>berkedip (pulse glow)</strong> ketika engine mendeteksi <em>Momentum Trap</em> — yaitu ketidaksesuaian antara arah momentum harga (SRSI) dan aliran uang riil (CVD Velocity).</p>
+
+<table class="decision-tbl">
+<thead>
+<tr><th>Sinyal</th><th>Kondisi Engine</th><th>Visual di SRSI</th><th>Artinya</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>🔴 DISTRIBUTION DIVERGENCE</strong></td>
+  <td>2 dari 3 micro-TF overbought (1m>90, 3m>85, 5m>80) <strong>DAN</strong> CVD Velocity negatif melampaui threshold adaptif</td>
+  <td>Sel 1M/3M/5M <strong>berkedip merah</strong></td>
+  <td>Harga masih naik tapi uang sudah keluar. Smart Money sedang distribusi. Bulls terjebak — waspada reversal turun.</td>
+</tr>
+<tr>
+  <td><strong>🟢 ACCUMULATION DIVERGENCE</strong></td>
+  <td>2 dari 3 micro-TF oversold (1m<10, 3m<15, 5m<20) <strong>DAN</strong> CVD Velocity positif melampaui threshold adaptif</td>
+  <td>Sel 1M/3M/5M <strong>berkedip hijau</strong></td>
+  <td>Harga masih turun tapi uang masuk. Smart Money sedang akumulasi. Bears terjebak — waspada reversal naik.</td>
+</tr>
+<tr>
+  <td><strong>— NONE</strong></td>
+  <td>Tidak ada divergensi</td>
+  <td>Sel SRSI normal (tanpa animasi)</td>
+  <td>Momentum dan aliran uang searah. Tidak ada trap.</td>
+</tr>
+</tbody>
+</table>
+
+<blockquote style="border-left:3px solid #f59e0b">
+<p><strong>PENTING:</strong> Flow Divergence adalah <strong>VISUAL AID saja</strong>. Tidak mempengaruhi logika VALIDATED ENTRY atau gate manapun. Gunakan sebagai early warning tambahan — bukan sebagai alasan tunggal untuk entry/exit. <strong>Hover</strong> di sel yang berkedip untuk melihat detail CVD Velocity.</p>
+</blockquote>
+
+<p><strong>Mekanika Threshold Adaptif (A3):</strong> Threshold CVD Velocity dihitung secara proporsional berdasarkan profil DNA koin (<code>_cvd_divisor * 0.10</code>). Koin MEAN REVERTING (BTC, ETH) = ~5K/min. Koin EXHAUSTION/PARABOLIC EXTREME = ~12K/min. Ini mencegah false positive pada koin bervolume tinggi.</p>
+
+<p><strong>Majority Vote (B3):</strong> Minimal 2 dari 3 TF mikro harus sepakat (overbought/oversold) sebelum sinyal aktif. Menghindari noise dari SRSI 1m yang terlalu cepat berubah.</p>
+
+<h3 id="flow-tug-of-war"><strong>🐂 Tug-of-War Flow Dominance (v17.2 — NEW)</strong></h3>
+
+<p>Bar horizontal <strong>"Bulls 🐂 vs Bears 🐻"</strong> di bawah section Psychology Forensic. Menunjukkan keseimbangan kekuatan pasar secara kontinu (0–100%).</p>
+
+<table class="decision-tbl">
+<thead>
+<tr><th>Range</th><th>Visual</th><th>Interpretasi</th></tr>
+</thead>
+<tbody>
+<tr><td>70–95%</td><td>Bar hijau mendominasi</td><td>Bulls menang telak. Buyer agresif, CVD positif kuat.</td></tr>
+<tr><td>40–70%</td><td>Bar seimbang</td><td>Pasar netral / sideways. Tidak ada edge.</td></tr>
+<tr><td>5–40%</td><td>Bar merah mendominasi</td><td>Bears menang telak. Seller agresif, CVD negatif kuat.</td></tr>
+</tbody>
+</table>
+
+<p><strong>Bedanya dengan Verdict Badge:</strong> Verdict Badge (misal <code>PASSIVE ABSORPTION</code>) hanya berubah setelah kondisi market <em>benar-benar</em> bergeser (+ 3-tick hysteresis). Tug-of-War bar bergerak <em>real-time</em> dengan ESS smoothing (α=0.25), jadi lo bisa melihat transisi <em>sebelum</em> badge resmi berubah.</p>
+
+<h3 id="flow-lte-engine"><strong>🎯 Liquidity Transfer Engine (LTE) — Ghost Pivot Sweeps (v17.5 — NEW)</strong></h3>
+
+<p>Modul <strong>LTE</strong> bertugas mendeteksi manipulasi likuiditas institusional di level-level kritikal harian dan mingguan. Jika level ini tersapu (sweep), Omni akan langsung mengunci (GATE: HOLD) sinyal VALIDATED ENTRY sampai terjadinya <em>"Accepted Transfer"</em>.</p>
+
+<table class="decision-tbl">
+<thead>
+<tr><th>Fitur</th><th>Fungsi</th><th>Dampak pada VALIDATED ENTRY</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>S/R Level Sync</strong></td><td>Otomatis mengambil Ghost Highs, Ghost Lows, EQL, EQH.</td><td>Titik acuan sweep detection.</td></tr>
+<tr><td><strong>Sweep Detector</strong></td><td>Mendeteksi jika harga menembus level S/R secara temporer dan berbalik arah (1m klines).</td><td>Status berubah dari IDLE menjadi ACTIVE (Sweep).</td></tr>
+<tr><td><strong>Acceptance Score (0-100)</strong></td><td>Menilai kekuatan validitas sweep dari 5 komponen: Durasi (Time), Momentum (Close), Rejeksi (Wick), Volume (Climax), dan Pertahanan (Defense).</td><td>Jika Active Sweep < 60 poin, sinyal VALIDATED ENTRY di-block (HOLD) karena rawan re-sweep.</td></tr>
+<tr><td><strong>Accepted Transfer</strong></td><td>Score >= 60 poin (Valid Sweep).</td><td>Sinyal Telegram di-trigger. VALIDATED ENTRY dilepas kembali.</td></tr>
+</tbody>
+</table>
+
+<blockquote style="border-left:3px solid #ef4444">
+<p><strong>PENTING:</strong> Sinyal VALIDATED ENTRY bisa jadi "tersembunyi" meskipun 5 Gate lain sudah hijau jika <strong>LTE State = ACTIVE</strong> dan <strong>Score < 60</strong>. Ini menyelamatkan lo dari ter-trap di liquidity grab palsu sebelum reversal yang sebenarnya terjadi.</p>
+</blockquote>
+
+<h3 id="flow-scalp-grade"><strong>⚡ Scalp-Grade Micro-Intelligence Bar (v17.6 — NEW)</strong></h3>
+
+<p>v17.6 meng-upgrade arsitektur WebSocket dari <strong>single-stream swing tool</strong> menjadi <strong>multi-stream scalping engine</strong>. Semua data sekarang push-only (zero REST polling), 100% aman dari rate limit.</p>
+
+<table class="decision-tbl">
+<thead>
+<tr><th>Komponen</th><th>Stream</th><th>Refresh Rate</th><th>Fungsi</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>₿ BTC Live</strong></td><td><code>btcusdt@ticker</code> via <code>/market/stream</code></td><td>~1ms</td><td>Macro filter real-time. BTC dump 2% → lo tau INSTANT, bukan 750ms kemudian.</td></tr>
+<tr><td><strong>SPR (Spread)</strong></td><td><code>@depth5@100ms</code> via <code>/public/ws/</code></td><td>100ms</td><td>Bid/ask spread dalam basis points. Spread melebar = volatilitas naik, spread menyempit = consolidation.</td></tr>
+<tr><td><strong>IMB (Imbalance)</strong></td><td><code>@depth5@100ms</code> via <code>/public/ws/</code></td><td>100ms</td><td>Rasio total bid vs ask depth. >1.3x = buyer dominan, <0.77x = seller dominan.</td></tr>
+<tr><td><strong>🐋 Whale Flash</strong></td><td><code>@aggTrade</code> via <code>/market/stream</code></td><td>Per-trade</td><td>Flash alert untuk single trade >$50K. Menunjukkan BUY/SELL + size.</td></tr>
+<tr><td><strong>💀 Liq Flash</strong></td><td><code>@forceOrder</code> via <code>/market/stream</code></td><td>Per-event</td><td>Liquidation cascade detector. LONG LIQ (merah) atau SHORT LIQ (hijau) + size.</td></tr>
+</tbody>
+</table>
+
+<blockquote>
+<p><strong>Rate Limit Safety:</strong> Semua 5 stream di atas menggunakan hanya <strong>2 WebSocket connections</strong> (1× market combined, 1× public depth). Binance mengizinkan 200 connections/IP. Kita pakai 2. Zero REST API weight consumed.</p>
+</blockquote>
+
+<h4>Cara Baca Scalp Bar</h4>
+<p>Scalp Bar berada di dalam card <strong>FORENSIC PULSE</strong>. Memberikan data mikro-orderbook yang diupdate setiap 100ms:</p>
+<pre><code>SPR 0.3 bps     → Spread (selisih bid/ask) dalam basis points.
+IMB 1.45x       → Imbalance (tebal bid vs ask). >1.3x = Bullish.
+WHALE $125K     → Flash alert trade tunggal >$50K.
+LIQ $89K        → Flash alert likuidasi posisi.
+</code></pre>
+
+<h4>Heartbeat Watchdog (2s)</h4>
+<p>Sistem baru yang secara aktif memonitor apakah WebSocket masih mengirim data. Jika <strong>tidak ada pesan selama >2 detik</strong>, watchdog akan:</p>
+<ol>
+<li>Menampilkan warning <code>⚡ WS Silent >2s — Reconnecting...</code></li>
+<li>Force-close connection lama</li>
+<li>Membuka connection baru otomatis</li>
+</ol>
+<p>Ini menghilangkan fenomena <em>"Connected but Silent"</em> yang fatal untuk scalping.</p>
+
+<h4>Combined Stream Architecture</h4>
+<p>v17.6 menggabungkan 4 market streams ke dalam 1 WebSocket connection menggunakan endpoint <code>/market/stream?streams=</code>. Ini lebih efisien dari 4 koneksi terpisah dan mengurangi overhead TCP handshake.</p>
+<pre><code>Connection 1 (MARKET): wss://fstream.binance.com/market/stream?streams=
+  → {symbol}@ticker        (price, 24h change)
+  → {symbol}@aggTrade      (individual trades)
+  → {symbol}@forceOrder    (liquidations)
+  → btcusdt@ticker         (BTC macro)
+
+Connection 2 (PUBLIC):  wss://fstream.binance.com/public/ws/
+  → {symbol}@depth5@100ms  (orderbook top 5, 100ms)
+
+Total: 2 connections, 5 streams. Rate limit: ZERO.
+</code></pre>
+
+<h3 id="flow-backend-verdict"><strong>🔧 Backend-Authoritative Verdict & Badge Hysteresis (v17.2 — NEW)</strong></h3>
+
+<p>Sejak v17.2, seluruh logika penentuan Psychology Verdict (<code>PASSIVE ABSORPTION</code>, <code>AGGRESSIVE GREED</code>, dll.) telah dipindahkan 100% ke backend Python (<code>omni_engine.py</code>). Frontend hanya menampilkan label yang sudah jadi dari API — tidak ada lagi kalkulasi ulang di JavaScript.</p>
+
+<p><strong>Badge Hysteresis (Anti-Flicker):</strong> Verdict badge di UI hanya akan berubah jika backend mengirimkan label baru yang <strong>konsisten selama 3 tick berturut-turut</strong> (3 × 750ms = 2.25 detik). Ini menghilangkan fenomena badge bergetar 180° (<code>GREED → FEAR → GREED</code>) yang terjadi setiap polling cycle saat market volatil.</p>
+
+<p><strong>Polling Interval:</strong> Dioptimasi ke <strong>750ms</strong> (Golden Ratio) sejak v17.2, menggantikan 1.5s sebelumnya. Tetap dalam batas API rate limit Binance (<1800 weight/min).</p>
+
+<h3 id="flow-psychology-phases">Baca Psychology Forensic (Sentinel Mode)</h3>
+
+<p>Bagian <strong>Psychology Forensic</strong> di dashboard bukan dekorasi — ini <em>X-ray</em> dari isi market. Berikut cara baca setiap <strong>Verdict</strong>:</p>
+
+<table class="decision-tbl">
+<thead>
+<tr><th>Verdict</th><th>Artinya</th><th>Action untuk LONG</th><th>Action untuk SHORT</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td>🐋 <strong>BID ABSORPTION</strong></td>
+  <td>Smart money menyerap tekanan jual (EVR aktif, Harga Flat vs CVD Drop)</td>
+  <td class="chk-pass">⚡ BOOST — boleh entry walau taker rendah</td>
+  <td class="chk-fail">🔒 BLOCKED — jangan short ke dalam absorpsi</td>
+</tr>
+<tr>
+  <td>🐋 <strong>ASK ABSORPTION</strong></td>
+  <td>Smart money distribusi ke buyer (EVR aktif, Harga Flat vs CVD Spike)</td>
+  <td class="chk-fail">🔒 BLOCKED — jangan beli, lo jadi exit liquidity</td>
+  <td class="chk-pass">⚡ BOOST — boleh short walau taker biasa</td>
+</tr>
+<tr>
+  <td>🏮 <strong>PASSIVE ABSORPTION</strong></td>
+  <td>Heavy limit sell di harga stabil — supply di-absorb</td>
+  <td class="chk-warn">⚠️ Hati-hati — bisa flip ke distribution</td>
+  <td class="chk-pass">Konfirmasi supply pressure, valid short</td>
+</tr>
+<tr>
+  <td>🛡️ <strong>PASSIVE ACCUMULATION</strong></td>
+  <td>Aggressive sell di-absorb diam-diam oleh buyer</td>
+  <td class="chk-pass">Konfirmasi smart money nampung, valid long</td>
+  <td class="chk-warn">⚠️ Bear trap potential — seller bakal kehabisan amunisi</td>
+</tr>
+<tr>
+  <td>🚀 <strong>AGGRESSIVE GREED</strong></td>
+  <td>FOMO besar — CVD tinggi + harga naik</td>
+  <td class="chk-warn">⚠️ Sudah late entry — tunggu pullback</td>
+  <td class="chk-fail">❌ Jangan counter-trend</td>
+</tr>
+<tr>
+  <td>💀 <strong>AGGRESSIVE FEAR</strong></td>
+  <td>Panic sell — CVD sangat negatif + harga turun</td>
+  <td class="chk-fail">❌ Jangan tangkap pisau jatuh</td>
+  <td class="chk-warn">⚠️ Sudah late — tunggu bounce lalu re-short</td>
+</tr>
+<tr>
+  <td>🚨 <strong>EXHAUSTED RALLY</strong></td>
+  <td>Buying force habis. Tension tinggi. Reversal dekat</td>
+  <td class="chk-fail">❌ Beli sekarang = puncak</td>
+  <td class="chk-pass">🎯 Setup counter-short valid</td>
+</tr>
+<tr>
+  <td>⏳ <strong>FADING MOMENTUM</strong></td>
+  <td>Momentum melambat, CVD velocity turun</td>
+  <td class="chk-warn">⚠️ Kurangi size, tightkan SL</td>
+  <td class="chk-warn">⚠️ Siap-siap reversal jika CVD flip</td>
+</tr>
+<tr>
+  <td>⚖️ <strong>BALANCED FLOW</strong></td>
+  <td>Netral — tidak ada edge saat ini</td>
+  <td class="chk-warn">⏳ Tunggu — pasar sedang calibrating</td>
+  <td class="chk-warn">⏳ Tunggu — pasar sedang calibrating</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="flow-directional-bias"><strong>🧭 Directional Bias Indicator (v17.9.3 — NEW)</strong></h3>
+
+<p>Baris baru di antara Verdict Badge dan Reversal Probability Bar yang menjawab pertanyaan paling penting: <strong>"Harga mau naik atau turun?"</strong></p>
+
+<p>Directional Bias dihitung dari kombinasi <code>dna_verdict</code> + <code>flow_dominance</code>. Ini bukan prediksi — ini <strong>ringkasan kuantitatif</strong> dari semua data forensik yang ada:</p>
+
+<table class="decision-tbl">
+<thead>
+<tr><th>Bias</th><th>Warna</th><th>Kondisi Trigger</th><th>Artinya</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>↓ SHORT BIAS</strong></td>
+  <td style="color:#f43f5e">Merah</td>
+  <td>Verdict = FEAR + Flow Dominance &lt; 35%</td>
+  <td>Momentum selling active.</td>
+</tr>
+<tr>
+  <td><strong>↑ LONG BIAS</strong></td>
+  <td style="color:#10b981">Hijau</td>
+  <td>Verdict = GREED + Flow Dominance &gt; 65%</td>
+  <td>Momentum buying active.</td>
+</tr>
+<tr>
+  <td><strong>↑ REVERSAL LOADING</strong></td>
+  <td style="color:#3b82f6">Biru</td>
+  <td>Verdict = PASSIVE ACCUMULATION / BID ABSORPTION</td>
+  <td>Stealth buying detected.</td>
+</tr>
+<tr>
+  <td><strong>↓ DISTRIBUTION</strong></td>
+  <td style="color:#eab308">Kuning</td>
+  <td>Verdict = PASSIVE/ASK ABSORPTION</td>
+  <td>Smart money unloading.</td>
+</tr>
+<tr>
+  <td><strong>↓ TOP FORMING</strong></td>
+  <td style="color:#f43f5e">Merah</td>
+  <td>Verdict = EXHAUSTED RALLY</td>
+  <td>Momentum exhaustion detected.</td>
+</tr>
+<tr>
+  <td><strong>⚠️ MOMENTUM DYING</strong></td>
+  <td style="color:#eab308">Kuning</td>
+  <td>Verdict = FADING MOMENTUM</td>
+  <td>Velocity decaying.</td>
+</tr>
+<tr>
+  <td><strong>↑ LEAN LONG / ↓ LEAN SHORT</strong></td>
+  <td>Hijau / Merah</td>
+  <td>Flow Dominance &gt;65% atau &lt;35% (tanpa verdict kuat)</td>
+  <td>Arah ringan dari aliran order. Bukan sinyal kuat.</td>
+</tr>
+<tr>
+  <td><strong>⚖️ NEUTRAL</strong></td>
+  <td style="color:#a1a1aa">Abu</td>
+  <td>Semua seimbang</td>
+  <td>Tidak ada edge. Tunggu data berkembang.</td>
+</tr>
+</tbody>
+</table>
+
+<blockquote style="border-left:3px solid #06b6d4">
+<p><strong>PENTING:</strong> Directional Bias bukan sinyal entry. Ini <strong>konteks navigasi</strong> — gunakan bersama 5-Gate VALIDATED ENTRY untuk keputusan eksekusi. Bias = "ke mana angin bertiup". VALIDATED ENTRY gate = "apakah aman berlayar sekarang".</p>
+</blockquote>
+
+<h3 id="flow-badge-priority"><strong>🏷️ Badge Priority (v17.9.3 — NEW)</strong></h3>
+
+<p>Sebelumnya hingga 5-6 badge bisa muncul bersamaan (DECAY, FOLLOW DUMP, MANIPULATION HIGH, SPOOF WALL, VOLATILITY...), menyebabkan information overload. Sejak v17.9.3, badge di-cap <strong>maksimal 3</strong> dengan sistem prioritas:</p>
+
+<ol>
+  <li><strong>🔴 DANGER</strong> — Falling Knife, EXHAUSTION PHASE, PARABOLIC EXTREME (selalu tampil)</li>
+  <li><strong>🟡 WARNING</strong> — SPOOF WALL, MANIPULATION, VOLATILITY (tampil jika slot tersedia)</li>
+  <li><strong>🟢 FLOW</strong> — FOLLOW DUMP/FLOW, DECAY, FADING (prioritas terendah)</li>
+</ol>
+
+<h3 id="flow-dna-pills">Baca DNA Pill & Divergence Pill</h3>
+
+<p>Badge kecil di bawah Psychology Verdict memberikan detail tambahan:</p>
+
+<table class="decision-tbl">
+<thead>
+<tr><th>DNA Pill</th><th>Arti</th><th>Implikasi</th></tr>
+</thead>
+<tbody>
+<tr><td>🛡️ <strong>ACCUMULATION / BID ABSORPTION</strong> <br/><span style="font-size:10px;color:var(--muted)">(Termasuk <strong>EXHAUSTION ACCUM</strong> / <strong>EXHAUSTION ABSORPTION</strong>)</span></td><td>Smart money buying phase (Normal / Parabolic Extreme)</td><td>Support tersembunyi — harga sulit turun jauh</td></tr>
+<tr><td>🏮 <strong>DISTRIBUTION / ASK ABSORPTION</strong> <br/><span style="font-size:10px;color:var(--muted)">(Termasuk <strong>PARA DISTRIBUTION</strong>)</span></td><td>Smart money selling phase (Normal / Parabolic Extreme)</td><td>Resistance tersembunyi — harga sulit naik jauh (Rawan dump jika PARA)</td></tr>
+<tr><td>🦖 <strong>AGGRESSIVE BUYING</strong></td><td>Semua pelaku beli bersamaan</td><td>Momentum kuat tapi rawan exhaustion</td></tr>
+<tr><td>🐺 <strong>AGGRESSIVE SELLING</strong></td><td>Panic dump terkoordinasi</td><td>Breakdown kuat tapi rawan bounce</td></tr>
+<tr><td>🍴 <strong>WALL EATER</strong></td><td>Wall (order besar) sedang dimakan habis</td><td>Breakout/breakdown sedang terjadi</td></tr>
+<tr><td>🎈 <strong>AIR POCKET</strong></td><td>Pergerakan harga tanpa likuiditas</td><td>Bisa balik secepat naik — sangat volatile</td></tr>
+<tr><td>⚡ <strong>VOL CLIMAX</strong></td><td>Volume &gt;2.8x rata-rata</td><td>Biasanya penanda akhir move — bukan awal</td></tr>
+<tr><td>🐳 <strong>WHALE ACTIVITY</strong></td><td>CVD &gt;$80K dalam 1 menit</td><td>Institusi sedang aktif — ikuti arah mereka</td></tr>
+<tr><td>⏳ <strong>FADING</strong></td><td>CVD velocity melambat</td><td>Momentum melemah — siap reversal</td></tr>
+</tbody>
+</table>
+
+<h3 id="flow-scenario-walkthroughs">Skenario Nyata: "Gue Lihat Ini, Gue Harus Apa?"</h3>
+
+<div class="scenario-grid">
+
+<div class="scenario-card sc-fire">
+  <h5>🔥 Skenario 1: PERFECT LONG VALIDATED ENTRY</h5>
+  <div class="sc-check">
+    Mode: <strong>LONG</strong> ✅<br/>
+    SRSI 1H: 42 ✅ | SRSI 15m: 55 ✅<br/>
+    CVD: <strong>+$340K</strong> (hijau) ✅ | Taker: <strong>1.28x</strong> ✅<br/>
+    Tension: <strong>0.35x</strong> ✅<br/>
+    Psychology: <strong>BID ABSORPTION</strong> (EVR BOOST) ✅<br/>
+    Signal Badge: 🔥 LONG VALIDATED ENTRY!! 🔥
+  </div>
+  <span class="sc-action">✅ EKSEKUSI — Entry di Entry Zone, SL di tac-sl, TP di tac-tp</span>
+</div>
+
+<div class="scenario-card sc-wait">
+  <h5>⏳ Skenario 2: ALMOST THERE (1 gate gagal)</h5>
+  <div class="sc-check">
+    Mode: <strong>LONG</strong> ✅<br/>
+    SRSI 1H: 42 ✅ | SRSI 15m: <strong style="color:#ef4444">83</strong> ❌ (overbought!)<br/>
+    CVD: +$200K ✅ | Taker: 1.22x ✅<br/>
+    Badge: ⚠️ STRENGTH (WAIT FOR RETEST)
+  </div>
+  <span class="sc-action">⏳ JANGAN ENTRY — Harga sudah terlalu mahal di LTF. Tunggu pullback ke Entry Zone.</span>
+</div>
+
+<div class="scenario-card sc-block">
+  <h5>🔒 Skenario 3: AIx TRAP DETECTION</h5>
+  <div class="sc-check">
+    Mode: <strong>LONG</strong> ✅<br/>
+    SRSI: Semua OK ✅ | CVD: +$150K ✅<br/>
+    Taker: 1.18x ✅ | Tension: 0.30x ✅<br/>
+    Psychology: <strong style="color:#ef4444">🐋 ASK ABSORPTION</strong> ❌<br/>
+    DNA Pill: <strong style="color:#f59e0b">EXIT LIQUIDITY</strong>
+  </div>
+  <span class="sc-action">🚫 JANGAN ENTRY — Smart money sedang jual. Lo bakal jadi exit liquidity kalau beli sekarang.</span>
+</div>
+
+<div class="scenario-card sc-counter">
+  <h5>⚡ Skenario 4: COUNTER-TREND BOUNCE</h5>
+  <div class="sc-check">
+    Mode: <strong>SHORT</strong> (tapi...)<br/>
+    SRSI 4H: <strong style="color:#00ff88">7</strong> (extreme oversold!)<br/>
+    Counter Zone: <strong>ACTIVE</strong><br/>
+    R:R: <strong>2.73x</strong> ✅ | ATR SL valid
+  </div>
+  <span class="sc-action">⚡ COUNTER LONG VALID — Masuk berlawanan mode HANYA kalau R:R ≥ 1.5x. Size kecil, SL ketat.</span>
+</div>
+
+</div>
+
+<h3 id="flow-cardinal-rules">3 Aturan Kardinal (WAJIB DIPATUHI)</h3>
+
+<h3 id="tilt-radar-punishment">☢️ Tilt Radar Punishment Overlay (v21.2)</h3>
+<p>Omni Sniper v21.2 mengimplementasikan sistem pendisiplinan psikologis absolut. Jika posisi lo floating loss lebih dari <strong>-25% ROE</strong>, sistem akan menganggap lo sedang melakukan <em>Toxic Bag Holding</em>.</p>
+<blockquote style="border-left:3px solid #ef4444; background:rgba(239,68,68,0.05);">
+<p><strong>TOXIC BAG DETECTED:</strong> Layar akan meredup merah, dan overlay peringatan akan mengunci dashboard lo dengan menampilkan <strong>EST. PNL</strong> dan <strong>ACC. DRAWDOWN</strong> secara real-time. Lo TIDAK AKAN BISA berinteraksi dengan dashboard secara nyaman sampai posisi tersebut ditutup. <strong>DO NOT AVERAGE DOWN. ACCEPT THE LOSS.</strong></p>
+</blockquote>
+
+
+<blockquote style="border-left:3px solid var(--danger)">
+<p><strong>🚫 ATURAN 1: PAHAMI MODE LO — JANGAN CAMPUR ADUK</strong><br/>
+5/5 Full Gate dan Squeeze Sniper adalah <strong>dua style berbeda</strong> dengan rules berbeda. Pilih satu per trade. Kalau lo Squeeze Sniper, jangan cari validasi dari 5/5 — dan sebaliknya. <strong>Campur = kebingungan = loss.</strong></p>
+</blockquote>
+
+<blockquote style="border-left:3px solid #f59e0b">
+<p><strong>⚠️ ATURAN 2: ORDER FLOW > INDIKATOR. SELALU.</strong><br/>
+MACD bilang bullish tapi CVD Sparkline merah berdarah? <strong>Prioritaskan CVD.</strong> Duit yang masuk/keluar (CVD, Taker) SELALU mendahului indikator yang lagging. Badge MACD Confluence di dashboard adalah <strong>konfirmasi sekunder</strong> — berguna kalau CVD dan MACD sinkron (extra conviction), tapi <strong>JANGAN pernah entry hanya karena MACD cross tanpa CVD support.</strong></p>
+</blockquote>
+
+<blockquote style="border-left:3px solid var(--accent)">
+<p><strong>📐 ATURAN 3: SL DI STRONGHOLD — BUKAN DI "PERASAAN"</strong><br/>
+Jangan tempatkan SL dekat BEP karena panik kehilangan profit. SL harus di bawah <strong>🏰 Stronghold</strong> (ESS support dengan bounce rate tertinggi). Kalau Stronghold break — memang waktunya keluar. Kalau belum break — <strong>hold, jangan weak hands.</strong></p>
+</blockquote>
+
+<hr />
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!--  SECTION 1.6 — ADVANCED: EXECUTION STYLES                            -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+
+<h2 id="execution-styles">⚔️ EXECUTION STYLES — "Cara Gue Trading"</h2>
+
+<blockquote>
+<p><strong>Realita:</strong> 5/5 Full Gate itu <em>ideal tapi jarang tercapai</em> — terutama di high-volatility liquid market. Gates flip cepat, window 5/5 bisa cuma 2-5 menit, dan VALIDATED ENTRY signal sangat jarang muncul. Banyak <strong>good opportunity terlewat</strong> karena menunggu kondisi sempurna yang hampir tidak pernah datang.</p>
+<p>Bagian ini mendokumentasikan <strong>dua execution style</strong> yang valid dan disiplin. Pilih yang sesuai dengan profil dan conviction lo. <strong>Dua-duanya sah</strong> — yang penting ada RULES.</p>
+</blockquote>
+
+<div class="exec-styles">
+
+<!-- —— MODE A: FULL GATE —— -->
+<div class="style-mode mode-a">
+  <div class="style-mode-header">
+    <h4>🅰️ MODE A: FULL GATE (5/5 — Bot / High Conviction)</h4>
+    <span class="mode-tag">AUTOPILOT</span>
+  </div>
+  <div class="style-mode-body">
+    <p><strong>Kapan pakai:</strong> Lo mau setup yang <em>hampir pasti</em> profit. Lo sabar menunggu. Lo punya modal cukup untuk gak perlu scalp.</p>
+    <p><strong>Logic:</strong> Semua 5 gate harus hijau. Kalau satu saja merah — SKIP. Ini mode yang paling konservatif dan cocok untuk auto-execution (bot).</p>
+
+    <div class="style-checklist">
+      <div class="cl-title">📋 Checklist Mode A — LONG</div>
+      <div class="cl-row"><span class="cl-num">1</span> Mode badge = LONG (hijau)</div>
+      <div class="cl-row"><span class="cl-num">2</span> SRSI 1H &lt; 85 &amp; SRSI 15m &lt; 80</div>
+      <div class="cl-row"><span class="cl-num">3</span> CVD positif (+$xxxK hijau) &amp; Taker &gt; 1.15x</div>
+      <div class="cl-row"><span class="cl-num">4</span> Tension ≥ 0.20x</div>
+      <div class="cl-row"><span class="cl-num">5</span> Psychology ≠ DISTRIBUTION (AIx tidak BLOCK)</div>
+    </div>
+
+    <p><strong>Pro:</strong> Win rate tinggi. <strong>Con:</strong> Jarang trigger. Banyak opportunity terlewat.</p>
+    <p><strong>SL:</strong> Di bawah Stronghold EMA terdekat. <strong>TP:</strong> Di Plafon atau saat SRSI LTF overbought.</p>
+  </div>
+</div>
+
+<!-- —— MODE B: SQUEEZE SNIPER —— -->
+<div class="style-mode mode-b">
+  <div class="style-mode-header">
+    <h4>🅱️ MODE B: SQUEEZE SNIPER (Rubber Band — Scalp / DCA)</h4>
+    <span class="mode-tag">MANUAL SNIPER</span>
+  </div>
+  <div class="style-mode-body">
+    <p><strong>Kapan pakai:</strong> Lo mau <em>catch the rubber band snap</em>. Lo prefer scalp durasi singkat. Lo punya strategi DCA kalau salah arah. Lo percaya diri dengan margin ratio kecil dan liq price zero.</p>
+    <p><strong>Logic:</strong> Fokus pada 3 data utama: <strong>Funding Rate</strong> (conviction), <strong>SRSI</strong> (timing), <strong>Tension</strong> (seberapa melar karet). Gak tunggu 5/5 — tapi tetap punya rules ketat.</p>
+
+    <div class="style-checklist">
+      <div class="cl-title">📋 Checklist Mode B — LONG (Squeeze Catch)</div>
+      <div class="cl-row"><span class="cl-num" style="background:#f59e0b">1</span> <strong>Funding Rate NEGATIF</strong> — Shorts membayar longs. Ini conviction utama: market overloaded short = squeeze fuel 🔥</div>
+      <div class="cl-row"><span class="cl-num" style="background:#f59e0b">2</span> <strong>SRSI 5m + 15m OVERSOLD</strong> (&lt;30) — Entry murah di LTF. Ini timing gate. Wajib!</div>
+      <div class="cl-row"><span class="cl-num" style="background:#f59e0b">3</span> <strong>SRSI 1H + 4H ada RUANG</strong> — HTF belum overbought. Ada ruang naik sebelum jenuh.</div>
+      <div class="cl-row"><span class="cl-num" style="background:#f59e0b">4</span> <strong>Tension ≥ 0.20x</strong> — Karet sudah melar dari ESS ribbon. Makin tinggi = makin bagus.</div>
+      <div class="cl-row"><span class="cl-num" style="background:#f59e0b">5</span> <strong>AIx/Psychology ≠ DISTRIBUTION</strong> — Smart money gak boleh lagi jualan (safety net).</div>
+    </div>
+
+    <h4 style="margin-top:16px;">🎯 Tension Grading (Kapan Masuk Counter)</h4>
+    <p>Tension mengukur seberapa jauh harga dari ESS ribbon — <em>seberapa melar karet gelang</em>. Makin melar = makin kuat snap back.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">
+      <span class="tension-grade tg-f">🔴 &lt; 0.20x — TERLALU DINI. Jangan counter.</span>
+      <span class="tension-grade tg-c">🟡 0.20x - 0.40x — MARGINAL. Size minimal, siap DCA.</span>
+      <span class="tension-grade tg-b">🟢 0.40x - 0.60x — SWEET SPOT. Good entry. DCA zone 2.</span>
+      <span class="tension-grade tg-a">💎 0.60x+ — PRIME SNIPER. Best entry. Karet sangat tegang.</span>
+    </div>
+
+    <h4 style="margin-top:16px;">📍 Entry → Hold → Exit Flow</h4>
+    <table class="decision-tbl">
+    <thead>
+    <tr><th>Phase</th><th>Action</th><th>Lihat Apa di Dashboard</th></tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td><strong>Entry</strong></td>
+      <td>Limit order di Entry Zone. Size <strong>sangat kecil</strong> (siap DCA 3-5x).</td>
+      <td>SRSI LTF oversold ✅ + Funding negatif ✅ + Tension ≥ 0.20x ✅</td>
+    </tr>
+    <tr>
+      <td><strong>Hold</strong></td>
+      <td>Tahan selama SRSI LTF belum heating up DAN 🏰 Stronghold hold.</td>
+      <td>SRSI 1m/3m/5m/15m belum overbought. Stronghold bounce rate masih tinggi.</td>
+    </tr>
+    <tr>
+      <td><strong>DCA</strong></td>
+      <td>Kalau salah arah: DCA di level Stronghold berikutnya. Tension NAIK = DCA makin valid.</td>
+      <td>Harga turun ke 🏰 Stronghold atau 🛡️ Deep Support. Tension naik dari entry.</td>
+    </tr>
+    <tr>
+      <td><strong>Exit</strong></td>
+      <td>Keluar saat SRSI LTF heating up (overbought). ATAU saat CVD mulai flip.</td>
+      <td>SRSI 5m/15m &gt; 80. CVD dari positif ke negatif (momentum habis).</td>
+    </tr>
+    </tbody>
+    </table>
+
+    <h4 style="margin-top:16px;">🛡️ SL Management (Anti Weak-Hands)</h4>
+    <blockquote style="border-left:3px solid #f59e0b">
+    <p><strong>JANGAN tempatkan SL dekat BEP saat sudah cuan.</strong> Wick akan kena, harga lanjut tanpa lo.<br/>
+    <strong>TEMPATKAN SL di bawah 🏰 Stronghold EMA terdekat.</strong> Kalau Stronghold hold (bounce rate >70%) — harga akan bounce back. Kalau break — memang waktunya keluar.</p>
+    </blockquote>
+    <table class="decision-tbl">
+    <thead>
+    <tr><th>Situasi</th><th>❌ Jangan</th><th>✅ Lakukan</th></tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td>Sudah cuan +3%</td>
+      <td>SL di BEP +0.5% (kena wick → loss cuan)</td>
+      <td>SL di bawah 🏰 Stronghold (hold profit + ride trend)</td>
+    </tr>
+    <tr>
+      <td>Cuan tapi ragu</td>
+      <td>Close manual karena panik</td>
+      <td>Cek SRSI LTF — kalau belum overbought, HOLD</td>
+    </tr>
+    <tr>
+      <td>Salah arah</td>
+      <td>Panic close di rugi</td>
+      <td>DCA di level Stronghold (kalau margin ratio masih aman)</td>
+    </tr>
+    </tbody>
+    </table>
+
+    <p style="margin-top:14px;"><strong>Pro:</strong> Lebih banyak opportunity. Cocok untuk scalp. <strong>Con:</strong> Butuh disiplin DCA dan margin management. Counter terlalu cepat = trap. <strong>Solusi:</strong> Pakai Tension Grading — jangan counter kalau &lt; 0.20x.</p>
+  </div>
+</div>
+
+</div>
+
+<blockquote style="border-left:3px solid var(--accent)">
+<p><strong>📌 NOTE:</strong> Mode A dan Mode B <strong>TIDAK saling eksklusif</strong>. Lo bisa pakai Mode A saat VALIDATED ENTRY muncul, dan Mode B untuk scalp di antara VALIDATED ENTRY signals. Yang penting: <strong>tau lo lagi pakai mode mana</strong>, dan ikuti rules mode itu sampai exit.</p>
+</blockquote>
+
+<hr />
+<h2 id="2-memahami-komando-badge-hierarki-alert">🚦 2. MEMAHAMI KOMANDO BADGE (HIERARKI ALERT)</h2>
+<p>Badge di tengah dashboard adalah satu-satunya indikator yang perlu diperhatikan secara intens:</p>
+<h3 id="level-1-longshort-fire"><strong>Level 1: 🔥 LONG/SHORT VALIDATED ENTRY!! 🔥</strong></h3>
+<ul>
+<li><strong>Kondisi:</strong> Semua konfluensi (EMA, Price, CVD, Taker, SRSI) SINKRON.</li>
+<li><strong>Tindakan:</strong> Eksekusi di zona Entry. Peluang kemenangan statistik sangat tinggi.</li>
+<li><strong>Saran NO HOPIUM:</strong> Walaupun semua sinkron, <strong>selalu pasang Stop Loss</strong> sesuai angka yang tertera. Bandar bisa nge-dump kapan saja via spot order besar yang gak kelihatan di orderbook.</li>
+</ul>
+<h3 id="level-2-strength-wait-for-retest"><strong>Level 2: ⚠️ STRENGTH (WAIT FOR RETEST) ⚠️</strong></h3>
+<ul>
+<li><strong>Kondisi:</strong> Power kuat, TAPI SRSI 15M atau 1H mulai jenuh (&gt;80).</li>
+<li><strong>Tindakan:</strong> JANGAN MARKET BUY. Pasang limit order di area <strong>Entry Zone (Mean)</strong>.</li>
+<li><strong>Saran NO HOPIUM:</strong> Jangan maksa FOMO. Kalau harga lari tanpa nyentuh limit di Entry Zone, relakan. Chasing green candles di pucuk saat SRSI jenuh = lo lagi nyumbang likuiditas buat bandar take profit.</li>
+</ul>
+<h3 id="level-3-omni-exhaustion"><strong>Level 3: 🚨 OMNI: EXHAUSTION!</strong></h3>
+<ul>
+<li><strong>Kondisi:</strong> Harga melampaui <strong>Historical Max Deviation (Grid 2)</strong>.</li>
+<li><strong>Artinya:</strong> Reversal imminent. Tension karet gelang sudah maksimal.</li>
+<li><strong>Tindakan:</strong> Hentikan chasing trend. Persiapan Take Profit / Flip Side.</li>
+<li><strong>Saran NO HOPIUM:</strong> Ini bukan saatnya berharap trend akan <em>pump</em> sedikit lagi. TP sebagian (partial) sekarang juga. Kalau lo nekat hold <em>full size</em> di zona exhaustion, lo judi, bukan trading.</li>
+</ul>
+<h3 id="level-4-oi-oi_signal"><strong>Level 4: 🔍 OI: [OI_SIGNAL]</strong></h3>
+<p>Mendeteksi aliran uang cerdas:
+- <strong>SHORT SQUEEZE SETUP:</strong> Banyak shorters terperangkap (Potensi pump tajam).
+- <strong>FRESH LONGS:</strong> Pemain besar baru akumulasi (Awal trend baru).
+- <strong>DELEVERAGING:</strong> Pengurangan posisi masif (Market rawan gocek/sideways).
+- <strong>STABLE:</strong> Kondisi pasar seimbang. Monitor lainnya.</p>
+<h3 id="level-5-scanning-standby"><strong>Level 5: ⏳ SCANNING / STANDBY</strong></h3>
+<ul>
+<li><strong>Kondisi:</strong> Tidak ada anomali. Mode pengamatan aktif.</li>
+</ul>
+<hr />
+<h2 id="3-header-badges-status-regime">🏷️ 3. HEADER BADGES — STATUS REGIME</h2>
+<p>Badge di baris header memberikan konteks regime sebelum melihat sinyal:</p>
+<h3 id="mode-badge-kiri-header"><strong>Mode Badge (kiri header)</strong></h3>
+<table>
+<thead>
+<tr>
+<th>Badge</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LONG</code></td>
+<td>Auto-detect: ESS8 &gt; ESS21, mode bullish</td>
+</tr>
+<tr>
+<td><code>SHORT</code></td>
+<td>Auto-detect: ESS8 &lt; ESS21, mode bearish</td>
+</tr>
+<tr>
+<td><code>🚀 LONG·PARA</code></td>
+<td><strong>Parabolic Extreme Regime + LONG bias</strong> — gunakan Order Flow sebagai primer</td>
+</tr>
+<tr>
+<td><code>🚀 SHORT·PARA</code></td>
+<td><strong>Parabolic Extreme Regime + SHORT bias</strong> — gunakan Order Flow sebagai primer</td>
+</tr>
+<tr>
+<td><code style="color:#ffd700">⚡ REVERSION LONG/SHORT</code></td>
+<td><strong>Mean Reversion Active</strong> — Z-Score deviasi harga sangat ekstrem (±3σ). Waspada counter-trend snap back. Mode ini <strong>otomatis mati</strong> jika koin terdeteksi EXHAUSTION.</td>
+</tr>
+<tr>
+<td><code>⚡ COUNTER: SQUEEZE</code></td>
+<td><strong>Warning:</strong> EMA mode SHORT, tapi Funding/Taker sangat bullish — risiko Short Squeeze aktif</td>
+</tr>
+<tr>
+<td><code>⚡ COUNTER: DUMP</code></td>
+<td><strong>Warning:</strong> EMA mode LONG, tapi Funding/Taker sangat bearish — risiko sudden dump aktif</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>v15.4 — Choppy Zone:</strong> Saat gap ESS8–ESS21 sangat kecil (<code>±0.1%</code>), mode ditentukan posisi harga terhadap <strong>mid-ribbon</strong> <code>(ESS8+ESS21)/2</code>. Harga di atas midpoint → <code>LONG</code>, di bawah → <code>SHORT</code>. Tidak lagi default <code>LONG</code> di sideways market.</p>
+<p><strong>v16.1 — Real-time Core:</strong> Sejak v16.0, mesin tidak lagi melakukan polling 5 detik untuk order flow. Data ditarik instan via WebSocket stream <code>aggTrade</code> dan <code>depth10</code>. Delay latensi 5 detik telah dipangkas menjadi 0ms (backend) dan 750ms (UI refresh). <em>Psychology Forensic</em> ditambahkan untuk mendeteksi divergensi massal.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Badge</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>☣ EXHAUSTION PHASE</code></td>
+<td>Koin berkarakter volatil (historical ESS610 dev &gt; 10% atau funding ekstrem). <strong>NO HOPIUM:</strong> Support tradisional akan dijebol gampang. Kurangi size trading lo.</td>
+</tr>
+<tr>
+<td><code>🚀 PARABOLIC EXTREME</code></td>
+<td>Deviasi harga dari ESS610 15m melebihi <strong>75% dari historical extreme</strong> koin tersebut (adaptive per koin, minimum floor 40%). <strong>NO HOPIUM:</strong> Jangan dipaksain cari angka <em>Plafon</em> TP dari EMA, harga udah lepas dari bumi. Pakai price action/chart untuk exit.</td>
+</tr>
+<tr>
+<td><code>⚠ SPOOF WALL</code></td>
+<td>Manipulasi order book terdeteksi — spoofer aktif. <strong>NO HOPIUM:</strong> Jangan percaya tembok tebal di orderbook. Bandar lagi mainin psikologi retail biar panik jual/beli.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Perbedaan <code>EXHAUSTION PHASE</code> vs <code>PARABOLIC EXTREME</code>:</strong>
+- <code>EXHAUSTION PHASE</code> = sifat <strong>historis</strong> koin (pernah ekstrem sebelumnya)
+- <code>PARABOLIC EXTREME</code> = kondisi harga <strong>sekarang</strong> yang sedang ekstrem</p>
+</blockquote>
+<hr />
+<h2 id="4-cvd-velocity-engine-v160-real-time">⚡ 4. CVD VELOCITY ENGINE (v16.0 — Real-Time)</h2>
+
+<h3 id="forensic-tape-momentum">📼 Forensic Tape & Momentum Canvas (v21.3)</h3>
+<p>Panel CVD telah di-upgrade dengan sistem <strong>Dual-Canvas</strong>:</p>
+<div class="scenario-grid">
+  <div class="scenario-card sc-fire">
+    <h5>Tape Canvas (Atas)</h5>
+    <div class="sc-check">Menggambarkan <em>Forensic Tape</em> secara real-time, menangkap tick-by-tick orderflow imbalance.</div>
+  </div>
+  <div class="scenario-card sc-wait">
+    <h5>Momentum Canvas (Bawah)</h5>
+    <div class="sc-check">Menggambarkan <strong>CVD VELOCITY TREND</strong>. Sumbu nol berada di tengah, bar yang naik/turun menunjukkan percepatan/perlambatan momentum (Acceleration vs Fading).</div>
+  </div>
+</div>
+
+<p>CVD kini dihitung dari <strong>60 detik terakhir secara konsisten</strong> menggunakan aliran data WebSocket <code>@aggTrade</code>. Ini memberikan akurasi absolut karena setiap transaksi dari Binance ditangkap instan.</p>
+<p>Label <code>CVD /min</code> di dashboard mengkonfirmasi bahwa nilai yang ditampilkan adalah per-menit, diupdate secara agresif setiap 1.5 detik di dashboard.</p>
+<h3 id="interpretasi-cvd-velocity">Interpretasi CVD Velocity:</h3>
+
+<h2 id="orderflow-footprint">👣 ORDERFLOW FOOTPRINT LADDER (v21.3)</h2>
+<p>Fitur kelas institusi yang merender <strong>Footprint Chart</strong> secara real-time langsung di dalam DOM dengan <em>DOM Reconciliation</em> (tanpa lag).</p>
+<p>Footprint ladder membelah setiap candle 15-menit ke dalam keranjang harga (price buckets), memisahkan volume <strong>BID (Seller)</strong> dan <strong>ASK (Buyer)</strong>. Memungkinkan lo mendeteksi letak pasti likuiditas diserap atau ditolak (Absorption Nodes).</p>
+
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Arrow</th>
+<th>Arti</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>▲▲ ACCEL +XK/m</code></td>
+<td>Hijau</td>
+<td>Buyers semakin agresif</td>
+<td>Konfirmasi LONG</td>
+</tr>
+<tr>
+<td><code>▼▼ ACCEL -XK/m</code></td>
+<td>Merah</td>
+<td>Sellers semakin agresif</td>
+<td>Konfirmasi SHORT</td>
+</tr>
+<tr>
+<td><code>↘ FADING</code></td>
+<td>Kuning</td>
+<td>CVD positif tapi melambat</td>
+<td>Hati-hati, momentum lemah</td>
+</tr>
+<tr>
+<td><code>↗ FADING</code></td>
+<td>Kuning</td>
+<td>CVD negatif tapi melambat</td>
+<td>Potensi reversal SHORT → LONG</td>
+</tr>
+<tr>
+<td><code>⚡ REVERSING</code></td>
+<td>Kuning</td>
+<td><strong>CVD ganti tanda</strong> — from buy to sell / sell to buy</td>
+<td><strong>SIGNAL PALING PENTING</strong></td>
+</tr>
+<tr>
+<td><code>→ FLAT</code></td>
+<td>Abu</td>
+<td>Tidak ada momentum dominan</td>
+<td>Tunggu arah</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong><code>⚡ REVERSING</code> adalah sinyal timing terpenting</strong> — ini adalah momen exact ketika tekanan berpindah tangan. Untuk koin normal maupun parabolic extreme, ini adalah <em>entry trigger</em> yang paling actionable.</p>
+</blockquote>
+<hr />
+<h2 id="5-wall-intel-exhaustion phase-radar-v160">🛡️ 5. WALL INTEL &amp; EXHAUSTION RADAR (v16.0 — WebSocket)</h2>
+<p>Memantau kejujuran order book secara real-time <strong>per sisi (BID dan ASK)</strong> menggunakan WebSocket <code>@depth20</code> yang diupdate setiap 100ms oleh Binance.</p>
+<blockquote>
+<p><strong>v21.1.0 — Liquidity Matrix Forward Heatmap:</strong> Scanner berlatensi rendah memproses kedalaman orderbook untuk mengekstrak tembok likuiditas dominan (Forward Bid/Ask Walls). Jika setup berdekatan dengan tembok ini, sistem akan memberikan label <strong>REINFORCED 🛡️</strong> atau <strong>CAPPED 🧱</strong>.</p>
+</blockquote>
+<h3 id="split-view-layout">Layout Split BID / ASK</h3>
+<pre><code>BID  $0.1428   45.2K USDT   [REAL]      ← largest bid wall
+BID ████████████░░░░│ASK   1.35x         ← ratio bar + nilai
+ASK  $0.1465   28.1K USDT   [REAL]      ← largest ask wall
+
+● ● ○ ● ○ ● ● ●   SUSTAINED_SPOOF 70%  ← dot timeline pattern
+</code></pre>
+<h3 id="bid-ask-ratio-bar">BID/ASK Ratio Bar</h3>
+<table>
+<thead>
+<tr><th>Ratio</th><th>Warna Bar</th><th>Interpretasi</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>≥ 1.3x</td><td>🟢 Hijau</td>
+<td>BID dominan — buy wall lebih tebal dari ask wall (top-5)</td>
+<td>Support aktif, potensi breakout UP</td>
+</tr>
+<tr>
+<td>0.77–1.3x</td><td>🔵 Biru</td>
+<td>Seimbang</td>
+<td>Normal, tidak ada dominasi sisi</td>
+</tr>
+<tr>
+<td>≤ 0.77x</td><td>🔴 Merah</td>
+<td>ASK dominan — sell wall lebih tebal</td>
+<td>Waspadai fake pump, tekanan jual nyata</td>
+</tr>
+</tbody>
+</table>
+<h3 id="wall-status-badges">Wall Status Badges (per sisi)</h3>
+<table>
+<thead>
+<tr><th>Badge</th><th>Warna</th><th>Arti</th></tr>
+</thead>
+<tbody>
+<tr><td><code>REAL</code></td><td>Hijau</td><td>Wall ada dan stabil — order genuine</td></tr>
+<tr><td><code>SPOOF</code></td><td>Oranye pulse</td><td>Wall vanish &gt;70% tanpa harga menyentuhnya — manipulasi</td></tr>
+<tr><td><code>—</code></td><td>Abu</td><td>Calibrating / belum ada snapshot pembanding</td></tr>
+</tbody>
+</table>
+<h3 id="dot-timeline-history-50-detik">Dot Timeline (History ~50 detik)</h3>
+<p>Baris titik di bawah integrity bar menampilkan 10 readings terakhir (kiri = lama, kanan = terbaru):</p>
+<table>
+<thead>
+<tr>
+<th>Dot</th>
+<th>Warna</th>
+<th>Kode</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🟢</td>
+<td>Hijau</td>
+<td><code>R</code></td>
+<td>REAL WALLS</td>
+</tr>
+<tr>
+<td>🟡</td>
+<td>Kuning</td>
+<td><code>B</code></td>
+<td>FAKE BIDS</td>
+</tr>
+<tr>
+<td>🟠</td>
+<td>Oranye</td>
+<td><code>A</code></td>
+<td>FAKE ASKS</td>
+</tr>
+<tr>
+<td>🔴</td>
+<td>Merah</td>
+<td><code>D</code></td>
+<td>DUELING SPOOFS</td>
+</tr>
+<tr>
+<td>⚫</td>
+<td>Abu</td>
+<td><code>C</code></td>
+<td>Calibrating</td>
+</tr>
+</tbody>
+</table>
+
+<hr />
+
+<h2 id="whale-retail-sentiment">🧠 PSYCHOLOGY FORENSIC (Sentinel Mode v21.3)</h2>
+<p>Menggantikan panel Whale Sentiment lama, <strong>Psychology Forensic</strong> memberikan lo pembacaan mental market secara instan melalui Sentinel Mode.</p>
+<ul>
+  <li><strong>Absorption Intensity (EVR Bar):</strong> Mengukur intensitas <em>Effort vs Result</em>. Bar biru akan memanjang jika terjadi penyerapan volume masif oleh Smart Money.</li>
+  <li><strong>Directional Bias:</strong> Jawaban instan untuk pertanyaan "Naik atau turun?". Menampilkan arah bias (LONG/SHORT) yang difilter dengan deteksi TRAP institusional.</li>
+  <li><strong>Reversal Probability:</strong> Bar probabilitas (0-100%) yang menghitung seberapa dekat market dengan titik kelelahan ekstrem (exhaustion).</li>
+  <li><strong>DNA Pills:</strong> Label mikro (misal: EFFORT NEUTRAL) yang mengekstrak metadata DNA koin untuk memberikan konteks struktural.</li>
+</ul>
+
+<p>Card ini mendeteksi siapa yang sedang menggerakkan pasar dengan membandingkan trade besar (Whales) vs trade kecil (Retail).</p>
+
+<table class="decision-tbl">
+<thead>
+<tr><th>Grup</th><th>Threshold</th><th>Interpretasi</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>WHALE</strong></td>
+  <td>Trade > $20K (Dynamic)</td>
+  <td>Uang pintar / Institusi. Jika Hijau: Akumulasi agresif.</td>
+</tr>
+<tr>
+  <td><strong>RETAIL</strong></td>
+  <td>Trade < $1K</td>
+  <td>Uang emosional / Publik. Jika Merah saat harga naik: Short squeeze fuel.</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="whale-pulse">WHALE PULSE</h3>
+<p>Menampilkan timeline real-time dari transaksi besar yang masuk ke bursa. Berguna untuk melihat <em>sequence</em> (urutan) trade besar. Jika Whale Pulse dipenuhi warna Hijau secara berturut-turut, momentum kenaikan sangat kuat.</p>
+
+<hr />
+<h3 id="interpretasi-titik-oranye-dots">⚖️ Interpretasi Titik Oranye (Forensic Dots)</h3>
+<p>Titik oranye pada grafik <em>Forensic Tape</em> adalah indikator <strong>Vanishing Wall</strong>. Muncul saat order besar (≥ 1.3x rata-rata) menghilang dari orderbook dalam hitungan milidetik tanpa terjadi transaksi (fill).</p>
+<ul>
+    <li><strong>Dots di area Atas</strong>: Spoofing sisi ASK (Sell Wall palsu).</li>
+    <li><strong>Dots di area Bawah</strong>: Spoofing sisi BID (Buy Wall palsu).</li>
+</ul>
+<h3 id="pattern-classification-kanan-timeline">Pattern Classification (kanan timeline)</h3>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>% Spoof</th>
+<th>Arti</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CLEAN</code></td>
+<td>0%</td>
+<td>Tidak ada manipulasi</td>
+<td>Market organik</td>
+</tr>
+<tr>
+<td><code>ESCALATING</code></td>
+<td>naik</td>
+<td>Baru mulai kotor</td>
+<td>Waspada — bandar masuk</td>
+</tr>
+<tr>
+<td><code>SUSTAINED_SPOOF</code></td>
+<td>≥70%</td>
+<td>Manipulasi sudah berlangsung lama</td>
+<td>Jangan baca depth as-is</td>
+</tr>
+<tr>
+<td><code>CLEARING</code></td>
+<td>turun</td>
+<td>Manipulasi surut</td>
+<td>Market kembali organik</td>
+</tr>
+<tr>
+<td><code>MIXED</code></td>
+<td>bervariasi</td>
+<td>Tidak berpola</td>
+<td>Normal intraday noise</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong><code>SUSTAINED_SPOOF</code> 90%</strong> = bandar sudah aktif memanipulasi seluruh window ~50 detik. Dalam kondisi ini, status "REAL WALLS" atau "FAKE" pada momen tunggal TIDAK bisa dipercaya — lihat PATTERN, bukan snapshot.</p>
+<p><strong>Di koin parabolic extreme:</strong> <code>FAKE ASKS (SPOOF)</code> sering artinya bandar memasang tembok ask palsu untuk memaksa weak hands jual. Dalam trend parabolic extreme, ini sering <em>bullish</em> — harga kemungkinan jebol tembok tersebut.</p>
+<h3>9. Counter Signal & Conflict Score</h3>
+            <p>Sejak v15.5, Omni Ghost menyertakan indikator kontradiksi data:</p>
+            <ul>
+                <li><strong>Conflict Score</strong>: Angka 0-100% yang menunjukkan seberapa besar deviasi antara struktur EMA dan data arus pasar (Funding/Taker).</li>
+                <li><strong>Badge Counter</strong>: Muncul di header jika <em>Conflict Score</em> > 40%. Berguna untuk mendeteksi jebakan <em>Short Squeeze</em> atau <em>Long Liquidation</em> secara instan tanpa perlu membaca detail AI Brain.</li>
+            </ul>
+</blockquote>
+<h3 id="contoh-real-pepe-2026-04-17">🔬 Contoh Real: PEPE 2026-04-17</h3>
+<pre><code>Liquidity Matrix dots: 🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴  → SUSTAINED_SPOOF 90%
+CVD: +$72.3K  ⚡ REVERSING 144K/m      → buyers flood masuk MESKIPUN ada manipulasi
+Taker: 2.98x                             → extreme buyer dominance
+Short Squeeze: 79% DANGER               → shorts terperangkap
+</code></pre>
+<p><strong>Interpretasi:</strong> Bandar spoofing bid+ask (kedua sisi) selama ~50 detik. Tapi buyers tetap masuk agresif (CVD flip +$161K dari -$89K). Short Squeeze 79% DANGER → sistem warn: jangan SHORT di sini meski mode badge menampilkan <strong>SHORT</strong> (⚡ COUNTER: SQUEEZE seharusnya juga muncul di header).</p>
+<p>Ini adalah kombinasi sinyal yang paling kuat: <strong>manipulasi terbukti + buyers tetap menang = squeeze imminent.</strong></p>
+<hr />
+<h3 id="badge-hft-exhaustion phase">☣️ Badge "EXHAUSTION PHASE"</h3>
+<p>Menyala bila koin berkarakter volatil secara historis (ESS610 dev &gt; 10% atau funding &gt; 0.03%). Pada mode ini, Support/Resistance tradisional tidak reliable.</p>
+<hr />
+<h2 id="6a-stronghold-detection-v153-new">🏰 6a. STRONGHOLD DETECTION (v15.3 — NEW)</h2>
+<p>Engine secara otomatis mendeteksi ESS level yang <strong>paling sering di-bounce</strong> secara historis per koin, lintas TF (30m, 1H, 4H, 1D).</p>
+<h3 id="bagaimana-cara-kerjanya">Bagaimana cara kerjanya?</h3>
+<ul>
+<li>Sistem scan klines 15 hari per TF, cek setiap candle yang menyentuh EMA dan rebound</li>
+<li>Setiap level diberi skor: <code>bounce_rate × log(touches)</code> — frekuensi + kekuatan</li>
+<li>Level tertinggi = <strong>Primary Stronghold</strong>, kedua = <strong>Deep Support</strong></li>
+</ul>
+<h3 id="ui-display">UI Display:</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>🏰 ESS55 4H = $X,XXX</code></td>
+<td>EMA paling kuat di TF 4H untuk koin ini</td>
+</tr>
+<tr>
+<td><code>94.5% bounce · -0.4%</code></td>
+<td>Berhasil bounce 94.5% dari waktu, jarak -0.4% dari harga</td>
+</tr>
+<tr>
+<td><code>🛡️ DEEP SUPPORT</code></td>
+<td>Level backup jika primary break</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Data-driven support</strong> — bukan garis manual. RAVE = prefer 30m, BTC = prefer 1H, XAU = prefer 4H.
+Jika harga break di bawah Stronghold tanpa recovery — review bias.</p>
+</blockquote>
+<hr />
+<h2 id="6b-volume-row-rvol-v153-new">📊 6b. VOLUME ROW / RVOL (v15.3 — NEW)</h2>
+<p>Baris <code>VOL 5M</code> dan <code>VOL 15M</code> menampilkan volume candle terakhir dalam USDT vs rata-rata 20-candle.</p>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Ratio</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~0.4x</code> biru</td>
+<td>&lt; 0.5x</td>
+<td><strong>THIN</strong> — pump tanpa volume backing</td>
+</tr>
+<tr>
+<td><code>1.0x</code> abu</td>
+<td>0.5–1.5x</td>
+<td><strong>NORMAL</strong> — aktivitas biasa</td>
+</tr>
+<tr>
+<td><code>↑1.8x</code> kuning</td>
+<td>≥ 1.5x</td>
+<td><strong>ELEVATED</strong> — ada interest</td>
+</tr>
+<tr>
+<td><code>⚡3.2x</code> merah pulsing</td>
+<td>≥ 3.0x</td>
+<td><strong>CLIMAX</strong> — volume ekstrem, sering = exhaustion/reversal</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>RVOL = visual aid + AI context. Belum masuk ke VALIDATED ENTRY calculation.</p>
+</blockquote>
+<hr />
+<h2 id="7-workflow-scalping-koin-normal-vs-koin-gila">🏹 7. WORKFLOW SCALPING: KOIN NORMAL vs KOIN GILA</h2>
+<h3 id="koin-normal-btc-pepe-floki-dll">Koin Normal (BTC, PEPE, FLOKI, dll.)</h3>
+<pre><code>1. Tunggu VALIDATED ENTRY!! signal
+2. Entry di &quot;Entry Zone&quot; yang ditampilkan
+3. TP di angka &quot;Target&quot; yang ditampilkan (relevan)
+4. SL di angka &quot;Stop Loss&quot; yang ditampilkan
+</code></pre>
+<h3 id="koin-gila-parabolic extreme-rave-siren-based-dll">Koin Gila / Parabolic Extreme (RAVE, SIREN, BASED, dll.)</h3>
+<pre><code>Badge: 🚀 LONG·PARA atau 🚀 SHORT·PARA terlihat
+
+STEP 1 — Establish Regime:
+  - Lihat CVD Velocity: apakah REVERSING / ACCEL / FLAT?
+  - Lihat Short Squeeze %: apakah building (&gt;40% WATCH)?
+  - Lihat Funding: positif atau negatif? Siapa yang bayar?
+
+STEP 2 — Timing Entry:
+  - Tunggu CVD ⚡ REVERSING ke arah target (mis. negatif → positif untuk LONG)
+  - Konfirmasi: Taker &gt; 1.0x (LONG) atau &lt; 0.90x (SHORT)
+  - Signal berubah dari STRENGTH (WAIT) → VALIDATED ENTRY!!
+
+STEP 3 — Execution:
+  - ENTRY: Entry Zone dari dashboard (tetap relevan)
+  - TP: LIHAT CHART → recent swing high/low, bukan angka PLAFON dari dashboard
+  - SL: Angka Stop Loss dari dashboard (masih relevan, % berbasis historical)
+
+STEP 4 — Monitor:
+  - CVD dari ⚡ ACCEL → FADING = ancaman reversal, pertimbangkan partial TP
+  - OI change melonjak tiba-tiba = tekanan baru masuk
+</code></pre>
+<hr />
+<h2 id="7-deviation-grids-membaca-data-v150">📊 7. DEVIATION GRIDS — MEMBACA DATA (v15.0+)</h2>
+<p>Dua grid yang tersedia (bisa di-toggle Show/Hide):</p>
+<h3 id="grid-1-actual-gap">Grid 1: Actual Gap (%)</h3>
+<p>Deviasi harga saat ini terhadap masing-masing EMA per timeframe. Angka positif = harga di atas EMA, negatif = di bawah.</p>
+<h3 id="grid-2-15d-max-dev">Grid 2: 15D Max Dev (%)</h3>
+<p>Deviasi historis maksimal per TF per EMA dalam 15 hari terakhir. Ini adalah <strong>batas jenuh historis</strong> masing-masing EMA.</p>
+<blockquote>
+<p>Jika Grid 1 mendekati atau melampaui Grid 2 → <code>EXHAUSTION</code> akan segera fire.</p>
+<p><strong>Untuk koin parabolic extreme:</strong> Grid 2 akan menampilkan angka yang sangat besar karena didominasi oleh pump itu sendiri. Data ini kurang relevan — fokus ke Order Flow.</p>
+</blockquote>
+<hr />
+<h2 id="8-dinamika-tactical-setup">🧭 8. DINAMIKA TACTICAL SETUP</h2>
+<ul>
+<li>🎯 <strong>Entry Zone (Kuning):</strong> Range ESS8–ESS21 pada 15m. Area entry terbaik.</li>
+<li>🏁 <strong>Target/TP (Hijau):</strong> EMA Fibonacci dengan tension tertinggi, diproyeksikan ke deviasi historis. <strong>Untuk koin normal: gunakan ini. Untuk koin parabolic extreme: gunakan chart.</strong><br/>
+<em>(v21.1)</em> Target sekarang difilter oleh Liquidity Matrix. Target yang terhalang orderbook wall besar akan ditandai dengan badge 🧱 (Capped).</li>
+<li>🛡️ <strong>Reinforced Support:</strong> Level entry counter-trend yang berada dekat dengan Wall besar di orderbook akan ditandai dengan badge 🛡️ (Reinforced).</li>
+<li>🛡️ <strong>Stop Loss (Merah):</strong> Dynamic SL berbasis worst-case historical ESS21 deviation, <strong>dimodulasi oleh ATR Adaptive Multiplier (v17.3)</strong>.</li>
+<li>📊 <strong>Tension Bar:</strong> Visual gauge ketegangan karet EMA. <code>1.0x = Batas Jenuh Historis</code>.</li>
+</ul>
+
+<h3 id="8-sl-adaptive"><strong>🛡️ 8a. VOLATILITY-ADAPTIVE STOP LOSS (v17.3)</strong></h3>
+<p>SL kini otomatis menyesuaikan dengan volatilitas pasar saat ini. Multiplier dihitung dari rasio <code>ATR(14) / ATR(50)</code> pada klines 15m.</p>
+<table>
+<thead>
+<tr><th>Multiplier</th><th>Badge</th><th>Kondisi Market</th><th>Efek pada SL</th></tr>
+</thead>
+<tbody>
+<tr><td><code>&gt; 1.2x</code></td><td><strong style="color:#ff8800">⚡ WIDE 1.8x</strong></td><td>Crash / High Volatility (ATR spike)</td><td>SL melebar — mencegah stop-out prematur</td></tr>
+<tr><td><code>0.8 – 1.2x</code></td><td><em>tidak muncul</em></td><td>Volatilitas normal</td><td>SL standar historis</td></tr>
+<tr><td><code>&lt; 0.8x</code></td><td><strong style="color:#00ccff">🎯 TIGHT</strong></td><td>Calm / Low Volatility</td><td>SL mengecil — optimasi risk</td></tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Safety:</strong> Multiplier di-clamp <code>[0.7, 3.0]</code>. SL tidak akan pernah terlalu kecil atau terlalu besar. Cold-start (data kurang dari 55 bars) → multiplier = 1.0.</p>
+</blockquote>
+
+<h3 id="8-adaptive-srsi"><strong>🔧 8b. SRSI CALCULATION MODES (v17.10)</strong></h3>
+<p>Dropdown <strong>Mode Selector</strong> di sisi kiri row MTF SRSI memiliki 3 pilihan:</p>
+<table>
+<thead>
+<tr><th>Mode</th><th>Label</th><th>Pipeline</th><th>Karakteristik</th></tr>
+</thead>
+<tbody>
+<tr><td><code>STD</code></td><td>Standard</td><td>RSI(14) → Stoch(14) → SMA(K=3) → SMA(D=3)</td><td>Baseline — stabil, lag moderat</td></tr>
+<tr><td><code>ADP</code></td><td>Adaptive</td><td>RSI(3-10) → Stoch(5-12) → SMA(K=3) → SMA(D=3)</td><td>Periode dinamis per TF — lebih responsif untuk micro-scalp</td></tr>
+<tr><td><code>EHL</code></td><td>Ehlers</td><td><strong>log(price)</strong> → RMA RSI(14) → Stoch(14) → <strong>Ehlers SuperSmoother(K)</strong> → SMA(D=3)</td><td>Krypt replication — IIR filter 2-pole, curvature-based crossing</td></tr>
+</tbody>
+</table>
+
+<h4>Mode Ehlers — Detail Teknikal:</h4>
+<ul>
+<li><strong>Log Transform:</strong> RSI dihitung dari <code>log(close)</code>, bukan raw price — meredam distorsi pada koin dengan range harga lebar.</li>
+<li><strong>Ehlers 2-pole SuperSmoother:</strong> IIR filter dengan cutoff period K (default=3, configurable 2-10). Menghilangkan noise HF tanpa lag signifikan.</li>
+<li><strong>Curvature Crossing:</strong> Signal ✕ hanya muncul saat <em>second derivative</em> kedua garis (%K dan %D) selaras — mengurangi false crossover drastis.</li>
+<li><strong>Cross Signal Latch:</strong> Signal ✕ (hijau=BUY, merah=SELL) bertahan selama 30-180 detik (tergantung TF) supaya tidak hilang terlalu cepat.</li>
+</ul>
+
+<h4>Ehlers K Parameter (Per-Timeframe):</h4>
+<p>Saat mode <code>EHL</code> dipilih, input angka <strong>K</strong> muncul secara inline pada masing-masing baris timeframe (1m-4h) di grid SRSI. Ini memungkinkan lo buat tuning sensitivitas filter secara granular sesuai karakteristik market di tiap TF:</p>
+<table>
+<thead>
+<tr><th>K Value</th><th>Smoothing</th><th>Lag</th><th>Use Case</th></tr>
+</thead>
+<tbody>
+<tr><td><code>2</code></td><td>Minimal</td><td>~0 bar</td><td>Hampir raw — untuk HFT ultra-agresif</td></tr>
+<tr><td><code>3</code> (default)</td><td>Light</td><td><1 bar</td><td>Optimal untuk scalping 1m-5m</td></tr>
+<tr><td><code>5-7</code></td><td>Medium</td><td>1-2 bar</td><td>Swing intraday 15m-1h</td></tr>
+<tr><td><code>8-10</code></td><td>Heavy</td><td>2-3 bar</td><td>Macro directional filter</td></tr>
+</tbody>
+</table>
+<p><strong>Pro Tip:</strong> Gunakan K rendah (2-3) pada 1m/3m untuk respon instan institutional absorption, dan K lebih tinggi (5+) pada 1h/4h untuk stabilitas bias trend. Input ini bersifat <em>direct-type</em> (tanpa spinner) untuk mencegah perubahan angka yang tidak disengaja saat monitoring volatilitas tinggi.</p>
+
+<h4>Sentinel Directional Bias — Ehlers Override:</h4>
+<p>Saat mode <code>EHL</code> aktif, panel <strong>DIRECTIONAL BIAS</strong> di Psychology Forensic Sentinel otomatis menampilkan curvature dari Ehlers 15m:</p>
+<table>
+<thead>
+<tr><th>State</th><th>Kondisi</th><th>Warna</th><th>Arti</th></tr>
+</thead>
+<tbody>
+<tr><td><code>↓ EHL: TOPPING</code></td><td>K > 50, slope negatif</td><td>Merah</td><td>Momentum melemah dari atas — caution LONG</td></tr>
+<tr><td><code>↑ EHL: BOTTOMING</code></td><td>K < 50, slope positif</td><td>Hijau</td><td>Momentum membangun dari bawah — potensial reversal</td></tr>
+<tr><td><code>↓ EHL: OVERBOUGHT</code></td><td>K > 80</td><td>Merah</td><td>⛔ BLOCK LONGS — reversal zone</td></tr>
+<tr><td><code>↑ EHL: OVERSOLD</code></td><td>K < 20</td><td>Hijau</td><td>⛔ BLOCK SHORTS — bounce zone</td></tr>
+<tr><td><code>↑ EHL: RISING</code></td><td>Slope > 0</td><td>Hijau</td><td>Tren naik aktif</td></tr>
+<tr><td><code>↓ EHL: FALLING</code></td><td>Slope < 0</td><td>Merah</td><td>Tren turun aktif</td></tr>
+</tbody>
+</table>
+
+<blockquote>
+<p><strong>Kapan pakai Ehlers?</strong> Saat lo butuh <strong>directional bias macro</strong> yang bersih tanpa noise. Ehlers cocok sebagai <em>permission layer</em> — jika Ehlers 15m masih rising di bawah 50, order flow LONG entries aman. Jika curving down di atas 80, semua LONG entries harus dihindari.</p>
+<p><strong>Hot Switching:</strong> Bisa ganti mode kapan saja tanpa reload — SSE auto-reconnect dengan parameter baru dalam ~2 detik.</p>
+</blockquote>
+
+<h3 id="8-counter-bounce"><strong>⚡ 8b. COUNTER-TREND BOUNCE ZONE (v17.3)</strong></h3>
+<p>Saat SRSI 4H mencapai level <strong>ekstrem</strong> (&lt; 10 untuk counter-LONG dalam trend SHORT, &gt; 90 untuk counter-SHORT dalam trend LONG), Omni akan menampilkan zona entry khusus berbasis <strong>Swing Structure + ATR</strong>.</p>
+<table>
+<thead>
+<tr><th>Elemen</th><th>Sumber Data</th><th>Penjelasan</th></tr>
+</thead>
+<tbody>
+<tr><td>📍 <strong>Entry</strong></td><td>Swing Low / High (20 bar terakhir)</td><td>Level support/resistance terdekat berbasis price action</td></tr>
+<tr><td>🎯 <strong>TP</strong></td><td><code>min(Swing High, Price + 2×ATR)</code></td><td>Target konservatif — resistensi pertama atau 2× ATR</td></tr>
+<tr><td>🛑 <strong>SL</strong></td><td><code>Swing Low - 1.5×ATR</code></td><td>SL berbasis ATR (bukan % tetap) — otomatis melebar di crash</td></tr>
+<tr><td><strong>R:R</strong></td><td>Reward / Risk</td><td>Minimum 1.5x — jika R:R gagal, zone <strong>tidak ditampilkan</strong></td></tr>
+</tbody>
+</table>
+
+<h3 id="8-dual-sparkline"><strong>🔥 8c. DUAL-SPARKLINE DIVERGENCE (v17.3)</strong></h3>
+<p>Panel CVD sekarang menggunakan teknologi <strong>Dual-Sparkline</strong> untuk secara instan mendeteksi anomali <em>Effort vs Result</em> (EVR) dalam 5 menit terakhir tanpa lo harus mikir panjang.</p>
+<table>
+<thead>
+<tr><th>Elemen</th><th>Visual</th><th>Penjelasan</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Trace 1 (Solid)</strong></td><td>Garis Merah/Hijau</td><td><strong>CVD Volume</strong>: Pergerakan <em>Effort</em> (uang yang masuk/keluar).</td></tr>
+<tr><td><strong>Trace 2 (Dotted)</strong></td><td>Garis Putus-putus</td><td><strong>Price Action</strong>: Pergerakan <em>Result</em> (harga).</td></tr>
+<tr><td><strong>Heatmap Gap</strong></td><td><strong style="color:var(--yellow)">Orange Glow 🏮</strong></td><td><strong>Divergence Alert</strong>: Menyala jika Trace 1 terjun payung (CVD negatif) TAPI Trace 2 (Harga) flat/naik. Ini adalah <strong>🐋 INSTITUTIONAL ABSORPTION</strong>. Smart Money sedang nampung barang dari <em>panic seller</em>.</td></tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Kenapa Gap Heatmap penting?</strong> Lo tidak perlu lagi melihat angka. Saat ada <em>Orange Glow</em> menyala terang di antara kedua garis tersebut, lo langsung tahu ada anomali pasar yang sedang terjadi (Institusi sedang intervensi).</p>
+</blockquote>
+<blockquote>
+<p><strong>PENTING:</strong> Counter Zone adalah <strong>visual aid</strong> untuk membantu entry counter-trend yang lebih terstruktur. TIDAK mengubah logika VALIDATED ENTRY. Zone ditampilkan di Setup Entry card dengan border cyan, dan pill <code>⚡ BOUNCE R:R Xx</code> muncul di Psychology Forensic.</p>
+<p><strong>Kapan Muncul:</strong> Hanya saat SRSI 4H < 10 (counter-LONG) atau > 90 (counter-SHORT). Di luar itu, box tersembunyi.</p>
+</blockquote>
+
+<h3 id="8b-dna-profiling-street-fighter-mode-v155-new">🚷 8b. DNA PROFILING & STREET FIGHTER MODE (v15.5 — NEW)</h3>
+<p>Koin-koin biru/organik memiliki karakter pergerakan yang mulus. Namun, koin <strong>EXHAUSTION PHASE</strong> dan <strong>PARABOLIC EXTREME</strong> sangat berbahaya karena sering meninggalkan <em>Void Zone</em> (Ruang Hampa) di antara EMA saat sedang naik/turun drastis.</p>
+<ul>
+<li><strong>Organic Coins:</strong> Mengizinkan entry pantulan saat karet sudah tegang wajar (SHORT = <code>0.5x</code>, LONG = <code>0.2x</code>).</li>
+<li><strong>Exhaustion Phase/Parabolic Extreme Coins (Street Fighter Mode):</strong> Secara default, gembok Void Zone telah ditiadakan. Koin berstatus Exhaustion Phase/Parabolic Extreme bebas ditembak begitu mencapai standar tension dasar. Menghapus batasan pelatuk ini mengoptimalkan fungsi <em>aggressive scalping</em> pada momen "pisau jatuh".</li>
+</ul>
+
+<h3 id="8c-extreme-squeeze-targets">🎯 8c. EXTREME SQUEEZE TARGETS</h3>
+<p>Jika koin sedang dalam mode EXHAUSTION dan memiliki <em>Funding Rate</em> yang ekstrem (> 0.50% negatif), label Target TP akan otomatis berubah secara dinamis menjadi <code>SQUEEZE_REVERSION(50%)</code> untuk menargetkan tengah gap antara harga dan <em>Deep Anchor</em>, mengurangi <em>over-projection</em> di market volatil.</p>
+<hr />
+<h2 id="9-squeeze-proximity-open-interest-driven">⚡ 9. SQUEEZE PROXIMITY (Institutional Powder Keg)</h2>
+<p>Mendeteksi fase "Build-up" dari likuidasi massal dengan menganalisis posisi yang terjebak (Trapped Liquidity). Berfungsi sebagai <em>leading indicator</em> sebelum harga bergerak liar.</p>
+<ul>
+<li><strong>Long Squeeze (Merah):</strong> Potensi harga <em>Dump</em>. Terpicu ketika: <strong>Open Interest (OI) Naik Tajam</strong> + Funding Positif Ekstrem + Long/Short Ratio Tinggi + Taker Sell masuk. Para Longers sedang menumpuk dan terjebak.</li>
+<li><strong>Short Squeeze (Hijau):</strong> Potensi harga <em>Pump</em>. Terpicu ketika: <strong>Open Interest (OI) Naik Tajam</strong> + Funding Negatif Ekstrem + Long/Short Ratio Rendah + Taker Buy masuk. Para Shorters sedang menumpuk dan terjebak.</li>
+</ul>
+<p><code>LOW</code> → Aman (Deleveraged). <code>WATCH</code> → Tekanan likuidasi sedang menumpuk (Build-up). <code>DANGER</code> → Squeeze Event Imminent (Smart Money siap memicu likuidasi berantai).</p>
+<hr />
+<h2 id="10-psychology-forensic-sentinel-v161-new">🧠 10. PSYCHOLOGY FORENSIC SENTINEL (v16.1 — NEW)</h2>
+<p>Menganalisis psikologi massa dan jebakan bandar melalui divergensi data. Terletak di tengah dashboard untuk memberikan konteks "apa yang sedang dipikirkan market".</p>
+<h3 id="sentinel-verdicts"><strong>Sentinel Verdicts (Wyckoff Aware)</strong></h3>
+<table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th>Psikologi Pasar</th>
+<th>DNA Context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>🏮 PASSIVE ABSORPTION</code></td>
+<td>Paus menelan Buy Order via Limit Sell</td>
+<td>Supply Absorption (Trap Dump)</td>
+</tr>
+<tr>
+<td><code>🛡️ PASSIVE ACCUMULATION</code></td>
+<td>Paus menelan Sell Order via Limit Buy</td>
+  <td>Demand Accumulation (Trap Pump)</td>
+</tr>
+<tr style="border-left:4px solid #a855f7">
+  <td><span class="gate-badge" style="background:#a855f720;color:#a855f7">INSTITUTIONAL TRAP</span></td>
+  <td>Pulse (Flash)</td>
+  <td>Divergence Ekstrem</td>
+  <td>Trap Hunter aktif. Ada ketidaksesuaian masif antara pesanan pasar dan pergerakan harga. Reversal besar kemungkinan segera terjadi.</td>
+</tr>
+<tr style="border-left:4px solid #00ff88">
+  <td><span class="gate-badge" style="background:#00ff8820;color:#00ff88">AURA (Glow)</span></td>
+  <td>Shadow Glow di Card</td>
+  <td>Conviction Tinggi</td>
+  <td>Psikologi pasar sangat condong ke satu arah. Warna Aura (Hijau/Merah) menunjukkan dominasi agresi saat ini.</td>
+</tr>
+<tr>
+<td><code>🚨 EXHAUSTED RALLY</code></td>
+<td>Tenaga beli habis, risiko reversal</td>
+<td>Local Peak / Top</td>
+</tr>
+<tr>
+<td><code>🚀 AGGRESSIVE GREED</code></td>
+<td>Pembelian kompak dan sehat</td>
+<td>Follow Flow (Normal/Para)</td>
+</tr>
+<tr>
+<td><code>💀 AGGRESSIVE FEAR</code></td>
+<td>Penjualan panik sedang berlangsung</td>
+<td>Follow Dump (Normal/Para)</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="dna-volume-forensic">🧬 <strong>DNA Volume Forensic Indicators</strong></h3>
+<p>Seksi baru di bawah Verdict yang mendeteksi anomali volume spesifik berdasarkan DNA koin:</p>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Icon</th>
+<th>Kondisi</th>
+<th>Interpretasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WALL EATER</strong></td>
+<td>🍴</td>
+<td>Normal DNA + High Aggression vs Real Walls</td>
+<td>Akumulasi nyata, bandar hajar tembok.</td>
+</tr>
+<tr>
+<td><strong>AIR POCKET</strong></td>
+<td>🎈</td>
+<td>Parabolic Extreme DNA + Price Move + Low Volume</td>
+<td>Manipulasi hampa, bandar cabut semua tembok.</td>
+</tr>
+<tr>
+<td><strong>AGGRESSIVE BUYING</strong></td>
+<td>🦖</td>
+<td>High CVD Speed + Price Breakout Up</td>
+<td>Effort buy yang dominan (Wyckoff Effort vs Result).</td>
+</tr>
+<tr>
+<td><strong>AGGRESSIVE SELLING</strong></td>
+<td>🐺</td>
+<td>High CVD Speed + Price Breakdown Down</td>
+<td>Effort sell yang dominan (Wyckoff Effort vs Result).</td>
+</tr>
+<tr>
+<td><strong>WHALE ACTIVITY</strong></td>
+<td>🐳</td>
+<td>Extreme CVD Magnitude</td>
+<td>Jejak aktivitas paus besar dalam market.</td>
+</tr>
+<tr>
+<td><strong>VOL CLIMAX</strong></td>
+<td>⚡</td>
+<td>Extreme RVOL (&gt;2.8x)</td>
+<td>Kelelahan volume, rawan pembalikan arah.</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="institutional-pressure-gauge">🏛️ <strong>Institutional Pressure Gauge (Magnitude)</strong></h3>
+<p>Gauge lingkaran di sisi kiri Psikologi menggunakan standar <strong>Institutional Quant</strong>:</p>
+<ul>
+<li><strong>Magnitude (0-100%)</strong>: Menunjukkan <strong>Besarnya Kekuatan</strong>, bukan arah linear.</li>
+<li><strong>Dynamic Coloring</strong>: 
+    <ul style="list-style: none;">
+        <li>🔴 <span style="color:var(--red)">Merah</span>: Tekanan Jual Kuat (Magnitude &gt; 15% + Bearish Bias).</li>
+        <li>🟢 <span style="color:var(--green)">Hijau</span>: Tekanan Beli Kuat (Magnitude &gt; 15% + Bullish Bias).</li>
+        <li>🔵 <span style="color:var(--blue)">Biru</span>: Netral / Dormant (Magnitude &lt; 15%).</li>
+    </ul>
+</li>
+<li><strong>Smoothing (EMA 0.15)</strong>: Pergerakan "Glide" yang stabil dan membuang noise jitter HFT.</li>
+<li><strong>No Hopium Damping</strong>: Jika volume tipis (RVOL &lt; 0.5), magnitude dan sentimen otomatis diredam karena dianggap tidak memiliki validitas institusional.</li>
+</ul>
+
+<h3 id="the-forensic-tape"><strong>The Forensic Tape</strong></h3>
+<p>Visualisasi sejarah mini di bawah card yang menunjukkan korelasi antara <strong>CVD (Batang)</strong> dan <strong>Forensic Dots (Titik Oranye)</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Elemen</th>
+<th>Arti</th>
+<th>Strategi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Batang Hijau/Merah</strong></td>
+<td>CVD Net Flow</td>
+<td>Arus uang riil per tick dari trader agresif (Market Order). Hijau = net buy, Merah = net sell.</td>
+</tr>
+<tr>
+<td><strong>Titik Oranye (Dots)</strong></td>
+<td>SPOOF Wall</td>
+<td>Jejak bandar menarik pesanan (Canceled Order).</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>PRO TIP:</strong> Jika lo liat harga turun (Batang Merah) tapi banyak <strong>Dots Oranye</strong> di bagian bawah grafik, itu artinya bandar narik tembok beli (Spoof Bid) buat nyiptain kepanikan. Seringkali ini adalah jebakan sebelum harga dipantulkan ke atas.</p>
+</blockquote>
+
+<h3 id="aix-fire-gating"><strong>🧪 AIx VALIDATED ENTRY Gating (v17.3 — BOOST / BLOCK)</strong></h3>
+<p>Absorption Index (AIx) terintegrasi langsung ke dalam logika VALIDATED ENTRY. Dua mode gating:</p>
+<table>
+<thead>
+<tr><th>Mode</th><th>Kondisi</th><th>Efek pada VALIDATED ENTRY</th><th>Interpretasi</th></tr>
+</thead>
+<tbody>
+<tr><td><code>BOOST</code></td><td>AIx fase ACCUMULATION + harga stabil (Effort vs Result divergence)</td><td>VALIDATED ENTRY diizinkan meskipun <strong>Taker Ratio rendah</strong> (threshold 1.15x → 1.05x). CVD tetap harus searah mode.</td><td>Smart money beli via limit order — taker rendah by design, bukan kelemahan</td></tr>
+<tr><td><code>BLOCK</code></td><td>AIx fase DISTRIBUTION + VALIDATED ENTRY LONG aktif</td><td>VALIDATED ENTRY <strong>dibatalkan</strong> → sinyal menjadi STANDBY</td><td>Smart money sedang jual → LONG trap berbahaya</td></tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Mengapa penting?</strong> Tanpa AIx, VALIDATED ENTRY bisa menyala saat smart money sedang exit position (Distribution). <strong>BLOCK</strong> mencegah lo entry LONG tepat saat institusi jual. <strong>BOOST</strong> melonggarkan syarat Taker Ratio (dari 1.15x ke 1.05x) karena stealth accumulation memang punya taker rendah — smart money beli via limit order, bukan market order.</p>
+</blockquote>
+<hr />
+
+<h2 id="11-complete-badge-reference">🏷️ 11. COMPLETE BADGE & PILL REFERENCE (v17.3)</h2>
+<p>Referensi lengkap semua badge dan pill yang muncul di dashboard:</p>
+
+<h3 id="psychology-forensic-pills"><strong>Psychology Forensic Pills</strong></h3>
+<p>Pill dinamis di card Psychology Forensic — muncul berdasarkan kondisi real-time:</p>
+<table>
+<thead>
+<tr><th>Pill</th><th>Warna</th><th>Kondisi Trigger</th><th>Arti & Tindakan</th></tr>
+</thead>
+<tbody>
+<tr><td><code>SMART MONEY</code></td><td>🔵 Biru</td><td>AIx aktif + fase ACCUMULATION</td><td>Smart money sedang akumulasi — potensi reversal UP</td></tr>
+<tr><td><code>EXIT LIQUIDITY</code></td><td>🟡 Kuning</td><td>AIx aktif + fase DISTRIBUTION</td><td>Smart money sedang exit — awas LONG trap</td></tr>
+<tr><td><code>DECAY</code></td><td>🟡 Kuning</td><td>CVD Velocity FADING + |CVD| > 10K</td><td>Momentum melemah — hati-hati chasing</td></tr>
+<tr><td><code>SUPPLY WALL</code></td><td>🟡 Kuning</td><td>Passive Absorption + AIx tidak aktif</td><td>Wall seller kuat menyerap buyers</td></tr>
+<tr><td><code>ACCUMULATION DIVERGENCE</code></td><td>🟢 Hijau</td><td>Passive Accumulation terdeteksi</td><td>Seller panik tapi buyer diam-diam beli — jebakan bearish</td></tr>
+<tr><td><code>FOLLOW FLOW</code></td><td>🟢 Hijau</td><td>Verdict = AGGRESSIVE GREED</td><td>Buyers kompak — ikuti arus (LONG)</td></tr>
+<tr><td><code>FOLLOW DUMP</code></td><td>🔴 Merah</td><td>Verdict = AGGRESSIVE FEAR</td><td>Panic selling — ikuti arus (SHORT / exit LONG)</td></tr>
+<tr><td><code>MANIPULATION HIGH</code></td><td>🟡 Kuning</td><td>Spoof percentage > 50%</td><td>Level manipulasi tinggi — jangan percaya depth</td></tr>
+<tr><td><code>⚡ VOLATILITY</code></td><td>🟣 Ungu</td><td>Volatility Alert aktif</td><td>Volatilitas di atas normal — widen SL</td></tr>
+<tr><td><code>EXHAUSTION PHASE</code></td><td>🟣 Magenta</td><td>Koin berkarakter volatil historis</td><td>ESS610 dev > 10% — awas false breakout</td></tr>
+<tr><td><code>🚀 PARABOLIC EXTREME</code></td><td>🟠 Oranye</td><td>Deviasi ESS610 > 75% dari historical extreme koin</td><td>Regime ekstrem — gunakan Order Flow primer</td></tr>
+<tr><td><code>⚠ SPOOF WALL</code></td><td>🟠 Oranye</td><td>Bid/Ask spoof terdeteksi di orderbook</td><td>Manipulasi aktif — cek Liquidity Matrix</td></tr>
+<tr><td><code>⚡ COUNTER: SQUEEZE</code></td><td>🔵 Biru</td><td>Mode SHORT tapi Funding/Taker sangat bullish</td><td>Short Squeeze imminent — jangan SHORT</td></tr>
+<tr><td><code>⚡ COUNTER: DUMP</code></td><td>🔴 Merah Tua</td><td>Mode LONG tapi Funding/Taker sangat bearish</td><td>Sudden dump risk — protect LONG</td></tr>
+<tr><td><code>⚡ BOUNCE R:R Xx</code></td><td>🔵 Cyan</td><td>Counter-Trend Bounce Zone aktif</td><td>Zona bounce SRSI 4H extreme — lihat Setup Entry card</td></tr>
+</tbody>
+</table>
+
+<h3 id="dna-volume-pills"><strong>🧬 DNA Volume Forensic Pills</strong></h3>
+<p>Pill hijau/merah/ungu di seksi Effort DNA — deteksi anomali volume spesifik:</p>
+<table>
+<thead>
+<tr><th>Pill</th><th>Icon</th><th>Kondisi</th><th>Interpretasi</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>ACCUMULATION / EXHAUSTION ACCUM</strong></td><td>🛡️</td><td>AIx ACCUM (Effort vs Result divergence)</td><td>Smart money beli diam-diam (EXHAUSTION = volatil)</td></tr>
+<tr><td><strong>BID ABSORPTION / EXHAUSTION ABSORPTION</strong></td><td>🛡️</td><td>AIx BID ABSORPTION</td><td>Smart money nampung sell pressure (EXHAUSTION = rawan fakeout)</td></tr>
+<tr><td><strong>DISTRIBUTION / PARA DISTRIBUTION / ASK ABSORPTION</strong></td><td>🏮</td><td>AIx DIST (Smart money buang barang)</td><td>Smart money jual ke retail (PARA = rawan dump)</td></tr>
+<tr><td><strong>AGGRESSIVE BUYING</strong></td><td>🦖</td><td>High CVD Speed + Price Breakout Up</td><td>Effort buy dominan — Wyckoff confirmed</td></tr>
+<tr><td><strong>AGGRESSIVE SELLING</strong></td><td>🐺</td><td>High CVD Speed + Price Breakdown Down</td><td>Effort sell dominan — Wyckoff confirmed</td></tr>
+<tr><td><strong>WALL EATER</strong></td><td>🍴</td><td>Organic DNA + High Aggression vs Real Walls</td><td>Bandar habisi tembok order book</td></tr>
+<tr><td><strong>AIR POCKET</strong></td><td>🎈</td><td>Parabolic Extreme DNA + Price Move + Low Volume</td><td>Pergerakan hampa — mudah reverse</td></tr>
+<tr><td><strong>WHALE ACTIVITY</strong></td><td>🐳</td><td>Extreme CVD Magnitude</td><td>Jejak paus besar — volume tidak normal</td></tr>
+<tr><td><strong>VOL CLIMAX</strong></td><td>⚡</td><td>RVOL > 2.8x</td><td>Exhaustion volume — sering = reversal imminent</td></tr>
+<tr><td><strong>INTERNAL ABSORPTION</strong></td><td>💎</td><td>Harga stabil + CVD belawanan + AIx tinggi</td><td>Market menyerap tekanan tanpa bergerak</td></tr>
+<tr><td><strong>NEUTRAL FLOW</strong></td><td>⚡</td><td>Tidak ada anomali</td><td>Arus normal — monitor</td></tr>
+</tbody>
+</table>
+
+<h3 id="setup-entry-badges"><strong>🎯 Setup Entry Badges</strong></h3>
+<table>
+<thead>
+<tr><th>Badge</th><th>Lokasi</th><th>Arti</th></tr>
+</thead>
+<tbody>
+<tr><td><code>⚡ WIDE 1.8x</code></td><td>Di samping SL value (oranye)</td><td>SL diperlebar karena volatilitas tinggi (ATR Adaptive)</td></tr>
+<tr><td><code>🎯 TIGHT</code></td><td>Di samping SL value (cyan)</td><td>SL diketatkan karena pasar tenang</td></tr>
+<tr><td><code>⚡ COUNTER LONG BOUNCE</code></td><td>Box cyan di bawah Stronghold</td><td>Zona bounce counter-trend aktif (SRSI 4H < 10)</td></tr>
+<tr><td><code>⚡ COUNTER SHORT BOUNCE</code></td><td>Box cyan di bawah Stronghold</td><td>Zona fade counter-trend aktif (SRSI 4H > 90)</td></tr>
+</tbody>
+</table>
+
+<h3 id="forensic-tape-dual-lane"><strong>📼 Forensic Tape — Dual Lane (v17.3)</strong></h3>
+<p>Tape sekarang memiliki <strong>2 lane</strong>:</p>
+<table>
+<thead>
+<tr><th>Lane</th><th>Elemen</th><th>Arti</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Lane Atas</strong></td><td>Batang Hijau/Merah + Dots Oranye</td><td>CVD Net Flow + Spoof Detection (seperti sebelumnya)</td></tr>
+<tr><td><strong>Lane Bawah</strong></td><td>Batang Warna DNA</td><td>DNA State per tick — ACCUM (biru), DIST (oranye), SELL (merah), BUY (hijau), NEUTRAL (abu)</td></tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Cara Baca:</strong> Jika lane atas (CVD) merah tapi lane bawah menunjukkan ACCUMULATION (biru) = smart money sedang beli diam-diam saat retail panik. Divergensi antar lane = sinyal kuat.</p>
+</blockquote>
+<hr />
+<h2 id="11-bisikan-deep-ai-omni-brain-v162-upgraded">🤖 11. BISIKAN DEEP AI (OMNI BRAIN) — v17.3 Upgraded</h2>
+<p>Gunakan tombol <strong>"Analisis Deep AI"</strong> di dashboard Omni untuk konfirmasi narasi berbasis full forensic snapshot. Sejak v17.3, AI menerima data tambahan yang signifikan.</p>
+<h3 id="data-yang-disuntikkan-ke-ai-v162">Data yang disuntikkan ke AI (v17.3):</h3>
+<table>
+<thead>
+<tr><th>Kategori</th><th>Data v15.3</th><th>Tambahan v17.3</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Regime</strong></td><td>PARABOLIC EXTREME / HFT-EXHAUSTION / CAPITULATION / NORMAL</td><td>—</td></tr>
+<tr><td><strong>Entry/Exit</strong></td><td>Entry Zone, TP (+ label), Stop Loss</td><td><code>SL Adaptive: Xx (⚡ WIDE / 🎯 TIGHT / NORMAL)</code></td></tr>
+<tr><td><strong>Stronghold</strong></td><td>Primary + Secondary + bounce rate</td><td>—</td></tr>
+<tr><td><strong>SRSI</strong></td><td>Per TF + active signals (VALIDATED ENTRY/STRUCTURAL/EXHAUSTED)</td><td><code>SRSI 4H</code> extreme detection untuk Counter Zone</td></tr>
+<tr><td><strong>Grid</strong></td><td>Tension (actual vs historical max)</td><td>—</td></tr>
+<tr><td><strong>Liquidity</strong></td><td>CVD + Velocity, Taker, Funding, OI 1H</td><td>—</td></tr>
+<tr><td><strong>Liquidity Matrix</strong></td><td>Pattern + spoof %</td><td>—</td></tr>
+<tr><td><strong>Volume</strong></td><td>RVOL 5m + 15m</td><td>—</td></tr>
+<tr><td><strong>AIx</strong></td><td>—</td><td><code>Phase: ACC/DIST</code>, <code>Ratio</code>, <code>VALIDATED ENTRY Gate: BOOST/BLOCK</code></td></tr>
+<tr><td><strong>Counter Zone</strong></td><td>—</td><td><code>Status: AKTIF/Tidak</code>, Entry/TP/SL/R:R, Direction</td></tr>
+</tbody>
+</table>
+
+<h3 id="format-output-v162">Format output AI (v17.3 — 7 Konfluensi):</h3>
+<pre><code>[1] BIAS       — BULLISH / BEARISH / NEUTRAL / EXHAUSTED + 1 kalimat
+[2] KONFLUENSI — 7 bullets:
+    • CVD & Taker
+    • SRSI Alignment (per TF vs mode)
+    • Liquidity Matrix (+ dampak spoof)
+    • Stronghold (proximity + break risk)
+    • Regime (DNA + market state)
+    • AIx Absorption (smart money flow + VALIDATED ENTRY gate impact)    ← NEW v17.3
+    • Counter Zone (4H extreme eval + R:R assessment)        ← NEW v17.3
+[3] VERDICT    — VALIDATED ENTRY / READY / STANDBY / HOLD VALIDATED ENTRY + Confidence %
+    + AIx BLOCK explanation (jika aktif)
+    + Counter Zone R:R evaluation (jika aktif)
+[4] TAKTIS     — Entry / TP / SL (+ note SL Adaptive) / Size / Counter Entry (jika aktif)
+[5] WARNING    — 1 kalimat risiko paling kritis
+</code></pre>
+<blockquote>
+<p><strong>AI tidak mengarang angka</strong> — semua entry/TP/SL yang disebutkan AI = angka aktual dari engine. v17.3 menambahkan awareness terhadap AIx gating dan SL multiplier sehingga AI bisa menjelaskan MENGAPA VALIDATED ENTRY diblokir atau mengapa SL melebar.</p>
+</blockquote>
+
+<h3 id="engine-audit-ai">🔬 Engine Audit AI (Halaman Logs — NEW v17.3)</h3>
+<p>Di halaman <strong>Signal Logs</strong>, tombol Gemini AI memiliki fungsi <strong>berbeda</strong> dari dashboard utama. Bukan analisis market live, melainkan <strong>Uji Kelayakan Engine</strong> dari data historis.</p>
+
+<h4>Perbedaan Fungsi AI:</h4>
+<table>
+<thead>
+<tr><th>Halaman</th><th>Tombol</th><th>Endpoint</th><th>Fungsi</th></tr>
+</thead>
+<tbody>
+<tr><td><code>omni.html</code></td><td>🤖 ANALISIS DEEP AI</td><td><code>/api/gemini</code></td><td>Analisis market <strong>live</strong> — bias, entry/TP/SL, AIx, Counter Zone</td></tr>
+<tr><td><code>omni_logs.html</code></td><td>🔬 UJI KELAYAKAN ENGINE</td><td><code>/api/gemini-audit</code></td><td><strong>Audit engine</strong> dari 200 tick log historis</td></tr>
+</tbody>
+</table>
+
+<h4>Data yang dikirim ke Engine Audit:</h4>
+<ul>
+<li>Statistik sinyal: VALIDATED ENTRY count, mode distribution, exhaustion phase/parabolic extreme ticks</li>
+<li>SRSI Behavior: avg 1H/4H, extreme ticks (Counter Zone triggers)</li>
+<li>AIx Distribution: ACC vs DIST vs Neutral ratio</li>
+<li>SL Adaptive: avg/max multiplier</li>
+<li>Liquidity Matrix: avg B/A ratio, avg spoof%</li>
+<li>VALIDATED ENTRY Sequence Forensics: last 5 tembakan dengan P&L estimate</li>
+<li>Tension stats: avg/max</li>
+</ul>
+
+<h4>Format output audit (wajib):</h4>
+<pre><code>[1] ENGINE HEALTH    — EXCELLENT / GOOD / NEEDS TUNING / CRITICAL
+[2] FILTER AUDIT     — Macro Filter, AIx, DNA, SL, Liquidity Matrix vs Spoof
+[3] VALIDATED ENTRY QUALITY     — Win-rate estimasi, profitability, cut-off timing
+[4] REKOMENDASI      — Tuning parameters (HATI-HATI: cek konteks dulu)
+[5] VERDICT          — LAYAK OPERASI / PERLU TUNING / TIDAK LAYAK + Confidence
+</code></pre>
+
+<blockquote>
+<p><strong>PENTING — Aturan Keselamatan Audit:</strong><br>
+• 0% VALIDATED ENTRY <strong>bukan selalu buruk</strong> — jika SRSI overbought saat mode LONG, engine <strong>benar menahan</strong><br>
+• Jika Spoof% > 50%, B/A Ratio <strong>tidak bisa dipercaya</strong> — bid dominan + high spoof = wall palsu<br>
+• AI wajib membedakan <strong>"engine rusak"</strong> vs <strong>"market belum siap"</strong><br>
+• AI <strong>tidak akan</strong> saran longgarkan filter tanpa cross-reference spoof dan market regime</p>
+</blockquote>
+<hr />
+<h2 id="11-catatan-teknikal-untuk-pemahaman-mendalam">🔬 11. CATATAN TEKNIKAL (UNTUK PEMAHAMAN MENDALAM)</h2>
+<h3 id="mengapa-plafon-di-koin-parabolic extreme-tidak-berguna-untuk-scalp">Mengapa PLAFON di Koin Parabolic Extreme Tidak Berguna untuk Scalp?</h3>
+<p>ESS610 pada 15m (window 650 bars = ~6.7 hari) belum konvergen ke level harga saat ini jika coin baru saja pump dari level sangat rendah. Sehingga <code>stats['max']</code> dari ESS610 ≈ deviation saat pump = proyeksi menghasilkan angka yang sama dengan current price. Tidak ada cara matematika untuk mengatasi ini tanpa data historis pra-pump yang tersimpan.</p>
+<h3 id="kenapa-is_parabolic-hft-exhaustion phase">Kenapa <code>is_parabolic</code> ≠ <code>EXHAUSTION PHASE</code>?</h3>
+<ul>
+<li><code>EXHAUSTION PHASE</code> = sifat <strong>historis</strong> koin, berdasarkan past behavior</li>
+<li><code>PARABOLIC EXTREME</code> = state <strong>saat ini</strong>, berdasarkan current ESS610 deviation on 15m</li>
+<li>Sebuah koin bisa EXHAUSTION tanpa PARABOLIC EXTREME (sudah pernah ekstrem tapi sekarang normal)</li>
+<li>Sebuah koin bisa PARABOLIC EXTREME tanpa EXHAUSTION (pertama kali pump, history flat ada)</li>
+</ul>
+<hr />
+<h2 id="12-batasan-disclaimer-baca-ini-dulu">⚠️ 12. BATASAN &amp; DISCLAIMER (BACA INI DULU)</h2>
+<p>Ini adalah <strong>forensic dashboard</strong>, bukan oracle. Tidak ada sistem yang bisa prediksi market dengan sempurna. Berikut batasan yang perlu lo ketahui sebelum menggunakan:</p>
+<h3 id="batasan-teknikal">Batasan Teknikal</h3>
+<table>
+<thead>
+<tr>
+<th>Batasan</th>
+<th>Penjelasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TP koin parabolic extreme tidak berguna</strong></td>
+<td>Untuk koin yang baru pump ekstrem (RAVE-type), angka PLAFON tidak reliable. Gunakan chart untuk TP.</td>
+</tr>
+<tr>
+<td><strong>Liquidity Matrix bisa false positive</strong></td>
+<td>Tidak bisa bedakan: order besar yang di-fill natural vs order yang ditarik bandar. Gunakan sebagai supporting evidence, bukan satu-satunya sinyal.</td>
+</tr>
+<tr>
+<td><strong>Cold start 50 detik</strong></td>
+<td>CVD Velocity dan Liquidity Matrix History belum reliable di 50 detik pertama setelah ganti koin.</td>
+</tr>
+<tr>
+<td><strong>Win rate belum diukur</strong></td>
+<td>VALIDATED ENTRY!! signal belum di-backtest secara kuantitatif. Gunakan sebagai satu dari beberapa konfirmasi, bukan trigger tunggal.</td>
+</tr>
+<tr>
+<td><strong>Terbaik untuk koin liquid</strong></td>
+<td>BTC, ETH, SOL, PEPE, dll. Semakin exotic dan tipis order book-nya, semakin banyak noise.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cara-menggunakan-yang-benar">Cara Menggunakan yang Benar</h3>
+<p>✅ <strong>DO:</strong>
+- Gunakan VALIDATED ENTRY!! sebagai konfirmasi, bukan trigger tunggal
+- Selalu combine dengan pembacaan chart manual untuk level TP/SL
+- Tunggu CVD Velocity <code>⚡ REVERSING</code> sebelum entry untuk timing terbaik
+- Untuk koin parabolic extreme: andalkan Order Flow, abaikan angka TP dari dashboard
+- Cek Liquidity Matrix <strong>Pattern</strong> (bukan hanya snapshot) untuk context manipulasi</p>
+<p>❌ <strong>DON'T:</strong>
+- Jangan FOMO entry hanya karena ada VALIDATED ENTRY!! tanpa lihat konteks lain
+- Jangan gunakan angka TP dashboard sebagai satu-satunya exit target
+- Jangan percaya Liquidity Matrix 100% jika pattern menunjukkan <code>MIXED</code> atau <code>CALIBRATING</code>
+- Jangan abaikan warning <strong>Pump Risk</strong> / <strong>Dump Risk</strong> dan SRSI overbought/oversold
+- Jangan gunakan untuk koin dengan volume &lt; $10M/hari</p>
+<h3 id="risk-disclosure">Risk Disclosure</h3>
+<blockquote>
+<p>Trading futures/perpetual adalah aktivitas berisiko tinggi. Dashboard ini adalah alat bantu analisis, bukan jaminan profit. Semua keputusan trading sepenuhnya tanggung jawab pengguna. Past performance dari sinyal tidak menjamin hasil yang sama di masa depan.</p>
+</blockquote>
+
+
+<h2 id="14-counter-live-observer">⚡ 14. COUNTER — LIVE OBSERVER (v17.7 — NEW)</h2>
+<p>Panel read-only yang muncul otomatis saat engine mendeteksi setup counter-trend yang valid. <strong>Tidak ada input yang diperlukan</strong> — semua data dihitung oleh backend.</p>
+<h3 id="kapan-panel-muncul">Kapan Panel Muncul?</h3>
+<p>Panel hanya aktif jika <strong>semua kondisi Omni Law §7</strong> terpenuhi secara bersamaan:</p>
+<table>
+<thead>
+<tr><th>Gate</th><th>Kondisi</th><th>Keterangan</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SRSI 4H Extreme</strong></td>
+<td>&lt; 10 (untuk COUNTER LONG) atau &gt; 90 (untuk COUNTER SHORT)</td>
+<td>Market oversold/overbought secara ekstrem di timeframe tinggi</td>
+</tr>
+<tr>
+<td><strong>R:R Minimum</strong></td>
+<td>≥ 1.5x</td>
+<td>Jika reward tidak sepadan dengan risiko, zone invalidated dan panel tidak muncul</td>
+</tr>
+<tr>
+<td><strong>ATR Data Valid</strong></td>
+<td>ATR &gt; 0 dari 15m klines</td>
+<td>Butuh minimal 30 candles untuk swing calculation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="data-yang-ditampilkan">Data yang Ditampilkan</h3>
+<table>
+<thead>
+<tr><th>Field</th><th>Sumber</th><th>Keterangan</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Arah (Badge)</strong></td>
+<td><code>cz.direction</code> dari engine</td>
+<td>COUNTER_LONG = engine SHORT → bounce LONG. COUNTER_SHORT = engine LONG → fade SHORT</td>
+</tr>
+<tr>
+<td><strong>Entry</strong></td>
+<td>Swing Low / Swing High (20 bar terakhir 15m)</td>
+<td>Engine mencari struktur swing otomatis, bukan harga manual</td>
+</tr>
+<tr>
+<td><strong>Target (TP)</strong></td>
+<td><code>min(swing_high, price + ATR×2)</code></td>
+<td>Konservatif — tidak melampaui swing high / low terdekat</td>
+</tr>
+<tr>
+<td><strong>Stop Loss</strong></td>
+<td><code>swing_low - ATR×1.5</code></td>
+<td>ATR-adaptive, sesuai volatilitas saat itu (Omni Law §6)</td>
+</tr>
+<tr>
+<td><strong>Live P&amp;L</strong></td>
+<td>WS price vs engine entry</td>
+<td>Update setiap tick WS (~100ms). Hijau = floating profit, Merah = masih floating loss</td>
+</tr>
+<tr>
+<td><strong>R:R</strong></td>
+<td>Backend pre-computed</td>
+<td>Jika &lt; 1.5x → panel tidak pernah muncul. Yang tampil di sini selalu valid</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cara-baca">Cara Baca</h3>
+<ol>
+<li>Panel muncul → engine mendeteksi potensi counter-bounce yang qualified.</li>
+<li>Badge <span style="color:#ff4466"><strong>SHORT</strong></span> = posisi counter adalah short (engine lagi bullish tapi 4H SRSI &gt;90).</li>
+<li>Badge <span style="color:#00ff88"><strong>LONG</strong></span> = posisi counter adalah long (engine lagi bearish tapi 4H SRSI &lt;10).</li>
+<li>Live P&amp;L menunjukkan seberapa jauh harga sudah bergerak dari entry engine — ini bukan posisi lo, ini referensi objective engine.</li>
+<li>Panel menghilang otomatis saat SRSI 4H tidak lagi ekstrem atau R:R tidak terpenuhi.</li>
+</ol>
+<blockquote>
+<p><strong>Penting — Panel Ini BUKAN Sinyal VALIDATED ENTRY:</strong> Counter Live Observer adalah <strong>observasi pasif</strong>. Engine tidak meng-arm posisi counter ini secara otomatis. Lo yang memutuskan apakah mau entry counter-trend berdasarkan data ini, dikombinasikan dengan Liquidity Matrix, CVD, dan konteks pasar yang lebih luas.</p>
+<p><strong>Saran NO HOPIUM:</strong> SRSI 4H &gt;90 bukan jaminan reversal. Pasar bisa <em>tetap overbought lebih lama dari yang lo kira</em> (lihat: altcoin pump 2024). Gunakan panel ini sebagai alert bahwa potensi counter ada — bukan sebagai lampu hijau untuk blindly short.</p>
+</blockquote>
+<hr />
+<h2 id="14-order-flow-visual-aids-v163-new">📊 14. ORDER FLOW VISUAL AIDS (v16.3 — NEW)</h2>
+<h3 id="cvd-sparkline">CVD Sparkline</h3>
+<p>30-point inline SVG di bawah angka CVD. Menunjukkan trend CVD 30 reading terakhir:
+- <strong>Hijau</strong> = buy flow dominan (CVD positif)
+- <strong>Merah</strong> = sell flow dominan (CVD negatif)</p>
+<h3 id="taker-pulse-bar">Taker Pulse Bar</h3>
+<p>Bar horizontal 6px di bawah Taker value:
+- <strong>Hijau</strong> = Taker &gt; 1.1x (buyer dominant)
+- <strong>Merah</strong> = Taker &lt; 0.9x (seller dominant)
+- <strong>Biru</strong> = Neutral (0.9–1.1x)</p>
+<h3 id="macd-confluence-badge">MACD Confluence Badge</h3>
+<p>Badge di alert row yang menunjukkan confluence MACD across 3 TF (15m, 1h, 4h):
+- <code>MACD 2/3 ▲</code> = 2 dari 3 TF bullish (static badge)
+- <code>⚡ MACD ▲ 1H</code> = fresh cross detected pada 1H (pulsing animation)
+- <code>MACD 0/3 ▼</code> = semua TF bearish</p>
+<blockquote>
+<p><strong>Saran NO HOPIUM:</strong> MACD itu indikator <strong>lagging</strong> (lambat). <em>Fresh cross</em> memang menunjukkan ada momentum bergeser, TAPI kalau MACD silang atas (bullish) sedangkan <strong>CVD Sparkline merah berdarah</strong>, BUANG MACD-NYA KE TONG SAMPAH! Order flow (duit masuk/keluar) SELALU mendahului MACD.</p>
+</blockquote>
+<blockquote>
+<p><strong>Zero extra API calls</strong> — semua data dari WS cache yang sudah ada.</p>
+</blockquote>
+<hr />
+<h2 id="14b-predator-market-hunter-v17-9-2-new">🦖 14b. PREDATOR MARKET HUNTER (v17.9.2 — NEW)</h2>
+<p>Fitur scanner mandiri pada <code>/market</code> yang dirancang khusus untuk mendeteksi koin "tidur" (sleeping gems) yang sedang dalam fase akumulasi atau baru saja menunjukkan percikan volume (spark) sebelum pergerakan parabolik.</p>
+
+<h3 id="predator-logic-v2">Predator Logic V2: Sleep & Spark Detection</h3>
+<table>
+<thead>
+<tr><th>Metode</th><th>Indikator</th><th>Penjelasan</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>💤 Deep Sleep</strong></td><td>EMA 8/21/89 Ribbon Flat</td><td>Mendeteksi saat EMA berhimpit sangat rapat (&lt; 1.5% spread). Menandakan koin sedang konsolidasi panjang tanpa tren jelas (Accumulation).</td></tr>
+<tr><td><strong>🚀 Volume Spark</strong></td><td>RVOL &gt; 3.0x + BB &lt; 20%</td><td>Deteksi anomali volume tiba-tiba saat Bollinger Band masih relatif sempit. Ini adalah tanda "Smart Money" mulai masuk sebelum publik sadar.</td></tr>
+<tr><td><strong>🔥 Waking Up</strong></td><td>RVOL &gt; 2.0x + BB &lt; 15%</td><td>Koin mulai bangun dari fase Squeeze. Konfirmasi awal breakout.</td></tr>
+<tr><td><strong>📏 Price Compression</strong></td><td>Range &lt; 1.0% (20 bar)</td><td>Harga bergerak sangat datar ("Ultra Flat"), menyimpan energi potensial besar untuk ledakan arah baru.</td></tr>
+</tbody>
+</table>
+
+<h3 id="predator-status">Status & Score (Predator Mode)</h3>
+<ul>
+<li><strong>🦖 PREDATOR MODE (Score ≥ 80):</strong> Koin dalam kondisi ideal untuk ledakan. Memenuhi kriteria Squeeze + Deep Sleep + Volume Spark.</li>
+<li><strong>🔮 PRESSURE COOKER (Score ≥ 60):</strong> Tekanan akumulasi sangat tinggi, siap meledak kapan saja.</li>
+<li><strong>⚡ BUILDING UP (Score ≥ 40):</strong> Mulai terlihat tanda-tanda aktivitas volume di atas rata-rata.</li>
+</ul>
+
+<blockquote>
+<p><strong>Filter Volume Adaptif ($50M / $100M+):</strong> Scanner sekarang memungkinkan penyesuaian volume harian minimum secara real-time via UI. Untuk mencari sleeping gems, gunakan threshold lebih rendah. Untuk menghindari noise dan fokus pada blue-chips yang sedang volatile, naikkan threshold ke $100M+ agar meminimalisir beban sistem OpenWrt.</p>
+</blockquote>
+<hr />
+<h2 id="15-arsitektur-data-flow">🏗️ 15. ARSITEKTUR &amp; DATA FLOW</h2>
+<p>Memahami bagaimana data mengalir dari exchange ke dashboard membantu interpretasi sinyal yang lebih baik.</p>
+
+<h3 id="tech-stack">Tech Stack</h3>
+<table>
+<thead>
+<tr><th>Layer</th><th>Teknologi</th><th>Detail</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Runtime</strong></td><td>Python 3.11+</td><td>Flask web server</td></tr>
+<tr><td><strong>Data Feed</strong></td><td>Binance WebSocket</td><td><code>@aggTrade</code> (setiap transaksi) + <code>@depth10</code> (100ms)</td></tr>
+<tr><td><strong>Historis</strong></td><td>Binance REST API</td><td>Klines (candle), EMA, SRSI per TF</td></tr>
+<tr><td><strong>Penyimpanan</strong></td><td>SQLite3</td><td>Forensic logs — keep forever policy</td></tr>
+<tr><td><strong>AI Engine</strong></td><td>Google Gemini API</td><td>On-demand analysis + engine audit</td></tr>
+<tr><td><strong>Frontend</strong></td><td>Vanilla JS + CSS</td><td>750ms polling, glassmorphism dark UI</td></tr>
+<tr><td><strong>Deployment</strong></td><td>PM2 on OpenWrt</td><td>Router-based edge computing</td></tr>
+<tr><td><strong>Alert</strong></td><td>Telegram Bot API</td><td>Push notification on VALIDATED ENTRY signal</td></tr>
+</tbody>
+</table>
+
+<h3 id="data-flow">Data Flow Pipeline</h3>
+<pre><code>Binance WS ──→ aggTrade stream ──→ CVD Buffer (60s window)
+              │                     ├── CVD Velocity (per-minute)
+              │                     ├── Taker Ratio
+              │                     └── AIx Absorption Index ← NEW v17.3
+              │
+              └── depth10 stream ──→ Liquidity Matrix Engine
+                                     ├── BID/ASK ratio
+                                     ├── Spoof Detection (vanish ≥70%)
+                                     └── Pattern Classification
+
+Binance REST ──→ Klines per TF ──→ EMA Ribbon (8,21,55,89,144,233,610)
+                                   ├── SRSI per TF (K/D crossover)
+                                   ├── Grid 1 (Actual Gap %)
+                                   ├── Grid 2 (15D Max Deviation)
+                                   ├── ATR(14)/ATR(50) → SL Multiplier ← NEW v17.3
+                                   ├── Swing Structure → Counter Zone ← NEW v17.3
+                                   └── Stronghold Detection
+
+All Data ──→ Omni Engine ──→ VALIDATED ENTRY Logic (5 confluences + AIx gate)
+                            ├── Psychology Forensic (Sentinel)
+                            ├── Forensic Tape (Dual Lane)
+                            └── Dashboard (750ms refresh)
+
+SQLite ←── Log Worker (every 30s) ←── Snapshot of all data
+           └── Engine Audit AI ←── Gemini reads 200 ticks
+</code></pre>
+
+<h3 id="halaman-tersedia">Halaman yang Tersedia</h3>
+<table>
+<thead>
+<tr><th>Path</th><th>Nama</th><th>Fungsi</th></tr>
+</thead>
+<tbody>
+<tr><td><code>/omni</code></td><td>Omni Dashboard</td><td>Dashboard utama — real-time forensic monitoring</td></tr>
+<tr><td><code>/omni/logs</code></td><td>Signal Logs</td><td>Historical log viewer + auto-analysis + Engine Audit AI</td></tr>
+<tr><td><code>/omni/manual</code></td><td>Manual (halaman ini)</td><td>Dokumentasi lengkap engine v17.9.1</td></tr>
+<tr><td><code>/terminal</code></td><td>Terminal</td><td>Server-side terminal (admin)</td></tr>
+<tr><td><code>/health</code></td><td>Health Check</td><td>Status API endpoint</td></tr>
+</tbody>
+</table>
+
+<h3 id="environment-vars">Environment Variables</h3>
+<table>
+<thead>
+<tr><th>Variable</th><th>Required</th><th>Default</th><th>Deskripsi</th></tr>
+</thead>
+<tbody>
+<tr><td><code>GEMINI_API_KEY</code></td><td>⚠️ Optional</td><td>—</td><td>API key untuk Deep AI analysis</td></tr>
+<tr><td><code>GEMINI_API_KEYS</code></td><td>⚠️ Optional</td><td>—</td><td>Comma-separated keys untuk rotasi</td></tr>
+<tr><td><code>GEMINI_MODEL</code></td><td>❌</td><td><code>gemini-3-flash-preview</code></td><td>Model Gemini yang digunakan</td></tr>
+<tr><td><code>TELEGRAM_BOT_TOKEN</code></td><td>⚠️ Optional</td><td>—</td><td>Token bot Telegram untuk alert</td></tr>
+<tr><td><code>TELEGRAM_CHAT_ID</code></td><td>⚠️ Optional</td><td>—</td><td>Chat ID tujuan notifikasi</td></tr>
+<tr><td><code>PORT</code></td><td>❌</td><td><code>5001</code></td><td>Port web server</td></tr>
+</tbody>
+</table>
+<blockquote>
+<p>Semua environment variable di-load dari <code>config.py</code>. Untuk deployment, gunakan PM2 ecosystem file atau <code>.env</code>.</p>
+</blockquote>
+
+<hr />
+<p><em>"Seorang Sniper tidak bangga karena seberapa sering dia menembak, tapi seberapa tepat dia menunggu target masuk ke dalam kotak Invalidation."</em> 🦅🛡️🫡🔥</p>
+<p><strong>v17.3.0 — Flow Divergence Trap Detector + Backend Verdict Hysteresis + Tug-of-War Dominance (Institutional Edition)</strong><br />
+<em>Updated: 2026-04-22</em></p>
+  <h2 id="institutional-persistence">💎 SECTION 15: INSTITUTIONAL PERSISTENCE & FRVP (v19.5 — NEW)</h2>
+
+
+<p>v19.5 memperkenalkan <b>Persistent Fixed Range Volume Profile (FRVP)</b>, sebuah sistem penyimpanan distribusi volume granular yang memungkinkan identifikasi level <i>Value Area</i> secara historis tanpa membebani memori router.</p>
+
+<div class="scenario-grid">
+  <div class="scenario-card sc-counter">
+    <h5>Fixed Range Volume Profile (FRVP)</h5>
+    <div class="sc-check">Histogram volume yang menempel di sisi kanan (Right-Rail) dashboard. Menunjukkan distribusi volume akumulatif selama rentang waktu tertentu (1H, 4H, 24H).</div>
+    <div class="sc-action">Cyan Profile: Inside Value Area | Amber Node: POC</div>
+  </div>
+  <div class="scenario-card sc-fire">
+    <h5>Institutional Trap Detector</h5>
+    <div class="sc-check">Mendeteksi jebakan institusional melalui <b>Price-POC Divergence</b>. Jika harga bergerak jauh meninggalkan POC yang stagnan, sistem akan memicu alert <code>INSTITUTIONAL_TRAP</code>.</div>
+    <div class="sc-action">Red Pulse: Potential Trap Reversal</div>
+  </div>
+</div>
+
+<h4>Mekanika Value Area (VAH / VAL / POC)</h4>
+<ul>
+  <li><strong>POC (Point of Control):</strong> Level harga dengan volume transaksi tertinggi. Ini adalah "Fair Value" atau magnet bagi harga.</li>
+  <li><strong>VAH/VAL (70% Value Area):</strong> Area di mana 70% volume transaksi terjadi. Di luar area ini (Unfair Value), harga cenderung bergerak cepat (rejection).</li>
+  <li><strong>Persistence Engine:</strong> Data volume disimpan secara granular setiap 10 detik ke database <code>frvp_history.db</code>, memungkinkan rekonstruksi profil volume bahkan setelah router restart.</li>
+</ul>
+
+<h4>Strategi Scalping dengan FRVP</h4>
+<ol>
+  <li><strong>Value Area Rejection:</strong> Jika harga berada di atas VAH namun CVD mulai negatif (Divergence), bersiap untuk SHORT kembali ke POC.</li>
+  <li><strong>POC Stagnancy Trap:</strong> Jika harga naik tinggi tapi POC tidak ikut naik (stagnan), berhati-hatilah — ini seringkali merupakan <i>Stop Hunt</i> institusional sebelum harga dibanting kembali ke POC.</li>
+  <li><strong>The Anchor:</strong> Gunakan tombol 1H/4H/24H untuk melihat apakah narasi micro-scalp Anda sinkron dengan distribusi volume macro.</li>
+</ol>
+
+<hr />
+<p><em>(End of Manual v19.6.0)</em></p>
+<hr />
+
+<h2 id="dynamic-whale-thresholds">🐳 16. Dynamic Whale Thresholding (v19.6)</h2>
+<p>Sejak v19.6, sistem Whale Detection tidak lagi menggunakan angka statis $50,000 untuk semua koin. Ini dilakukan untuk mencegah "flickering" (nyala-mati terus-menerus) pada koin berlikuiditas tinggi seperti BTC.</p>
+<table class="decision-tbl">
+<thead>
+<tr><th>Asset Category</th><th>Whale Threshold</th><th>Alasan</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>BTC (King)</strong></td>
+  <td>$500,000</td>
+  <td>Volume BTC sangat besar, transaksi di bawah $500k dianggap aktivitas normal (noise).</td>
+</tr>
+<tr>
+  <td><strong>ETH (Queen)</strong></td>
+  <td>$250,000</td>
+  <td>Likuiditas menengah-tinggi, butuh filter lebih kuat dari Alts.</td>
+</tr>
+<tr>
+  <td><strong>Major Alts (SOL, BNB)</strong></td>
+  <td>$100,000</td>
+  <td>Koin dengan market cap besar yang sering mengalami manipulasi HFT.</td>
+</tr>
+<tr>
+  <td><strong>Standard Alts</strong></td>
+  <td>$50,000</td>
+  <td>Tetap sensitif untuk mendeteksi pergerakan smart money di koin kecil.</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="omni-ai-brain">🧠 18. OMNI AI BRAIN (Gemini Integration)</h2>
+<p>v19.0 memperkenalkan integrasi <strong>Google Gemini AI</strong> langsung ke dalam dashboard. Ini bukan chatbot biasa, melainkan <em>Forensic Auditor</em> yang membaca 200 tick data terakhir untuk memberikan verdict objektif.</p>
+<ul>
+  <li><strong>Deep Scan:</strong> Menganalisis korelasi antara CVD, Open Interest, dan Price Action yang mungkin terlewat oleh mata manusia.</li>
+  <li><strong>Sentiment Audit:</strong> Memberikan perspektif "No-Hopium" terhadap setup yang sedang lo pantau.</li>
+  <li><strong>Pattern Recognition:</strong> Mendeteksi anomali volume yang seringkali merupakan tanda awal pergerakan institusional masif.</li>
+</ul>
+
+<hr />
+
+<h2 id="pre-move-hunter">📊 19. PRE-MOVE HUNTER (Market Intelligence)</h2>
+<p>Terletak di halaman <code>/market</code>, ini adalah mesin pemindai (scanner) 24/7 yang memantau ratusan koin untuk mencari setup probabilitas tinggi sebelum ledakan harga terjadi.</p>
+<ul>
+  <li><strong>Mode SHIT (101-1000):</strong> Khusus untuk mencari koin-koin berkapitalisasi rendah yang sedang mengalami akumulasi volume (Gems Hunter).</li>
+  <li><strong>Mode NORMAL (Top 50):</strong> Fokus pada aset-aset blue-chip untuk trading yang lebih stabil dan likuid.</li>
+  <li><strong>Cooker Status:</strong> Koin yang masuk kategori <code>COOKER</code> berarti volatilitas dan volumenya sedang di titik didih—siap untuk meledak (Pump/Dump).</li>
+</ul>
+
+<hr />
+
+<h2 id="awacs-radar">🔎 20. AWACS FORENSIC RADAR</h2>
+<p>Halaman <code>/awacs</code> adalah instrumen khusus untuk memantau <strong>Liquidity Map</strong> dan <strong>Orderflow Heatmap</strong> secara makro di seluruh market.</p>
+<ul>
+  <li><strong>Liquidation Bubbles:</strong> Visualisasi area di mana banyak posisi trader retail akan terlikuidasi—ini adalah "bahan bakar" untuk pergerakan harga masif.</li>
+  <li><strong>Multi-TF Heatmap:</strong> Melihat di mana "Limit Walls" besar berada dalam rentang 1h hingga 1d.</li>
+</ul>
+
+<hr />
+
+<h2 id="mtf-bias-matrix">⚡ 21. MULTI-TIMEFRAME BIAS MATRIX (v20.4 — MAJOR)</h2>
+<p>v20.4 memperkenalkan <strong>Multi-Timeframe Bias Matrix</strong>, visualisasi makro-struktural yang menyatukan kalkulasi trend Ehlers-Smoothed EMA di 7 timeframe penting (<code>1m</code>, <code>3m</code>, <code>5m</code>, <code>15m</code>, <code>1h</code>, <code>4h</code>, <code>1d</code>) secara real-time tanpa overhead CPU tambahan.</p>
+
+<div style="text-align: center; margin: 32px 0;">
+  <img src="/static/mtf_bias_matrix_ribbon.png" alt="Multi-Timeframe Bias Matrix Ribbons" style="width: 100%; max-width: 800px; border-radius: 12px; border: 1px solid var(--border);">
+  <p style="font-size: 12px; color: var(--muted); margin-top: 8px;">Ilustrasi: Hubungan konvergensi/divergensi EMA 21 dan EMA 55 di berbagai timeframe struktural.</p>
+</div>
+
+<h3>Dua Pilar Utama Analisis Tren</h3>
+<ul>
+  <li><strong>Auto Bias (EMA 8/21)</strong>: Menggunakan perhitungan dynamic ribbon 8 dan 21. Jika selisih gap melebihi batas toleransi hysteresis (+/- 0.1%), arah tren (UPTREND/DOWNTREND) terkunci. Jika di dalam area abu-abu, visualisasi menggunakan hubungan harga murni terhadap mid-ribbon sebagai timing trigger sensitif.</li>
+  <li><strong>Structural Bias (EMA 21/55)</strong>: Parameter institusional standar untuk mendeteksi arah struktural makro. Sangat vital untuk membedakan antara pullback minor di tren naik vs pembalikan arah (reversal) tren utama.</li>
+</ul>
+
+<h3>Ehlers Curvature & Market State</h3>
+<p>Curvature mendeteksi percepatan pembengkokan rata-rata pergerakan eksponensial di seluruh timeframe secara simultan. Jika semua timeframe berhimpitan dan melengkung tajam ke atas, status <code>CONVERGED EXPANSION</code> terpicu—menandakan fase ledakan tren instan.</p>
+
+<hr />
+
+<h2 id="flexible-layout-manager">🎨 22. Flexible Layout Manager (Drag & Drop)</h2>
+<p>Dashboard v19.6 memperkenalkan sistem <strong>Sortable Grid</strong> yang memungkinkan lo menyusun ulang posisi setiap kartu (card) sesuai preferensi trading lo.</p>
+<ul>
+  <li><strong>Cara Memindah:</strong> Klik dan tahan (drag) pada judul kartu (misal: "FORENSIC PULSE" atau "WHALE SENTIMENT"), lalu geser ke posisi baru.</li>
+  <li><strong>Persistence:</strong> Posisi kartu yang lo ubah akan otomatis tersimpan di <code>localStorage</code> browser lo. Saat lo refresh, tata letak akan tetap sama.</li>
+  <li><strong>Show/Hide:</strong> Gunakan menu <strong>Style & Layout</strong> di bagian atas dashboard untuk menyembunyikan atau menampilkan kartu tertentu guna menghemat space layar.</li>
+</ul>
+
+
+<h2 id="dashboard-modules-v213">🧩 DASHBOARD MODULES & OBSERVER CARDS (v21.3)</h2>
+<p>Berbagai panel modular tambahan untuk situational awareness tingkat tinggi:</p>
+<table class="decision-tbl">
+<thead>
+<tr><th>Modul</th><th>Fungsi Utama</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>📜 Event Audit Log</strong></td><td>Mencatat setiap transisi state (misal: "REGIME: Flipped to BULL") dan deteksi manipulasi secara real-time. Bisa di-export ke CSV untuk backtesting.</td></tr>
+<tr><td><strong>🕵️ Shadow Tracker</strong></td><td>Paper-trading tracker. Masukkan Entry, Leverage, Margin, dan pantau PNL serta Drawdown secara real-time tanpa resiko likuidasi riil.</td></tr>
+<tr><td><strong>🌐 Deviation Grids</strong></td><td>Jaring deviasi ATR/EMA untuk melihat seberapa jauh harga telah ditarik dari titik ekuilibrium rata-rata.</td></tr>
+<tr><td><strong>⚙️ Engine Observer</strong></td><td>Menampilkan <em>Setup Confidence</em> berdasarkan DNA koin. Memberikan saran Risk Sizing (FULL SIZE, REDUCE SIZE, DO NOT TRADE).</td></tr>
+<tr><td><strong>🎯 Tactical Targets</strong></td><td>Otomatis menghitung Take Profit dan Stop Loss ideal berbasis ATR. Membalik ROE agar selalu positif untuk TP dan negatif untuk SL.</td></tr>
+<tr><td><strong>🌍 Macro Sentiment</strong></td><td>Menampilkan metrik global yang mempengaruhi likuiditas (seperti BTC Correlation dan USDT Dominance).</td></tr>
+</tbody>
+</table>
+
+</article>
+</div>
+
+<footer class="site-footer">
+  Omni Sniper Manual v21.1.3 &nbsp;·&nbsp; Predator Documentation &nbsp;·&nbsp; © 2026
+</footer>
+
+<script>
+  // Auto-build TOC from headings
+  const toc = document.getElementById('auto-toc');
+  const headings = document.querySelectorAll('#main-content h2, #main-content h3');
+  const ul = document.createElement('ul');
+  ul.className = 'toc';
+  headings.forEach((h, i) => {
+    const id = 'section-' + i;
+    h.id = id;
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#' + id;
+    a.textContent = h.textContent.replace(/^[^a-zA-Z0-9\u00C0-\u024F\u0100-\u017E]+/, '');
+    if (h.tagName === 'H3') li.style.paddingLeft = '10px';
+    li.appendChild(a);
+    ul.appendChild(li);
+  });
+  toc.appendChild(ul);
+</script>
+</body>
+</html>

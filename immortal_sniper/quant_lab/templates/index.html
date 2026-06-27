@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quant Lab | Tri-Factor Harvester</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- TradingView Lightweight Charts -->
+    <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+    <style>
+        body {
+            background-color: #0f172a;
+            /* slate-900 */
+            color: #f8fafc;
+            /* slate-50 */
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            /* slate-800 */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .console-log {
+            font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+
+        /* Custom Scrollbar for console */
+        .console-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .console-container::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .console-container::-webkit-scrollbar-thumb {
+            background: rgba(71, 85, 105, 0.8);
+            border-radius: 4px;
+        }
+
+        .console-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 1);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col p-4 md:p-8">
+
+    <header class="mb-8 flex justify-between items-start">
+        <div>
+            <h1 class="text-3xl font-bold flex items-center gap-3">
+                <i data-lucide="database" class="w-8 h-8 text-emerald-400"></i>
+                QUANT LAB
+                <span
+                    class="text-sm font-normal px-2 py-1 bg-emerald-500/20 text-emerald-400 rounded border border-emerald-500/30">HARVESTER
+                    V1.0</span>
+            </h1>
+            <p class="text-slate-400 mt-2">Tri-Factor Deep Profiling Engine (Option B Focus)</p>
+        </div>
+        <a href="/cross_coin" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2 px-4 rounded-lg flex items-center gap-2 transition-colors border border-indigo-500/50 shadow-[0_0_15px_rgba(79,70,229,0.3)]">
+            <i data-lucide="radar" class="w-4 h-4"></i>
+            CROSS-COIN RADAR
+        </a>
+    </header>
+
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Controls Panel -->
+        <div class="glass-panel rounded-xl p-6 lg:col-span-1 h-fit flex flex-col gap-6">
+
+            <div>
+                <label class="block text-sm font-semibold text-slate-300 mb-2">Target Symbols</label>
+                <textarea id="symbol-input" rows="3"
+                    class="w-full bg-slate-900/80 border border-slate-700 rounded-lg p-3 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors resize-none"
+                    placeholder="E.g., 1000PEPEUSDT, DOGEUSDT, SHIBUSDT"></textarea>
+                <p class="text-xs text-slate-500 mt-1">Comma-separated ticker list.</p>
+            </div>
+
+
+
+            <div class="flex flex-col gap-1 mt-2 mb-2">
+                <div class="flex items-center gap-2">
+                    <input type="checkbox" id="force-update-cb"
+                        class="rounded border-slate-600 text-rose-500 focus:ring-rose-500/20 bg-slate-800 cursor-pointer w-4 h-4">
+                    <label for="force-update-cb"
+                        class="text-sm text-rose-400 font-semibold cursor-pointer select-none">Force Update (Overwrite
+                        existing files)</label>
+                </div>
+                <p class="text-xs text-slate-500 pl-6">* Jika tidak dicentang, sistem otomatis menjalankan
+                    <b>Incremental Update</b>.</p>
+            </div>
+
+            <div class="flex gap-2 mt-4">
+                <button id="btn-harvest" onclick="startHarvest()"
+                    class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-3 text-sm rounded-lg flex justify-center items-center gap-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_15px_rgba(16,185,129,0.3)] whitespace-nowrap overflow-hidden">
+                    <i data-lucide="download-cloud" class="w-4 h-4 shrink-0"></i>
+                    <span>START HARVEST</span>
+                </button>
+                <button id="btn-update-existing" onclick="updateExistingHarvest()"
+                    class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-3 text-sm rounded-lg flex justify-center items-center gap-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_15px_rgba(37,99,235,0.3)] whitespace-nowrap overflow-hidden">
+                    <i data-lucide="refresh-cw" class="w-4 h-4 shrink-0"></i>
+                    <span>UPDATE EXISTING</span>
+                </button>
+                <button id="btn-cancel" onclick="cancelHarvest()" disabled
+                    class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-bold py-2 px-3 text-sm rounded-lg justify-center items-center gap-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hidden whitespace-nowrap overflow-hidden">
+                    <i data-lucide="x-octagon" class="w-4 h-4 shrink-0"></i>
+                    <span>CANCEL</span>
+                </button>
+            </div>
+
+            <!-- Status Mini Panel -->
+            <div id="status-card"
+                class="hidden flex-col gap-2 p-4 bg-slate-900/60 rounded-lg border border-slate-700 mt-2">
+                <div class="mt-4 flex flex-col gap-3">
+                    <div>
+                        <div
+                            class="flex justify-between items-center text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">
+                            <span>Current File (<span id="st-task" class="text-emerald-400">Waiting...</span>)</span>
+                            <span id="st-candles" class="text-amber-400">0 candles</span>
+                        </div>
+                        <div
+                            class="w-full bg-slate-900/50 rounded-full h-1.5 border border-slate-700/50 overflow-hidden">
+                            <div id="st-progress-current"
+                                class="bg-gradient-to-r from-emerald-500 to-cyan-400 h-1.5 rounded-full w-0 transition-all duration-300 ease-out">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div
+                            class="flex justify-between items-center text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">
+                            <span>Overall Pipeline</span>
+                            <span id="st-overall-text" class="text-amber-400 text-sm">0 / 0</span>
+                        </div>
+                        <div
+                            class="w-full bg-slate-900/50 rounded-full h-2 border border-slate-700/50 overflow-hidden relative">
+                            <div id="st-progress-overall"
+                                class="bg-gradient-to-r from-fuchsia-500 to-purple-400 h-2 rounded-full w-0 transition-all duration-300 ease-out shadow-[0_0_10px_rgba(217,70,239,0.5)]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Terminal Panel -->
+        <div class="glass-panel rounded-xl flex flex-col lg:col-span-2 overflow-hidden border border-slate-700">
+            <div class="bg-slate-800/80 px-4 py-3 border-b border-slate-700 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="terminal" class="w-4 h-4 text-slate-400"></i>
+                    <span class="text-sm font-semibold text-slate-300">Live Telemetry</span>
+                </div>
+                <div class="flex gap-2">
+                    <div class="w-3 h-3 rounded-full bg-rose-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                </div>
+            </div>
+            <div id="console-output"
+                class="console-container bg-[#09090b] p-4 overflow-y-auto h-[400px] max-h-[400px] text-slate-300 flex flex-col gap-1 font-mono text-sm border-t border-slate-700/50">
+                <div class="text-slate-500">// Quant Lab Engine Initialized...</div>
+                <div class="text-slate-500">// Ready to start historical extraction.</div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- DuckDB Analyzer Section -->
+    <div class="mt-8 mb-4 flex justify-between items-end border-t border-slate-800 pt-8">
+        <div>
+            <h2 class="text-2xl font-bold text-slate-200 flex items-center gap-2">
+                <i data-lucide="bar-chart-2" class="text-amber-400"></i>
+                DuckDB Analyzer
+            </h2>
+            <p class="text-slate-400 text-sm">On-disk Parquet SQL Aggregation</p>
+            <div class="mt-3">
+                <label class="text-xs text-slate-500 font-semibold mb-1 block">Cross-Check Symbols (Blank = All Data
+                    Lake)</label>
+                <input type="text" id="analyze-symbols" placeholder="E.g., BTCUSDT, DOGEUSDT"
+                    class="w-64 bg-slate-900 border border-slate-700 rounded px-3 py-1.5 text-sm text-slate-300 focus:outline-none focus:border-amber-500">
+            </div>
+        </div>
+        <button id="btn-analyze" onclick="runAnalyzer()"
+            class="bg-amber-600 hover:bg-amber-500 text-white font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition-colors">
+            <i data-lucide="play" class="w-4 h-4"></i> RUN ANALYSIS
+        </button>
+    </div>
+
+    <div class="glass-panel rounded-xl overflow-hidden border border-slate-700 mb-8">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm text-slate-300">
+                <thead class="bg-slate-800/80 text-xs uppercase text-slate-400 border-b border-slate-700">
+                    <tr>
+                        <th class="px-6 py-4 font-semibold">Symbol</th>
+                        <th class="px-6 py-4 font-semibold">Rank</th>
+                        <th class="px-6 py-4 font-semibold">Total Candles</th>
+                        <th class="px-6 py-4 font-semibold">Avg Vol Z-Score</th>
+                        <th class="px-6 py-4 font-semibold">Avg CVD Velocity</th>
+                        <th class="px-6 py-4 font-semibold text-purple-400">Orderflow (Density)</th>
+                        <th class="px-6 py-4 font-semibold text-purple-400">Wick Absorption</th>
+                        <th class="px-6 py-4 font-semibold text-purple-400">Latest SRSI K(13)</th>
+                        <th class="px-6 py-4 font-semibold text-pink-400">Dist EMA55</th>
+                        <th class="px-6 py-4 font-semibold text-emerald-400">Avg ATR(14)</th>
+                        <th class="px-6 py-4 font-semibold text-emerald-400">Opt. SL (ATR)</th>
+                        <th class="px-6 py-4 font-semibold text-emerald-400">Opt. TP (ATR)</th>
+                        <th class="px-6 py-4 font-semibold text-rose-400">Win Rate</th>
+                        <th class="px-6 py-4 font-semibold text-amber-500">Max R:R</th>
+                        <th class="px-6 py-4 font-semibold text-right text-yellow-500">Asset Class</th>
+                    </tr>
+                </thead>
+                <tbody id="analyzer-tbody" class="divide-y divide-slate-700/50">
+                    <tr>
+                        <td colspan="7" class="px-6 py-8 text-center text-slate-500 italic">
+                            No data analyzed yet. Click "Run Analysis" after harvesting is complete.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SMC Replay Visualizer Section -->
+    <div class="mt-8 mb-4 flex justify-between items-end border-t border-slate-800 pt-8">
+        <div>
+            <h2 class="text-2xl font-bold text-slate-200 flex items-center gap-2">
+                <i data-lucide="play-circle" class="text-cyan-400"></i>
+                Replay Simulator & SMC Visualizer
+            </h2>
+            <p class="text-slate-400 text-sm">Play forward with multi-EMA and StochRSI</p>
+        </div>
+    </div>
+
+    <div class="glass-panel rounded-xl p-6 border border-slate-700 mb-8 flex flex-col gap-4">
+        <div class="flex flex-wrap gap-4 items-end">
+            <div>
+                <label class="text-xs text-slate-500 font-semibold mb-1 block">Symbol</label>
+                <input type="text" id="vis-symbol" placeholder="BTCUSDT" value="BTCUSDT"
+                    class="w-32 bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm text-slate-300 focus:outline-none focus:border-cyan-500">
+            </div>
+            <div>
+                <label class="text-xs text-slate-500 font-semibold mb-1 block">Start Index</label>
+                <input type="number" id="vis-offset" value="0"
+                    class="w-24 bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm text-slate-300 focus:outline-none focus:border-cyan-500">
+            </div>
+            <div>
+                <label class="text-xs text-slate-500 font-semibold mb-1 block">Timeframe</label>
+                <select id="vis-tf"
+                    class="bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm text-slate-300 focus:outline-none focus:border-cyan-500 h-10">
+                    <option value="1m">1m</option>
+                    <option value="3m">3m</option>
+                    <option value="5m">5m</option>
+                    <option value="15m">15m</option>
+                </select>
+            </div>
+            <button id="btn-vis-load" onclick="loadData()"
+                class="bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition-colors h-10">
+                <i data-lucide="download" class="w-4 h-4"></i> LOAD
+            </button>
+            <div class="h-10 w-px bg-slate-700 mx-2"></div>
+            <button id="btn-vis-play" onclick="togglePlay()"
+                class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition-colors h-10 disabled:opacity-50">
+                <i data-lucide="play" id="icon-play" class="w-4 h-4"></i> <span id="text-play">PLAY</span>
+            </button>
+            <div>
+                <label class="text-xs text-slate-500 font-semibold mb-1 block">Speed</label>
+                <select id="vis-speed" onchange="updateSpeed()"
+                    class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-slate-300 focus:outline-none focus:border-cyan-500 h-10">
+                    <option value="1000">1x (1s)</option>
+                    <option value="500">2x (500ms)</option>
+                    <option value="200" selected>5x (200ms)</option>
+                    <option value="100">10x (100ms)</option>
+                    <option value="50">20x (50ms)</option>
+                </select>
+            </div>
+            <button id="btn-vis-step" onclick="stepForward()"
+                class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition-colors h-10 disabled:opacity-50">
+                <i data-lucide="step-forward" class="w-4 h-4"></i> NEXT
+            </button>
+        </div>
+
+        <div class="flex flex-wrap gap-3 items-center bg-slate-900/50 p-3 rounded-lg border border-slate-700/50">
+            <span class="text-xs font-bold text-slate-400 mr-2">FIB EMAs:</span>
+            <div id="ema-toggles" class="flex flex-wrap gap-4">
+                <label class="flex items-center gap-1 text-sm cursor-pointer text-slate-300"><input type="checkbox"
+                        value="8" onchange="toggleEma(this)" class="accent-cyan-500"> 8</label>
+                <label class="flex items-center gap-1 text-sm cursor-pointer text-slate-300"><input type="checkbox"
+                        value="13" onchange="toggleEma(this)" class="accent-cyan-500"> 13</label>
+                <label class="flex items-center gap-1 text-sm cursor-pointer text-slate-300"><input type="checkbox"
+                        value="21" onchange="toggleEma(this)" class="accent-cyan-500"> 21</label>
+                <label class="flex items-center gap-1 text-sm cursor-pointer text-slate-300"><input type="checkbox"
+                        value="34" onchange="toggleEma(this)" class="accent-cyan-500"> 34</label>
+                <label class="flex items-center gap-1 text-sm cursor-pointer text-slate-300"><input type="checkbox"
+                        value="55" onchange="toggleEma(this)" checked class="accent-cyan-500"> 55</label>
+                <label class="flex items-center gap-1 text-sm cursor-pointer text-slate-300"><input type="checkbox"
+                        value="89" onchange="toggleEma(this)" class="accent-cyan-500"> 89</label>
+                <label class="flex items-center gap-1 text-sm cursor-pointer text-slate-300"><input type="checkbox"
+                        value="144" onchange="toggleEma(this)" class="accent-cyan-500"> 144</label>
+                <label class="flex items-center gap-1 text-sm cursor-pointer text-slate-300"><input type="checkbox"
+                        value="233" onchange="toggleEma(this)" class="accent-cyan-500"> 233</label>
+                <label class="flex items-center gap-1 text-sm cursor-pointer text-slate-300"><input type="checkbox"
+                        value="377" onchange="toggleEma(this)" class="accent-cyan-500"> 377</label>
+                <label class="flex items-center gap-1 text-sm cursor-pointer text-slate-300"><input type="checkbox"
+                        value="610" onchange="toggleEma(this)" class="accent-cyan-500"> 610</label>
+            </div>
+        </div>
+
+        <div id="chart-container"
+            class="w-full h-[500px] bg-[#131722] rounded overflow-hidden border border-slate-700 relative">
+        </div>
+        <div id="srsi-container"
+            class="w-full h-[150px] bg-[#131722] rounded overflow-hidden border border-slate-700 relative mt-2">
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+
+
+        // Auto-detect if running
+        window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const res = await fetch('/api/status');
+                const data = await res.json();
+                if (data.is_running) {
+                    const btn = document.getElementById('btn-harvest');
+                    btn.disabled = true;
+                    btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 shrink-0 animate-spin"></i> <span>HARVESTING...</span>';
+                    
+                    const btnUpdate = document.getElementById('btn-update-existing');
+                    if (btnUpdate) {
+                        btnUpdate.disabled = true;
+                        btnUpdate.style.display = 'none';
+                    }
+                    
+                    const btnCancel = document.getElementById('btn-cancel');
+                    btnCancel.disabled = false;
+                    btnCancel.style.display = 'flex';
+                    
+                    lucide.createIcons();
+                    document.getElementById('status-card').style.display = 'flex';
+                    startPolling();
+                }
+            } catch (e) { }
+        });
+
+        let pollInterval = null;
+
+        async function startHarvest() {
+            const symInput = document.getElementById('symbol-input').value;
+            const selectedTfs = ['1m']; // Hardcoded to Atomic Data (1m)
+
+            const forceUpdate = document.getElementById('force-update-cb').checked;
+
+            if (!symInput.trim()) {
+                alert("Please enter symbols.");
+                return;
+            }
+
+            const btn = document.getElementById('btn-harvest');
+            btn.disabled = true;
+            btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 shrink-0 animate-spin"></i> <span>INITIALIZING...</span>';
+            
+            const btnUpdate = document.getElementById('btn-update-existing');
+            if (btnUpdate) {
+                btnUpdate.disabled = true;
+                btnUpdate.style.display = 'none';
+            }
+            
+            const btnCancel = document.getElementById('btn-cancel');
+            btnCancel.disabled = false;
+            btnCancel.style.display = 'flex';
+            
+            lucide.createIcons();
+
+            try {
+                const res = await fetch('/api/harvest', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        symbols: symInput,
+                        timeframes: selectedTfs,
+                        force_update: forceUpdate
+                    })
+                });
+
+                const data = await res.json();
+                if (res.ok) {
+                    document.getElementById('status-card').style.display = 'flex';
+                    startPolling();
+                } else {
+                    alert("Error: " + data.message);
+                    resetButton();
+                }
+            } catch (e) {
+                alert("Connection failed.");
+                resetButton();
+            }
+        }
+
+        function resetButton() {
+            const btn = document.getElementById('btn-harvest');
+            btn.disabled = false;
+            btn.innerHTML = '<i data-lucide="download-cloud" class="w-4 h-4 shrink-0"></i> <span>START HARVEST</span>';
+            
+            const btnUpdate = document.getElementById('btn-update-existing');
+            if (btnUpdate) {
+                btnUpdate.disabled = false;
+                btnUpdate.style.display = 'flex';
+            }
+            
+            const btnCancel = document.getElementById('btn-cancel');
+            btnCancel.disabled = true;
+            btnCancel.style.display = 'none';
+            btnCancel.innerHTML = '<i data-lucide="x-octagon" class="w-4 h-4 shrink-0"></i> <span>CANCEL</span>';
+            
+            lucide.createIcons();
+        }
+
+        async function updateExistingHarvest() {
+            try {
+                const res = await fetch('/api/get_existing_symbols');
+                const data = await res.json();
+                if (data.status === 'ok' && data.symbols && data.symbols.length > 0) {
+                    document.getElementById('symbol-input').value = data.symbols.join(', ');
+                    document.getElementById('force-update-cb').checked = false; // ensure incremental update
+                    startHarvest();
+                } else {
+                    alert("No existing data lake symbols found to update.");
+                }
+            } catch (e) {
+                alert("Failed to fetch existing symbols.");
+                console.error(e);
+            }
+        }
+
+        async function cancelHarvest() {
+            const btnCancel = document.getElementById('btn-cancel');
+            btnCancel.disabled = true;
+            btnCancel.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 shrink-0 animate-spin"></i> <span>STOPPING...</span>';
+            lucide.createIcons();
+            
+            try {
+                await fetch('/api/cancel_harvest', { method: 'POST' });
+            } catch (e) {
+                console.error("Cancel failed", e);
+            }
+        }
+
+        function startPolling() {
+            if (pollInterval) clearInterval(pollInterval);
+            pollInterval = setInterval(fetchStatus, 1000);
+            fetchStatus();
+        }
+
+        let lastLogsCount = 0;
+
+        async function fetchStatus() {
+            try {
+                const res = await fetch('/api/status');
+                const data = await res.json();
+
+                // Update Progress UI
+                if (data.is_running || data.total_symbols > 0) {
+                    document.getElementById('st-task').textContent = `${data.current_symbol} [${data.current_tf}]`;
+                    document.getElementById('st-candles').textContent = `${data.candles_fetched.toLocaleString()} candles`;
+                    document.getElementById('st-overall-text').textContent = `${data.completed_symbols} / ${data.total_symbols} FILES`;
+
+                    const fraction = data.current_fraction || 0;
+                    document.getElementById('st-progress-current').style.width = `${fraction * 100}%`;
+
+                    const overall_pct = data.total_symbols > 0 ? (data.completed_symbols / data.total_symbols) * 100 : 0;
+                    document.getElementById('st-progress-overall').style.width = `${overall_pct}%`;
+                }
+
+                // Update Console
+                const consoleDiv = document.getElementById('console-output');
+                if (data.logs.length !== lastLogsCount || data.is_running) {
+                    consoleDiv.innerHTML = ''; // clear and redraw is fine for 50 lines max
+                    data.logs.forEach(log => {
+                        const line = document.createElement('div');
+                        line.className = "console-log leading-relaxed";
+                        // Color coding
+                        if (log.includes("❌")) line.classList.add("text-rose-400");
+                        else if (log.includes("⚠️")) line.classList.add("text-amber-400");
+                        else if (log.includes("✅")) line.classList.add("text-emerald-400");
+                        else if (log.includes("💾")) line.classList.add("text-cyan-400");
+                        else line.classList.add("text-slate-300");
+
+                        line.textContent = log;
+                        consoleDiv.appendChild(line);
+                    });
+                    consoleDiv.scrollTop = consoleDiv.scrollHeight;
+                    lastLogsCount = data.logs.length;
+                }
+
+                if (!data.is_running && data.total_symbols > 0) {
+                    clearInterval(pollInterval);
+                    resetButton();
+                    document.getElementById('st-progress-overall').style.width = `100%`;
+                    document.getElementById('st-task').textContent = `COMPLETE`;
+                }
+
+            } catch (e) {
+                console.error("Polling error", e);
+            }
+        }
+
+        async function runAnalyzer() {
+            const btn = document.getElementById('btn-analyze');
+            const tbody = document.getElementById('analyzer-tbody');
+            const syms = document.getElementById('analyze-symbols').value;
+
+            btn.disabled = true;
+            btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> QUERYING...';
+            lucide.createIcons();
+
+            tbody.innerHTML = '<tr><td colspan="7" class="px-6 py-8 text-center text-amber-500 animate-pulse">Running DuckDB SQL Aggregation on Parquet Lake...</td></tr>';
+
+            try {
+                const res = await fetch(`/api/analyze?symbols=${encodeURIComponent(syms)}`);
+                const data = await res.json();
+
+                if (res.ok) {
+                    tbody.innerHTML = '';
+                    data.data.forEach(row => {
+                        const tr = document.createElement('tr');
+                        tr.className = 'hover:bg-slate-800/50 transition-colors';
+
+                        let assetClassColor = 'text-blue-400';
+                        if (row.asset_class.includes('SHITCOIN')) assetClassColor = 'text-rose-500';
+                        else if (row.asset_class.includes('MAJOR')) assetClassColor = 'text-emerald-500';
+                        else if (row.asset_class.includes('MID-CAP')) assetClassColor = 'text-amber-400';
+
+                        tr.innerHTML = `
+                            <td class="px-6 py-4 font-bold text-white">${row.symbol}</td>
+                            <td class="px-6 py-4 text-slate-300">#${row.rank === 9999 ? 'N/A' : row.rank}</td>
+                            <td class="px-6 py-4 text-slate-400 font-mono">${row.candles.toLocaleString()}</td>
+                            <td class="px-6 py-3 font-mono text-emerald-400">${row.avg_z_score != null ? row.avg_z_score.toFixed(4) : '-'}</td>
+                            <td class="px-6 py-3 font-mono text-amber-400">${row.avg_cvd != null ? row.avg_cvd.toFixed(2) : '-'}</td>
+                            <td class="px-6 py-3 font-mono text-fuchsia-400">${row.avg_density != null ? row.avg_density.toFixed(2) : '-'}</td>
+                            <td class="px-6 py-3 font-mono">${row.avg_wick_absorption != null ? row.avg_wick_absorption.toFixed(4) : '-'}</td>
+                            <td class="px-6 py-3 font-mono text-purple-400">${row.latest_srsi_k != null ? row.latest_srsi_k.toFixed(2) : '-'}</td>
+                            <td class="px-6 py-3 font-mono text-pink-400">${row.latest_dist_ema55 != null ? row.latest_dist_ema55.toFixed(2) + '%' : '-'}</td>
+                            <td class="px-6 py-3 font-mono text-cyan-400">${row.avg_atr != null ? row.avg_atr.toFixed(4) : '-'}</td>
+                            <td class="px-6 py-3 font-mono text-emerald-400 font-bold">${row.optimal_sl_atr !== 'N/A' ? row.optimal_sl_atr + 'x' : 'N/A'}</td>
+                            <td class="px-6 py-3 font-mono text-emerald-400 font-bold">${row.optimal_tp_atr !== 'N/A' ? row.optimal_tp_atr + 'x' : 'N/A'}</td>
+                            <td class="px-6 py-3 font-mono text-rose-400 font-bold">${row.best_win_rate !== 'N/A' ? row.best_win_rate + '%' : 'N/A'}</td>
+                            <td class="px-6 py-3 font-mono text-amber-500 font-bold">${row.max_rr !== 'N/A' ? row.max_rr : 'N/A'}</td>
+                            <td class="px-6 py-3 font-bold text-right uppercase ${assetClassColor}">${row.asset_class}</td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                } else {
+                    tbody.innerHTML = `<tr><td colspan="10" class="px-6 py-8 text-center text-rose-500">Error: ${data.message}</td></tr>`;
+                }
+            } catch (e) {
+                tbody.innerHTML = `<tr><td colspan="10" class="px-6 py-8 text-center text-rose-500">Connection Failed. Engine offline?</td></tr>`;
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = '<i data-lucide="play" class="w-4 h-4"></i> RUN ANALYSIS';
+            lucide.createIcons();
+        }
+
+        // --- REPLAY VISUALIZER LOGIC ---
+        let mainChart, srsiChart, candleSeries, srsiSeries;
+        let emaSeriesMap = {}; // { period: series }
+        let currentOffset = 0;
+        let isPlaying = false;
+        let playInterval = null;
+        let loadedSymbol = "";
+        let loadedTf = "1m";
+        let isLoading = false;
+        let currentSpeedMs = 200;
+
+        const emaColors = {
+            "8": "#FF6B6B", "13": "#FF9F43", "21": "#FDCB6E",
+            "34": "#1DD1A1", "55": "#0ABDE3", "89": "#5F27CD",
+            "144": "#FF9FF3", "233": "#00D2D3", "377": "#54A0FF", "610": "#C8D6E5"
+        };
+
+        function initCharts() {
+            if (mainChart) return;
+            const chartOptions = {
+                layout: { background: { type: 'solid', color: '#131722' }, textColor: '#d1d4dc' },
+                grid: { vertLines: { color: 'rgba(42, 46, 57, 0.5)' }, horzLines: { color: 'rgba(42, 46, 57, 0.5)' } },
+                crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+                timeScale: { timeVisible: true, secondsVisible: false, borderColor: '#2b2b43' },
+            };
+
+            mainChart = LightweightCharts.createChart(document.getElementById('chart-container'), chartOptions);
+            candleSeries = mainChart.addSeries(LightweightCharts.CandlestickSeries, {
+                upColor: '#26a69a', downColor: '#ef5350', borderVisible: false, wickUpColor: '#26a69a', wickDownColor: '#ef5350'
+            });
+
+            srsiChart = LightweightCharts.createChart(document.getElementById('srsi-container'), {
+                ...chartOptions,
+                rightPriceScale: { autoScale: false, minValue: 0, maxValue: 100 }
+            });
+            srsiSeries = srsiChart.addSeries(LightweightCharts.LineSeries, { color: '#c084fc', lineWidth: 2 });
+
+            // Sync crosshairs and time scales
+            mainChart.timeScale().subscribeVisibleLogicalRangeChange(range => {
+                if (range) srsiChart.timeScale().setVisibleLogicalRange(range);
+            });
+            srsiChart.timeScale().subscribeVisibleLogicalRangeChange(range => {
+                if (range) mainChart.timeScale().setVisibleLogicalRange(range);
+            });
+
+            // Resize handlers
+            new ResizeObserver(entries => {
+                if (entries.length === 0 || entries[0].target !== document.getElementById('chart-container')) return;
+                const newRect = entries[0].contentRect;
+                mainChart.applyOptions({ width: newRect.width, height: newRect.height });
+            }).observe(document.getElementById('chart-container'));
+
+            new ResizeObserver(entries => {
+                if (entries.length === 0 || entries[0].target !== document.getElementById('srsi-container')) return;
+                const newRect = entries[0].contentRect;
+                srsiChart.applyOptions({ width: newRect.width, height: newRect.height });
+            }).observe(document.getElementById('srsi-container'));
+        }
+
+        async function loadData() {
+            if (isLoading) return;
+            const symbol = document.getElementById('vis-symbol').value.trim().toUpperCase();
+            const tf = document.getElementById('vis-tf').value;
+            const startIndex = parseInt(document.getElementById('vis-offset').value) || 0;
+            if (!symbol) return alert("Symbol required");
+
+            initCharts();
+            if (isPlaying) togglePlay();
+            isLoading = true;
+            loadedSymbol = symbol;
+            loadedTf = tf;
+            currentOffset = startIndex;
+
+            const btn = document.getElementById('btn-vis-load');
+            btn.innerHTML = '<i data-lucide="loader" class="w-4 h-4 animate-spin"></i> LOADING';
+            lucide.createIcons();
+
+            try {
+                // Fetch 1000 candles to init
+                const res = await fetch(`/api/visualizer_chunk?symbol=${loadedSymbol}&tf=${loadedTf}&offset=${currentOffset}&limit=1000`);
+                const data = await res.json();
+
+                if (data.status === "ok" && data.data.klines.length > 0) {
+                    // Update offset
+                    currentOffset += data.data.klines.length;
+
+                    // Set Data
+                    candleSeries.setData(data.data.klines);
+                    srsiSeries.setData(data.data.srsi);
+
+                    // Set EMAs
+                    Object.keys(emaSeriesMap).forEach(k => mainChart.removeSeries(emaSeriesMap[k]));
+                    emaSeriesMap = {};
+
+                    const toggles = document.querySelectorAll('#ema-toggles input[type="checkbox"]');
+                    toggles.forEach(cb => {
+                        const period = cb.value;
+                        if (data.data.emas[period]) {
+                            const ls = mainChart.addSeries(LightweightCharts.LineSeries, {
+                                color: emaColors[period] || '#ffffff',
+                                lineWidth: 1,
+                                visible: cb.checked
+                            });
+                            ls.setData(data.data.emas[period]);
+                            emaSeriesMap[period] = { series: ls, data: data.data.emas[period] };
+                        }
+                    });
+
+                    // Set Markers for SMC
+                    const markers = [];
+                    data.data.pivots.forEach(p => {
+                        markers.push({
+                            time: p.time,
+                            position: p.type === 'high' ? 'aboveBar' : 'belowBar',
+                            color: p.type === 'high' ? '#ef5350' : '#26a69a',
+                            shape: p.type === 'high' ? 'arrowDown' : 'arrowUp',
+                            text: p.type === 'high' ? 'HH/LH' : 'HL/LL',
+                            size: 1
+                        });
+                    });
+
+                    data.data.sweeps.forEach(s => {
+                        markers.push({
+                            time: s.time,
+                            position: s.type === 'sweep_high' ? 'aboveBar' : 'belowBar',
+                            color: '#eab308',
+                            shape: 'circle',
+                            text: 'LIQ SWEEP',
+                            size: 2
+                        });
+                    });
+
+                    markers.sort((a, b) => a.time - b.time);
+                    candleSeries.setMarkers(markers);
+
+                } else {
+                    alert("No data or error: " + (data.message || "EOF"));
+                }
+            } catch (e) {
+                alert("Connection failed");
+            }
+
+            isLoading = false;
+            btn.innerHTML = '<i data-lucide="download" class="w-4 h-4"></i> LOAD';
+            lucide.createIcons();
+        }
+
+        function toggleEma(checkbox) {
+            const period = checkbox.value;
+            if (emaSeriesMap[period] && emaSeriesMap[period].series) {
+                emaSeriesMap[period].series.applyOptions({ visible: checkbox.checked });
+            }
+        }
+
+        function updateSpeed() {
+            currentSpeedMs = parseInt(document.getElementById('vis-speed').value) || 200;
+            if (isPlaying) {
+                clearInterval(playInterval);
+                playInterval = setInterval(stepForward, currentSpeedMs);
+            }
+        }
+
+        function togglePlay() {
+            const textPlay = document.getElementById('text-play');
+            const iconPlay = document.getElementById('icon-play');
+
+            if (isPlaying) {
+                // Stop
+                isPlaying = false;
+                clearInterval(playInterval);
+                textPlay.textContent = "PLAY";
+                iconPlay.setAttribute("data-lucide", "play");
+            } else {
+                // Play
+                if (!loadedSymbol) return alert("Load data first");
+                isPlaying = true;
+                textPlay.textContent = "PAUSE";
+                iconPlay.setAttribute("data-lucide", "pause");
+                playInterval = setInterval(stepForward, currentSpeedMs);
+            }
+            lucide.createIcons();
+        }
+
+        async function stepForward() {
+            if (!loadedSymbol || isLoading) return;
+            try {
+                // Fetch 1 next candle
+                const res = await fetch(`/api/visualizer_chunk?symbol=${loadedSymbol}&tf=${loadedTf}&offset=${currentOffset}&limit=1`);
+                const data = await res.json();
+
+                if (data.status === "ok" && data.data.klines.length > 0) {
+                    const k = data.data.klines[0];
+                    candleSeries.update(k);
+
+                    if (data.data.srsi.length > 0) {
+                        srsiSeries.update(data.data.srsi[0]);
+                    }
+
+                    // Update EMAs
+                    Object.keys(emaSeriesMap).forEach(period => {
+                        if (data.data.emas[period] && data.data.emas[period].length > 0) {
+                            const e_data = data.data.emas[period][0];
+                            emaSeriesMap[period].series.update(e_data);
+                            emaSeriesMap[period].data.push(e_data);
+                        }
+                    });
+
+                    currentOffset += 1;
+                    document.getElementById('vis-offset').value = currentOffset;
+
+                    // Re-calculate markers for the last ~1000 items is hard without re-fetching all,
+                    // so in replay mode, we just append candles. 
+                    // To do live SMC, we would need to pass 1000 items to backend to find latest pivot.
+                    // For now, Play forward just prints price action and EMA without updating history markers dynamically.
+                } else {
+                    if (isPlaying) togglePlay(); // EOF
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+    </script>
+</body>
+
+</html>

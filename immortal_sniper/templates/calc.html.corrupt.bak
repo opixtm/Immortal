@@ -1,0 +1,2761 @@
+<!-- ⚠️ PERINGATAN: bot ada di 192.168.1.100 dan bot hanya bisa hidup disitu!!!!!!!!! -->
+<!-- 🚨 HOST: 192.168.1.100 | PATH: /mnt/mmcblk2p4/trading-bot/ -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Calculator</title>
+    <script src="/tailwind.min.js"></script>
+    <style>
+        .glass-panel {
+            background: #15191e;
+            border: 1px solid #2b3139;
+            border-radius: 6px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #0b0e11;
+            color: #eaecef;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #fcd535;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #848e9c;
+            font-size: 14px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #2b3139;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            color: #848e9c;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            color: #eaecef;
+        }
+
+        .tab.active {
+            color: #fcd535;
+            border-bottom-color: #fcd535;
+        }
+
+        /* Calculator Content */
+        .calculator-content {
+            display: none;
+            gap: 20px;
+        }
+
+        .calculator-content.active {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-content.active {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Panels */
+        .panel {
+            background: #1e2329;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .panel h3 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #eaecef;
+            font-weight: 600;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #848e9c;
+            font-size: 13px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            background: #2b3139;
+            border: 1px solid #2b3139;
+            border-radius: 4px;
+            padding: 10px 12px;
+            color: #eaecef;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #fcd535;
+        }
+
+        .input-suffix {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #848e9c;
+            font-size: 13px;
+            pointer-events: none;
+        }
+
+        /* Slider */
+        input[type="range"] {
+            width: 100%;
+            height: 4px;
+            background: #2b3139;
+            outline: none;
+            border-radius: 2px;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #fcd535;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: #fcd535;
+            cursor: pointer;
+            border-radius: 50%;
+            border: none;
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4px;
+            font-size: 11px;
+            color: #848e9c;
+        }
+
+        /* Toggle Switch */
+        .toggle-group {
+            display: flex;
+            gap: 0;
+            background: #2b3139;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 10px 16px;
+            background: transparent;
+            border: none;
+            color: #848e9c;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .toggle-btn.active {
+            background: #0ecb81;
+            color: #0b0e11;
+            font-weight: 600;
+        }
+
+        .toggle-btn.active.short {
+            background: #f6465d;
+        }
+
+        /* Button */
+        .btn-calculate {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(180deg, #fcd535 0%, #f0b90b 100%);
+            border: none;
+            border-radius: 4px;
+            color: #0b0e11;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(252, 213, 53, 0.3);
+        }
+
+        .btn-calculate:active {
+            transform: translateY(0);
+        }
+
+        /* Results */
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #2b3139;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            color: #848e9c;
+            font-size: 13px;
+        }
+
+        .result-value {
+            color: #eaecef;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+
+        .result-value.positive {
+            color: #0ecb81;
+        }
+
+        .result-value.negative {
+            color: #f6465d;
+        }
+
+        .result-value.warning {
+            color: #f0b90b;
+        }
+
+        /* Risk Gauge */
+        .risk-gauge {
+            margin-top: 20px;
+        }
+
+        .gauge-bar {
+            height: 8px;
+            background: #2b3139;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .gauge-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0ecb81 0%, #f0b90b 50%, #f6465d 100%);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .risk-status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .risk-status.safe {
+            background: rgba(14, 203, 129, 0.1);
+            color: #0ecb81;
+        }
+
+        .risk-status.caution {
+            background: rgba(240, 185, 11, 0.1);
+            color: #f0b90b;
+        }
+
+        .risk-status.blocked {
+            background: rgba(246, 70, 93, 0.1);
+            color: #f6465d;
+        }
+
+        .risk-status.danger {
+            background: rgba(246, 70, 93, 0.2);
+            color: #f6465d;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        /* Table */
+        .results-table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        .results-table th {
+            background: #2b3139;
+            color: #848e9c;
+            font-size: 12px;
+            font-weight: 500;
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #181a20;
+        }
+
+        .results-table td {
+            padding: 10px 8px;
+            font-size: 13px;
+            border-bottom: 1px solid #2b3139;
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+
+        .results-table tr:hover {
+            background: rgba(252, 213, 53, 0.05);
+        }
+
+        /* Advanced Settings Toggle */
+        .advanced-toggle {
+            color: #fcd535;
+            font-size: 13px;
+            cursor: pointer;
+            margin: 15px 0;
+            display: inline-block;
+        }
+
+        .advanced-toggle:hover {
+            text-decoration: underline;
+        }
+
+        .advanced-settings {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #2b3139;
+        }
+
+        .advanced-settings.show {
+            display: block;
+        }
+
+        /* Checkbox */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #fcd535;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+            font-size: 13px;
+            color: #eaecef;
+        }
+
+        /* Big Number Display */
+        .big-result {
+            text-align: center;
+            padding: 30px 0;
+            border: 1px dashed #2b3139;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .big-result-label {
+            color: #848e9c;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .big-result-value {
+            font-size: 32px;
+            font-weight: 700;
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+
+        /* Tooltips */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            margin-left: 4px;
+            cursor: help;
+        }
+
+        .tooltip-icon {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            background: #848e9c;
+            color: #0b0e11;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 14px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .tooltip:hover .tooltip-icon {
+            background: #fcd535;
+        }
+
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 220px;
+            background-color: #2b3139;
+            color: #eaecef;
+            text-align: left;
+            border-radius: 6px;
+            padding: 8px 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -110px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 12px;
+            line-height: 1.4;
+            border: 1px solid #fcd535;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .tooltip .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #fcd535 transparent transparent transparent;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Live Control Panel */
+        .live-control {
+            background: #1e2329;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #2b3139;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .live-control-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+            min-width: 320px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .control-label {
+            font-size: 11px;
+            color: #848e9c;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .coin-search-wrapper {
+            position: relative;
+            width: 120px;
+        }
+
+        .coin-search-input {
+            width: 100%;
+            background: #2b3139;
+            border: 1px solid #474d57;
+            border-radius: 4px;
+            padding: 8px 12px;
+            color: #fcd535;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        .coin-search-input:focus {
+            outline: none;
+            border-color: #fcd535;
+        }
+
+        .live-toggle-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .live-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #848e9c;
+        }
+
+        .dot {
+            height: 8px;
+            width: 8px;
+            background-color: #474d57;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot.active {
+            background-color: #0ecb81;
+            box-shadow: 0 0 8px #0ecb81;
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(14, 203, 129, 0.7);
+            }
+
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 6px rgba(14, 203, 129, 0);
+            }
+
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(14, 203, 129, 0);
+            }
+        }
+
+        .price-ticker {
+            font-family: 'Monaco', monospace;
+            font-size: 20px;
+            font-weight: 700;
+            color: #eaecef;
+            min-width: 120px;
+            text-align: right;
+        }
+
+        .price-ticker.up {
+            color: #0ecb81;
+        }
+
+
+        .price-ticker.down {
+            color: #f6465d;
+        }
+
+        .notional-size-helper {
+            font-size: 11px;
+            color: #848e9c;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* Navbar Styles from whale.html (Adapted) */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 10px 15px;
+            background: #161b22;
+            border-radius: 6px;
+            border: 1px solid #30363d;
+        }
+
+        .top-nav a {
+            color: #8b949e;
+            text-decoration: none;
+            padding: 6px 12px;
+            font-size: 13px;
+            transition: color 0.2s;
+        }
+
+        .top-nav a:hover {
+            color: #58a6ff;
+        }
+
+        /* Blinking Text Effect */
+        @keyframes blink {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .blink-text {
+            animation: blink 1s infinite;
+        }
+
+        /* Utility classes for Navbar elements */
+        .bg-yellow-600 {
+            background-color: #d97706;
+        }
+
+        .text-black {
+            color: #000 !important;
+        }
+
+        .font-bold {
+            font-weight: 700;
+        }
+
+        .rounded {
+            border-radius: 0.25rem;
+        }
+
+        .text-gray-400 {
+            color: #9ca3af;
+        }
+
+        .hover\:text-white:hover {
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- IMMORTAL NAVIGATION BAR -->
+    <div id="header"
+        style="background:rgba(7,11,20,0.95); backdrop-filter:blur(20px); border-bottom:1px solid rgba(255,255,255,0.08); padding:10px 16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; font-family:'JetBrains Mono', monospace;">
+        <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+            <div style="font-weight:700; font-size:15px; color:#ffd700; letter-spacing:1px; line-height:1.2;">
+                IMMORTAL<span>CALC</span>
+                <small
+                    style="color:#556677; font-size:10px; font-weight:400; display:block; letter-spacing:2px;">TACTICAL</small>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a href="/omni"
+                    style="color:#8899bb; text-decoration:none; font-size:11px; font-weight:600; padding:6px 12px; border-radius:20px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.04); transition:all 0.2s;"
+                    onmouseover="this.style.background='rgba(255,255,255,0.1)'"
+                    onmouseout="this.style.background='rgba(255,255,255,0.04)'">OMNI</a>
+                <a href="/sniper"
+                    style="color:#8899bb; text-decoration:none; font-size:11px; font-weight:600; padding:6px 12px; border-radius:20px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.04); transition:all 0.2s;"
+                    onmouseover="this.style.background='rgba(255,255,255,0.1)'"
+                    onmouseout="this.style.background='rgba(255,255,255,0.04)'">SNIPER</a>
+                <a href="/calc.html"
+                    style="background:rgba(255,215,0,0.1); color:#ffd700; border:1px solid rgba(255,215,0,0.3); text-decoration:none; font-size:11px; font-weight:700; padding:6px 12px; border-radius:20px;">CALC</a>
+                <a href="/terminal"
+                    style="color:#8899bb; text-decoration:none; font-size:11px; font-weight:600; padding:6px 12px; border-radius:20px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.04); transition:all 0.2s;"
+                    onmouseover="this.style.background='rgba(255,255,255,0.1)'"
+                    onmouseout="this.style.background='rgba(255,255,255,0.04)'">TERMINAL</a>
+            </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <span
+                style="font-size:10px; font-weight:700; color:#00ff88; padding:4px 10px; background:rgba(0,255,136,0.1); border:1px solid rgba(0,255,136,0.2); border-radius:12px; letter-spacing:1px;">SYSTEM
+                ONLINE</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Auto-fill from Bot Config -->
+        <div
+            style="background:#1e2329; border:1px solid #2b3139; border-radius:6px; padding:10px 16px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+                <span style="font-size:11px; color:#848e9c; text-transform:uppercase; letter-spacing:1px;">Bot
+                    Config</span>
+                <span id="calc-config-info" style="font-size:12px; color:#fcd535; font-weight:600;">–</span>
+            </div>
+            <button onclick="autoFillFromConfig()"
+                style="font-size:11px; background:#2b3139; border:1px solid #474d57; color:#eaecef; padding:5px 14px; border-radius:4px; cursor:pointer; transition:border-color 0.2s;"
+                onmouseover="this.style.borderColor='#fcd535'" onmouseout="this.style.borderColor='#474d57'">
+                ⚡ Auto-fill from Config
+            </button>
+        </div>
+
+        <!-- Live Control Panel -->
+        <div class="live-control">
+            <div class="live-control-left">
+                <!-- Coin Selector -->
+                <div class="control-group">
+                    <span class="control-label">Symbol</span>
+                    <div class="coin-search-wrapper" style="width: 130px;">
+                        <input type="text" id="global-coin" class="coin-search-input" value="1000PEPEUSDT">
+                    </div>
+                </div>
+
+                <!-- Global Balance -->
+                <div class="control-group">
+                    <span class="control-label">Initial Balance</span>
+                    <div class="input-wrapper" style="width: 130px;">
+                        <input type="number" id="global-balance" value="1000" class="coin-search-input"
+                            style="color: #eaecef; width: 100%;">
+                    </div>
+                </div>
+
+                <!-- Live/Offline Toggle -->
+                <div class="control-group">
+                    <span class="control-label">Feed Mode</span>
+                    <div class="toggle-group" style="width: 140px;">
+                        <button class="toggle-btn active" id="mode-offline" onclick="setLiveMode(false)"
+                            style="font-size: 11px; padding: 6px;">Offline</button>
+                        <button class="toggle-btn" id="mode-live" onclick="setLiveMode(true)"
+                            style="font-size: 11px; padding: 6px;">Live</button>
+                    </div>
+                </div>
+
+                <!-- Sync Entry Toggle -->
+                <div class="control-group">
+                    <span class="control-label">Market Entry</span>
+                    <div class="checkbox-group" style="margin-bottom: 0; padding-top: 5px;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" id="sync-entry" onchange="toggleSyncEntry()">
+                            <label for="sync-entry" style="font-size: 11px; color: #848e9c; cursor: pointer;">Sync
+                                Live</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="live-status" style="margin-top: 15px;">
+                    <span class="dot" id="live-dot"></span>
+                    <span id="live-status-text" style="font-size: 11px;">DISCONNECTED</span>
+                </div>
+            </div>
+            <div class="price-ticker" id="global-price">---</div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('margin', event)">💼 Margin Sim</button>
+            <button class="tab" onclick="switchTab('pnl', event)">💰 PnL</button>
+            <button class="tab" onclick="switchTab('target', event)">🎯 Target Price</button>
+            <button class="tab" onclick="switchTab('liquidation', event)">⚡ Liquidation</button>
+            <button class="tab" onclick="switchTab('guide', event)">📚 Margin Doc</button>
+            <button class="tab" onclick="switchTab('sizer', event)">⚖️ Risk Sizer</button>
+            <button class="tab" onclick="switchTab('scale', event)">⚖️ TP Scale</button>
+            <button class="tab" onclick="switchTab('roa', event)" style="color: #fcd535; font-weight:bold;">🏛️
+                ROA</button>
+        </div>
+        <!-- Tab 1: Margin Analysis -->
+        <div id="margin-tab" class="calculator-content active">
+            <div class="panel">
+                <h3>Input Parameters</h3>
+
+                <div class="form-group">
+                    <label>Wallet Balance</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="margin-wallet" value="1000" step="10"
+                            oninput="updateRiskDisplay(); calculateMargin()">
+                        <span class="input-suffix">USDT</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Leverage: <span id="margin-lev-display">30</span>x</label>
+                    <input type="range" id="margin-leverage" min="1" max="125" value="30"
+                        oninput="updateLeverageDisplay('margin'); calculateMargin()">
+                    <div class="slider-labels">
+                        <span>1x</span>
+                        <span>30x</span>
+                        <span>60x</span>
+                        <span>90x</span>
+                        <span>125x</span>
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <label>
+                        Risk per Trade
+                        <span class="tooltip">
+                            <span class="tooltip-icon">?</span>
+                            <span class="tooltip-text">% of wallet to risk per trade. Lower = safer, higher = more
+                                aggressive.</span>
+                        </span>
+                    </label>
+
+                    <div class="toggle-group" style="margin-bottom: 10px; max-width: 200px;">
+                        <button class="toggle-btn active" id="risk-mode-pct" onclick="switchRiskMode('pct')"
+                            style="font-size: 12px; padding: 6px 12px;">%</button>
+                        <button class="toggle-btn" id="risk-mode-usd" onclick="switchRiskMode('usd')"
+                            style="font-size: 12px; padding: 6px 12px;">$</button>
+                    </div>
+
+                    <div id="risk-pct-input">
+                        <div style="margin-bottom: 8px; color: #fcd535; font-size: 14px; font-weight: 600;">
+                            <span id="margin-risk-display">3.00</span>% = $<span
+                                id="margin-risk-usd-display">30.00</span>
+                        </div>
+                        <input type="range" id="margin-risk" min="0.5" max="10" step="0.1" value="3"
+                            oninput="updateRiskDisplay(); calculateMargin()">
+                        <div class="slider-labels">
+                            <span>0.5%</span>
+                            <span>2.5%</span>
+                            <span>5%</span>
+                            <span>7.5%</span>
+                            <span>10%</span>
+                        </div>
+                    </div>
+
+                    <div id="risk-usd-input" style="display: none;">
+                        <div class="input-wrapper">
+                            <input type="number" id="margin-risk-usd" value="30" step="1" min="1"
+                                oninput="updateRiskFromUSD(); calculateMargin()">
+                            <span class="input-suffix">USDT</span>
+                        </div>
+                        <div style="margin-top: 6px; color: #848e9c; font-size: 12px;">
+                            = <span id="margin-risk-pct-display">3.00</span>% of wallet
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Number of Trades: <span id="margin-trades-display">1</span></label>
+                    <input type="range" id="margin-trades" min="1" max="20" value="1"
+                        oninput="updateTradesDisplay(); calculateMargin()">
+                    <div class="slider-labels">
+                        <span>1</span>
+                        <span>5</span>
+                        <span>10</span>
+                        <span>15</span>
+                        <span>20</span>
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="margin-decreasing" checked onchange="calculateMargin()">
+                    <label for="margin-decreasing">
+                        Use Decreasing Equity (Cross Margin)
+                        <span class="tooltip">
+                            <span class="tooltip-icon">?</span>
+                            <span class="tooltip-text">Each new trade uses margin from remaining equity. More accurate
+                                for cross margin.</span>
+                        </span>
+                    </label>
+                </div>
+
+                <span class="advanced-toggle" onclick="toggleAdvanced('margin')">⚙️ Advanced Settings</span>
+
+                <div id="margin-advanced" class="advanced-settings">
+                    <div class="form-group">
+                        <label>
+                            Maintenance Margin Rate: <span id="margin-mm-display">0.50</span>%
+                            <span class="tooltip">
+                                <span class="tooltip-icon">?</span>
+                                <span class="tooltip-text">Binance MM rate: 0.5% for small positions, up to 5% for large
+                                    positions.</span>
+                            </span>
+                        </label>
+
+                        <div style="display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap;">
+                            <button onclick="setMMRate(0.5)"
+                                style="flex: 1; min-width: 60px; padding: 8px; background: #2b3139; border: 1px solid #848e9c; border-radius: 4px; color: #eaecef; cursor: pointer; font-size: 12px; transition: all 0.2s;"
+                                onmouseover="this.style.borderColor='#fcd535'"
+                                onmouseout="this.style.borderColor='#848e9c'">
+                                Tier 1<br><span style="color: #0ecb81; font-weight: 600;">0.5%</span>
+                            </button>
+                            <button onclick="setMMRate(1)"
+                                style="flex: 1; min-width: 60px; padding: 8px; background: #2b3139; border: 1px solid #848e9c; border-radius: 4px; color: #eaecef; cursor: pointer; font-size: 12px; transition: all 0.2s;"
+                                onmouseover="this.style.borderColor='#fcd535'"
+                                onmouseout="this.style.borderColor='#848e9c'">
+                                Tier 2<br><span style="color: #0ecb81; font-weight: 600;">1.0%</span>
+                            </button>
+                            <button onclick="setMMRate(2.5)"
+                                style="flex: 1; min-width: 60px; padding: 8px; background: #2b3139; border: 1px solid #848e9c; border-radius: 4px; color: #eaecef; cursor: pointer; font-size: 12px; transition: all 0.2s;"
+                                onmouseover="this.style.borderColor='#fcd535'"
+                                onmouseout="this.style.borderColor='#848e9c'">
+                                Tier 3<br><span style="color: #f0b90b; font-weight: 600;">2.5%</span>
+                            </button>
+                            <button onclick="setMMRate(5)"
+                                style="flex: 1; min-width: 60px; padding: 8px; background: #2b3139; border: 1px solid #848e9c; border-radius: 4px; color: #eaecef; cursor: pointer; font-size: 12px; transition: all 0.2s;"
+                                onmouseover="this.style.borderColor='#fcd535'"
+                                onmouseout="this.style.borderColor='#848e9c'">
+                                Tier 4<br><span style="color: #f6465d; font-weight: 600;">5.0%</span>
+                            </button>
+                        </div>
+
+                        <input type="range" id="margin-mm-rate" min="0.1" max="10" step="0.1" value="0.5"
+                            oninput="updateMMDisplay(); calculateMargin()">
+                        <div class="slider-labels">
+                            <span>0.1%</span>
+                            <span>2.5%</span>
+                            <span>5%</span>
+                            <span>7.5%</span>
+                            <span>10%</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Maker Fee</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="margin-maker-fee" value="0.02" step="0.01" min="0"
+                                oninput="calculateMargin()">
+                            <span class="input-suffix">%</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Taker Fee</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="margin-taker-fee" value="0.04" step="0.01" min="0"
+                                oninput="calculateMargin()">
+                            <span class="input-suffix">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-calculate" onclick="calculateMargin()">Calculate</button>
+            </div>
+
+            <div class="panel">
+                <h3>Results</h3>
+
+                <div id="margin-results">
+                    <div class="result-item">
+                        <span class="result-label">Total Used Margin</span>
+                        <span class="result-value" id="total-margin">$0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">% of Wallet</span>
+                        <span class="result-value" id="margin-percent">0.00%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Position Size</span>
+                        <span class="result-value" id="position-size">$0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Maintenance Margin</span>
+                        <span class="result-value" id="maint-margin">$0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Margin Ratio</span>
+                        <span class="result-value" id="margin-ratio">0.00%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Liquidation Distance</span>
+                        <span class="result-value positive" id="liq-distance">100.00%</span>
+                    </div>
+
+                    <div class="risk-gauge">
+                        <div class="result-label">Risk Assessment</div>
+                        <div class="gauge-bar">
+                            <div class="gauge-fill" id="risk-gauge" style="width: 0%"></div>
+                        </div>
+                        <span class="risk-status safe" id="risk-status">✅ SAFE - Ready for signals</span>
+                    </div>
+                </div>
+
+                <table class="results-table" id="margin-table">
+                    <thead>
+                        <tr>
+                            <th>Trade</th>
+                            <th>Equity</th>
+                            <th>Margin</th>
+                            <th>Position</th>
+                            <th>MM</th>
+                        </tr>
+                    </thead>
+                    <tbody id="margin-table-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab 2: PnL Calculator -->
+        <div id="pnl-tab" class="calculator-content">
+            <div class="panel">
+                <h3>Input Parameters</h3>
+
+                <div class="form-group">
+                    <label>Position Type</label>
+                    <div class="toggle-group">
+                        <button class="toggle-btn active" id="pnl-long" onclick="setPnlType('long')">Long</button>
+                        <button class="toggle-btn short" id="pnl-short" onclick="setPnlType('short')">Short</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Leverage: <span id="pnl-lev-display">30</span>x</label>
+                    <input type="range" id="pnl-leverage" min="1" max="125" value="30"
+                        oninput="updateLeverageDisplay('pnl'); calculatePnl()">
+                    <div class="slider-labels">
+                        <span>1x</span>
+                        <span>30x</span>
+                        <span>60x</span>
+                        <span>90x</span>
+                        <span>125x</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Entry Price</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="pnl-entry" value="95000" step="0.01" oninput="calculatePnl()">
+                        <span class="input-suffix">USDT</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Exit Price</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="pnl-exit" value="96000" step="0.01" oninput="calculatePnl()">
+                        <span class="input-suffix">USDT</span>
+                    </div>
+                </div>
+
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label>Initial Margin (USDT)</label>
+                        <input type="number" id="pnl-margin" value="10" step="any" oninput="calculatePnl(true)" style="width: 100%; background: #2b3139; border: 1px solid #2b3139; border-radius: 4px; padding: 10px; color: #eaecef;">
+                    </div>
+                    <div>
+                        <label>Position Size (USDT)</label>
+                        <input type="number" id="pnl-size" value="200" step="any" oninput="calculatePnl(false)" style="width: 100%; background: #2b3139; border: 1px solid #2b3139; border-radius: 4px; padding: 10px; color: #eaecef;">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: -10px; text-align: right;">
+                     <div id="pnl-quantity-helper" style="font-size: 11px; color: #848e9c;">Quantity: 0 Koin</div>
+                </div>
+
+                <span class="advanced-toggle" onclick="toggleAdvanced('pnl')">⚙️ Include Fees</span>
+
+                <div id="pnl-advanced" class="advanced-settings">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="pnl-include-fees" onchange="calculatePnl()">
+                        <label for="pnl-include-fees">Include Trading Fees</label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fee Rate</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="pnl-fee-rate" value="0.04" step="0.01" oninput="calculatePnl()">
+                            <span class="input-suffix">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-calculate" onclick="calculatePnl()">Calculate</button>
+            </div>
+
+            <div class="panel">
+                <h3>Results</h3>
+
+                <div class="big-result">
+                    <div class="big-result-label">Profit & Loss</div>
+                    <div class="big-result-value positive" id="pnl-result">+$0.00</div>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label">Initial Margin</span>
+                    <div style="text-align: right;">
+                        <span class="result-value" id="pnl-initial-margin">$0.00</span>
+                        <div id="pnl-margin-warning"
+                            style="font-size: 10px; color: #f6465d; display: none; font-weight: 600;">⚠️ Insufficient
+                            Balance</div>
+                    </div>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">PnL %</span>
+                    <span class="result-value" id="pnl-percent">0.00%</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">ROI (Leveraged)</span>
+                    <span class="result-value" id="pnl-roi">0.00%</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Position Size</span>
+                    <span class="result-value" id="pnl-position-size">$0.00</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Trading Fees</span>
+                    <span class="result-value negative" id="pnl-fees">$0.00</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Net PnL</span>
+                    <span class="result-value" id="pnl-net">$0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Target Price -->
+        <div id="target-tab" class="calculator-content">
+            <div class="panel">
+                <h3>Input Parameters</h3>
+
+                <div class="form-group">
+                    <label>Position Type</label>
+                    <div class="toggle-group">
+                        <button class="toggle-btn active" id="target-long" onclick="setTargetType('long')">Long</button>
+                        <button class="toggle-btn short" id="target-short"
+                            onclick="setTargetType('short')">Short</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Entry Price</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="target-entry" value="95000" step="0.01" oninput="calculateTarget()">
+                        <span class="input-suffix">USDT</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Target ROI</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="target-roi" value="10" step="0.1" oninput="calculateTarget()">
+                        <span class="input-suffix">%</span>
+                    </div>
+                </div>
+
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label>Initial Margin (USDT)</label>
+                        <input type="number" id="target-margin" value="10" step="any" oninput="calculateTarget(true)" style="width: 100%; background: #2b3139; border: 1px solid #2b3139; border-radius: 4px; padding: 10px; color: #eaecef;">
+                    </div>
+                    <div>
+                        <label>Position Size (USDT)</label>
+                        <input type="number" id="target-size" value="200" step="any" oninput="calculateTarget(false)" style="width: 100%; background: #2b3139; border: 1px solid #2b3139; border-radius: 4px; padding: 10px; color: #eaecef;">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: -10px; text-align: right;">
+                     <div id="target-quantity-helper" style="font-size: 11px; color: #848e9c;">Quantity: 0 Koin</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Leverage: <span id="target-lev-display">63</span>x</label>
+                    <input type="range" id="target-leverage" min="1" max="125" value="63"
+                        oninput="updateLeverageDisplay('target'); calculateTarget()">
+                    <div class="slider-labels">
+                        <span>1x</span>
+                        <span>30x</span>
+                        <span>60x</span>
+                        <span>90x</span>
+                        <span>125x</span>
+                    </div>
+                </div>
+
+                <button class="btn-calculate" onclick="calculateTarget()">Calculate</button>
+            </div>
+
+            <div class="panel">
+                <h3>Results</h3>
+
+                <div class="big-result">
+                    <div class="big-result-label">Target Price</div>
+                    <div class="big-result-value" id="target-price">$0.00</div>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label">Price Change Required</span>
+                    <span class="result-value" id="target-change-pct">0.00%</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Price Move</span>
+                    <span class="result-value" id="target-move-usd">$0.00</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">ROI (Unleveraged)</span>
+                    <span class="result-value" id="target-roi-unlevered">0.00%</span>
+                </div>
+                <!-- Hidden initial margin for warning logic -->
+                <div class="result-item" style="display: none;">
+                    <span class="result-label">Initial Margin</span>
+                    <span class="result-value" id="target-initial-margin">$0.00</span>
+                </div>
+                <div id="target-margin-warning"
+                    style="font-size: 10px; color: #f6465d; display: none; font-weight: 600; text-align: right; margin-top: -10px;">
+                    ⚠️ Insufficient Balance</div>
+            </div>
+        </div>
+
+        <!-- Tab 4: Liquidation Price -->
+        <div id="liquidation-tab" class="calculator-content">
+            <div class="panel">
+                <h3>Input Parameters</h3>
+
+                <div class="form-group">
+                    <label>Margin Mode</label>
+                    <div class="toggle-group">
+                        <button class="toggle-btn active" id="liq-cross" onclick="setLiqMode('cross')">Cross</button>
+                        <button class="toggle-btn" id="liq-isolated" onclick="setLiqMode('isolated')">Isolated</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Position Type</label>
+                    <div class="toggle-group">
+                        <button class="toggle-btn active" id="liq-long" onclick="setLiqType('long')">Long</button>
+                        <button class="toggle-btn short" id="liq-short" onclick="setLiqType('short')">Short</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Leverage: <span id="liq-lev-display">63</span>x</label>
+                    <input type="range" id="liq-leverage" min="1" max="125" value="63"
+                        oninput="updateLeverageDisplay('liq'); calculateLiquidation()">
+                    <div class="slider-labels">
+                        <span>1x</span>
+                        <span>30x</span>
+                        <span>60x</span>
+                        <span>90x</span>
+                        <span>125x</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Entry Price</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="liq-entry" value="95000" step="0.01" oninput="calculateLiquidation()">
+                        <span class="input-suffix">USDT</span>
+                    </div>
+                </div>
+
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label>Initial Margin (USDT)</label>
+                        <input type="number" id="liq-margin" value="10" step="any" oninput="calculateLiq(true)" style="width: 100%; background: #2b3139; border: 1px solid #2b3139; border-radius: 4px; padding: 10px; color: #eaecef;">
+                    </div>
+                    <div>
+                        <label>Position Size (USDT)</label>
+                        <input type="number" id="liq-size" value="200" step="any" oninput="calculateLiq(false)" style="width: 100%; background: #2b3139; border: 1px solid #2b3139; border-radius: 4px; padding: 10px; color: #eaecef;">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: -10px; text-align: right;">
+                     <div id="liq-quantity-helper" style="font-size: 11px; color: #848e9c;">Quantity: 0 Koin</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Wallet Balance</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="liq-balance" value="1153.59" step="0.01"
+                            oninput="calculateLiquidation()">
+                        <span class="input-suffix">USDT</span>
+                    </div>
+                </div>
+
+                <span class="advanced-toggle" onclick="toggleAdvanced('liq')">⚙️ Advanced Settings</span>
+
+                <div id="liq-advanced" class="advanced-settings">
+                    <div class="form-group">
+                        <label>Maintenance Margin Rate</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="liq-mm-rate" value="0.5" step="0.1"
+                                oninput="calculateLiquidation()">
+                            <span class="input-suffix">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-calculate" onclick="calculateLiquidation()">Calculate</button>
+            </div>
+
+            <div class="panel">
+                <h3>Results</h3>
+
+                <div class="big-result">
+                    <div class="big-result-label">Liquidation Price</div>
+                    <div class="big-result-value negative" id="liq-price">$0.00</div>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label">Distance to Liquidation</span>
+                    <span class="result-value warning" id="liq-dist-pct">0.00%</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Price Move to Liquidation</span>
+                    <span class="result-value" id="liq-dist-usd">$0.00</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Position Size</span>
+                    <span class="result-value" id="liq-position-size">$0.00</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Initial Margin</span>
+                    <div style="text-align: right;">
+                        <span class="result-value" id="liq-initial-margin">$0.00</span>
+                        <div id="liq-margin-warning"
+                            style="font-size: 10px; color: #f6465d; display: none; font-weight: 600;">⚠️ Insufficient
+                            Balance</div>
+                    </div>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Maintenance Margin</span>
+                    <span class="result-value" id="liq-maint-margin">$0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 5: Margin Doc (Education) -->
+        <div id="guide-tab" class="calculator-content">
+            <div class="panel">
+                <h3 style="color: #fcd535;">📘 Margin Doc: Mekanisme Cross Margin</h3>
+                <p style="color: #848e9c; font-size: 14px; line-height: 1.6; margin-bottom: 20px;">
+                    Memahami bagaimana modal Anda bergerak di Binance standar.
+                </p>
+
+                <div class="form-group"
+                    style="background: rgba(43, 49, 57, 0.4); padding: 15px; border-radius: 6px; border-left: 4px solid #fcd535;">
+                    <label style="color: #eaecef; font-weight: 600;">Apakah SIZE tetap?</label>
+                    <p style="color: #848e9c; font-size: 13px;">
+                        <strong>YA.</strong> Sekali bot melakukan Entry, jumlah koin (Size) yang Anda pegang adalah
+                        <strong>TETAP</strong>.
+                        Yang berubah di tabel adalah nilainya saat harga bergerak, tapi unit koin (misal 0.04 BTC) tidak
+                        berubah sampai Anda Close.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <h4 style="font-size: 14px; margin: 15px 0 10px; color: #fcd535;">Perilaku Margin $ (Locked)</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div style="background: rgba(14, 203, 129, 0.1); padding: 12px; border-radius: 6px;">
+                            <div style="color: #0ecb81; font-weight: 600; font-size: 13px; margin-bottom: 5px;">Saat
+                                PROFIT 🚀</div>
+                            <p style="color: #848e9c; font-size: 12px;">Margin $ <strong>TIDAK TURUN</strong>. Modal
+                                awal tetap dikunci sebagai jaminan.</p>
+                        </div>
+                        <div style="background: rgba(246, 70, 93, 0.1); padding: 12px; border-radius: 6px;">
+                            <div style="color: #f6465d; font-weight: 600; font-size: 13px; margin-bottom: 5px;">Saat
+                                LOSS
+                                📉</div>
+                            <p style="color: #848e9c; font-size: 12px;">Margin $ <strong>NAIK</strong>. Saldo wallet
+                                ditarik untuk menahan posisi (Cross Margin).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 20px;">
+                    <h4 style="font-size: 14px; margin-bottom: 10px; color: #fcd535;">Rumus ROI Dasar</h4>
+                    <div
+                        style="background: #2b3139; padding: 15px; border-radius: 6px; text-align: center; font-family: monospace;">
+                        ROI = (Unrealized PnL / Initial Margin) × 100%
+                    </div>
+                    <p style="color: #848e9c; font-size: 12px; margin-top: 8px;">
+                        ROI dihitung dari <strong>MODAL AWAL</strong>, bukan dari margin yang membengkak saat loss.
+                    </p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Skenario Trading (Contoh)</h3>
+                <p style="color: #848e9c; font-size: 13px; margin-bottom: 15px;">Wallet: $1000 | Risk: $100 (10%) | Lev:
+                    20x</p>
+
+                <h4 style="font-size: 14px; color: #0ecb81; margin-bottom: 8px;">Skenario LONG BTC (Entry $50k)</h4>
+                <table class="results-table" style="margin-bottom: 25px;">
+                    <thead>
+                        <tr>
+                            <th>Harga</th>
+                            <th>PnL $</th>
+                            <th>Margin $</th>
+                            <th>ROI %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>$50,000</td>
+                            <td>$0</td>
+                            <td>$100.00</td>
+                            <td>0%</td>
+                        </tr>
+                        <tr>
+                            <td>$60,000</td>
+                            <td style="color: #0ecb81;">+$400</td>
+                            <td>$100.00</td>
+                            <td style="color: #0ecb81;">+400%</td>
+                        </tr>
+                        <tr>
+                            <td>$45,000</td>
+                            <td style="color: #f6465d;">-$200</td>
+                            <td style="color: #fcd535;">$300.00</td>
+                            <td style="color: #f6465d;">-200%</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4 style="font-size: 14px; color: #f6465d; margin-bottom: 8px;">Skenario SHORT BTC (Entry $50k)</h4>
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Harga</th>
+                            <th>PnL $</th>
+                            <th>Margin $</th>
+                            <th>ROI %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>$50,000</td>
+                            <td>$0</td>
+                            <td>$100.00</td>
+                            <td>0%</td>
+                        </tr>
+                        <tr>
+                            <td>$40,000</td>
+                            <td style="color: #0ecb81;">+$400</td>
+                            <td>$100.00</td>
+                            <td style="color: #0ecb81;">+400%</td>
+                        </tr>
+                        <tr>
+                            <td>$55,000</td>
+                            <td style="color: #f6465d;">-$200</td>
+                            <td style="color: #fcd535;">$300.00</td>
+                            <td style="color: #f6465d;">-200%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+                <div id="sizer-tab" class="calculator-content">
+            <div class="panel">
+                <h3 style="color: #f6465d;">Institutional Risk Sizer (Strict)</h3>
+                
+                <div class="form-group" style="padding: 15px; background: rgba(246, 70, 93, 0.1); border-radius: 6px; border-left: 4px solid #f6465d; margin-bottom: 20px;">
+                    <label style="color: #eaecef; font-weight: 600;">Account Equity (USDT)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="sizer-equity" value="2000" step="any" oninput="calculateSizer()" style="font-size: 18px; font-weight: bold;">
+                        <span class="input-suffix">USDT</span>
+                    </div>
+                </div>
+
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label style="color: #f6465d;">Risk per Trade (1R)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="sizer-risk-pct" value="1.0" step="0.1" oninput="calculateSizer()">
+                            <span class="input-suffix">%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label>Max Loss (USDT)</label>
+                        <input type="number" id="sizer-risk-usd" value="20" disabled style="background: #1e2329; color: #f6465d; font-weight: bold;">
+                    </div>
+                </div>
+
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px;">
+                    <div>
+                        <label>Entry Price</label>
+                        <input type="number" id="sizer-entry" value="64000" step="any" oninput="calculateSizer()">
+                    </div>
+                    <div>
+                        <label style="color: #fcd535;">Hard Stop-Loss</label>
+                        <input type="number" id="sizer-sl" value="62000" step="any" oninput="calculateSizer()">
+                    </div>
+                </div>
+
+                <div id="sizer-warning" style="margin-top: 15px; padding: 10px; background: rgba(246, 70, 93, 0.1); border-left: 3px solid #f6465d; border-radius: 4px; display: none;">
+                    <span style="color: #f6465d; font-size: 12px; font-weight: 600;">⚠️ Risk Limit Exceeded! Maximum recommended risk is 2%.</span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Position Limits</h3>
+                
+                <div class="big-result" style="border-color: #0ecb81; background: rgba(14, 203, 129, 0.05); padding: 20px 0;">
+                    <div class="big-result-label" style="color: #0ecb81;">Max Position Size (USDT)</div>
+                    <div class="big-result-value positive" id="sizer-res-size">$0.00</div>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label">Max Quantity (Koin)</span>
+                    <span class="result-value" id="sizer-res-qty" style="color: #eaecef;">0</span>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label">SL Distance (%)</span>
+                    <span class="result-value negative" id="sizer-res-dist">-0.00%</span>
+                </div>
+
+                <div class="result-item" style="border-top: 1px dashed #474d57; margin-top: 10px; padding-top: 15px;">
+                    <span class="result-label" style="color: #848e9c;">Required Margin (USDT)</span>
+                    <div style="text-align: right;">
+                        <span class="result-value" id="sizer-res-margin">$0.00</span>
+                        <div style="font-size: 11px; color: #848e9c;">Rec. Leverage: <span id="sizer-res-lev">1x</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+<div id="scale-tab" class="calculator-content">
+            <div class="panel">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="margin-bottom: 0;">Input Posisi & Scaling Plan</h3>
+                    <button onclick="autoRecommendScale()"
+                        style="background: rgba(252, 213, 53, 0.1); border: 1px solid #fcd535; color: #fcd535; padding: 5px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s;"
+                        onmouseover="this.style.background='#fcd535'; this.style.color='#000';"
+                        onmouseout="this.style.background='rgba(252, 213, 53, 0.1)'; this.style.color='#fcd535';">🐊
+                        Racik Otomatis</button>
+                </div>
+
+                <div class="form-group">
+                    <label>Tipe Posisi</label>
+                    <div class="toggle-group">
+                        <button class="toggle-btn active" id="scale-type-long"
+                            onclick="setScaleType('long')">Long</button>
+                        <button class="toggle-btn short" id="scale-type-short"
+                            onclick="setScaleType('short')">Short</button>
+                    </div>
+                </div>
+
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label>Entry Price</label>
+                        <input type="number" id="scale-entry" value="0.0031000" step="any" oninput="calculateScale()"
+                            style="width: 100%; background: #2b3139; border: 1px solid #2b3139; border-radius: 4px; padding: 10px; color: #eaecef;">
+                    </div>
+                    <div>
+                        <label>Total Size (Koin)</label>
+                        <input type="number" id="scale-size" value="817.8" step="any" oninput="calculateScale()"
+                            style="width: 100%; background: #2b3139; border: 1px solid #2b3139; border-radius: 4px; padding: 10px; color: #eaecef;">
+                    </div>
+                </div>
+
+                <hr style="border-color: #2b3139; margin: 20px 0;">
+
+                <h4 style="color: #848e9c; font-size: 13px; margin-bottom: 10px;">Target TP 1 (Safe Area)</h4>
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label>Harga TP 1</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="scale-tp1-price" value="1.468" step="any"
+                                oninput="calculateScale()">
+                            <span class="input-suffix">USDT</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label>Porsi Jual (%)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="scale-tp1-pct" value="50" step="any" oninput="calculateScale()">
+                            <span class="input-suffix">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 style="color: #848e9c; font-size: 13px; margin-bottom: 10px;">Target TP 2 (Mid Area)</h4>
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label>Harga TP 2</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="scale-tp2-price" value="1.488" step="any"
+                                oninput="calculateScale()">
+                            <span class="input-suffix">USDT</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label>Porsi Jual (%)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="scale-tp2-pct" value="30" step="any" oninput="calculateScale()">
+                            <span class="input-suffix">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 style="color: #848e9c; font-size: 13px; margin-bottom: 10px;">Target TP 3 (Moon Area)</h4>
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label>Harga TP 3</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="scale-tp3-price" value="1.520" step="any"
+                                oninput="calculateScale()">
+                            <span class="input-suffix">USDT</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label>Porsi Jual (%)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="scale-tp3-pct" value="20" step="any" disabled
+                                style="background: #1e2329; cursor: not-allowed; border: 1px dashed #474d57;">
+                            <span class="input-suffix">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 20px; border-top: 1px dashed #474d57; padding-top: 15px;">
+                    <label style="color: #fcd535;">💸 Funding Fee (USDT)</label>
+                    <div
+                        style="display: flex; align-items: stretch; border: 1px solid #2b3139; border-radius: 4px; overflow: hidden; background: #1e2329;">
+                        <input type="number" id="scale-funding-fee" value="7.85" step="any" oninput="calculateScale()"
+                            style="flex: 1; border: none; background: transparent; padding: 10px; color: #eaecef;"
+                            placeholder="Contoh: 7.85">
+                        <button onclick="fetchFundingFee()"
+                            style="padding: 0 15px; background: #2b3139; color: #fcd535; border: none; cursor: pointer; font-size: 12px; font-weight: 600; border-left: 1px solid #2b3139;"
+                            title="Hitung Proyeksi Fee Berdasarkan Rate Binance Saat Ini">🔄 Hitung Proyeksi</button>
+                    </div>
+                    <div id="scale-funding-info" style="font-size: 11px; color: #848e9c; margin-top: 5px;">* Pemasukan
+                        fee ketik normal (7.85), jika potongan ketik minus (-7.85).</div>
+                </div>
+
+                <div id="scale-warning"
+                    style="margin-top: 10px; padding: 10px; background: rgba(246, 70, 93, 0.1); border-left: 3px solid #f6465d; border-radius: 4px; display: none;">
+                    <span style="color: #f6465d; font-size: 12px; font-weight: 600;">⚠️ Total persentase Porsi TP 1 & TP
+                        2 melebihi jumlah (100%) !</span>
+                </div>
+
+                <button class="btn-calculate" onclick="calculateScale()"
+                    style="margin-top: 10px; background: linear-gradient(180deg, #0ecb81 0%, #0ab171 100%);">Hitung
+                    Scale PnL</button>
+            </div>
+
+            <div class="panel">
+                <h3>Hasil Skenario TP</h3>
+
+                <div class="big-result" style="padding: 20px 0;">
+                    <div class="big-result-label">Total Est. PnL (Semua Target Hit)</div>
+                    <div class="big-result-value positive" id="scale-total-pnl" style="color: #0ecb81;">+$0.00</div>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label">Tahap 1 (<span id="scale-res-tp1-pct">50</span>%)</span>
+                    <div style="text-align: right;">
+                        <span class="result-value" id="scale-res-tp1-pnl">+$0.00</span>
+                        <div style="font-size: 11px; color: #848e9c;"><span id="scale-res-tp1-size">0.00</span> Koin @
+                            $<span id="scale-res-tp1-price">1.468</span></div>
+                    </div>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label">Tahap 2 (<span id="scale-res-tp2-pct">30</span>%)</span>
+                    <div style="text-align: right;">
+                        <span class="result-value" id="scale-res-tp2-pnl">+$0.00</span>
+                        <div style="font-size: 11px; color: #848e9c;"><span id="scale-res-tp2-size">0.00</span> Koin @
+                            $<span id="scale-res-tp2-price">1.488</span></div>
+                    </div>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label">Tahap 3 (<span id="scale-res-tp3-pct">20</span>%)</span>
+                    <div style="text-align: right;">
+                        <span class="result-value" id="scale-res-tp3-pnl">+$0.00</span>
+                        <div style="font-size: 11px; color: #848e9c;"><span id="scale-res-tp3-size">0.00</span> Koin @
+                            $<span id="scale-res-tp3-price">1.520</span></div>
+                    </div>
+                </div>
+
+                <div class="result-item" style="border-top: 1px solid #2b3139; padding-top: 10px; margin-top: 10px;">
+                    <span class="result-label" style="color: #fcd535;">Funding Fee Ekstra</span>
+                    <span class="result-value" id="scale-res-funding-fee" style="font-size: 18px;">+$0.00</span>
+                </div>
+
+                <div
+                    style="margin-top:20px; padding: 12px; background: rgba(252, 213, 53, 0.05); border: 1px dashed #f0b90b; border-radius: 6px;">
+                    <div style="font-size: 11px; color: #eaecef; line-height: 1.5;">
+                        <span style="color: #fcd535; font-weight: 600;">⭐ Pro-Tip:</span> Buat pesanan TP di exchange
+                        sesuai Jumlah "Koin" & Harga. Gunakan tipe <strong>"Take Profit Market"</strong> (seperti di
+                        Binance) atau pastikan centang kotak <strong>"Reduce Only"</strong> agar TP tidak terbalik jadi
+                        open posisi baru.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 8: ROA Calculator -->
+        <div id="roa-tab" class="calculator-content">
+            <div class="panel">
+                <h3>Input Parameters (Global Asset)</h3>
+
+                <div class="form-group"
+                    style="padding: 15px; background: rgba(14, 203, 129, 0.1); border-radius: 6px; border-left: 4px solid #0ecb81; margin-bottom: 20px;">
+                    <label style="color: #eaecef; font-weight: 600;">Total Global Asset</label>
+                    <div style="font-size: 11px; color: #848e9c; margin-bottom: 8px;">*(Gabungan Spot + Earn + Futures
+                        USDT)</div>
+                    <div class="input-wrapper">
+                        <input type="number" id="roa-global-asset" value="8550" step="10" oninput="calculateRoa()"
+                            style="font-size: 18px; font-weight: bold; color: #0ecb81;">
+                        <span class="input-suffix">USDT</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Position Type</label>
+                    <div class="toggle-group">
+                        <button class="toggle-btn active" id="roa-long" onclick="setRoaType('long')">Long</button>
+                        <button class="toggle-btn short" id="roa-short" onclick="setRoaType('short')">Short</button>
+                    </div>
+                </div>
+
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label>Entry Price</label>
+                        <input type="number" id="roa-entry" value="0.00310" step="any" oninput="calculateRoa()"
+                            style="width: 100%; background: #2b3139; border: 1px solid #2b3139; border-radius: 4px; padding: 10px; color: #eaecef;">
+                    </div>
+                    <div>
+                        <label>Exit Price</label>
+                        <input type="number" id="roa-exit" value="0.00400" step="any" oninput="calculateRoa()"
+                            style="width: 100%; background: #2b3139; border: 1px solid #2b3139; border-radius: 4px; padding: 10px; color: #eaecef;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Quantity (Koin / Kontrak)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="roa-quantity" value="100000" step="0.001" oninput="calculateRoa()">
+                    </div>
+                    <div id="roa-notional-info" class="notional-size-helper">≈ $0.00</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Leverage: <span id="roa-lev-display">30</span>x</label>
+                    <input type="range" id="roa-leverage" min="1" max="125" value="30"
+                        oninput="updateLeverageDisplay('roa'); calculateRoa()">
+                </div>
+
+                <button class="btn-calculate" onclick="calculateRoa()">Hitung ROA</button>
+            </div>
+
+            <div class="panel">
+                <h3>Hasil Kalkulasi Return</h3>
+
+                <div class="big-result"
+                    style="border-color: #0ecb81; background: rgba(14, 203, 129, 0.05); padding: 20px 0;">
+                    <div class="big-result-label" style="color: #0ecb81; font-weight: 600;">ROA (Return on Asset)</div>
+                    <div class="big-result-value positive" id="roa-result-roa">0.00%</div>
+                    <div style="font-size: 11px; color: #848e9c; margin-top: 5px;">*Kenaikan murni berdasarkan Total
+                        Kekayaan</div>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label">Net Profit (USDT)</span>
+                    <span class="result-value" id="roa-result-pnl">+$0.00</span>
+                </div>
+
+                <div class="result-item" style="border-top: 1px dashed #474d57; margin-top: 10px; padding-top: 15px;">
+                    <span class="result-label" style="color: #848e9c;">Margin Digunakan (Equity)</span>
+                    <span class="result-value" id="roa-result-margin">$0.00</span>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label" style="color: #848e9c;">ROI Biasa (Binance View)</span>
+                    <span class="result-value" id="roa-result-roi" style="font-size: 13px;">0.00%</span>
+                </div>
+
+                <div
+                    style="margin-top:20px; padding: 12px; background: rgba(252, 213, 53, 0.05); border: 1px dashed #fcd535; border-radius: 6px;">
+                    <div style="font-size: 12px; color: #eaecef; line-height: 1.5;">
+                        <span style="color: #fcd535; font-weight: 600;">Analogi Immortal:</span> ROI pamer lu <span
+                            id="roa-analogy-roi" style="font-weight:bold;">--%</span>, tapi The Asset cuma gerak pelan
+                        <span id="roa-analogy-roa" style="font-weight:bold; color:#0ecb81;">--%</span>. Tanpa risiko
+                        margin call, the perfect setup.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="/static/precision.js"></script>
+    <script>
+        // Global state
+        let currentTab = 'margin';
+        let pnlType = 'long';
+        let targetType = 'long';
+        let liqType = 'long';
+        let liqMode = 'cross';
+
+        // Live Mode state
+        let isLive = false;
+        let isSyncEntry = false;
+        let binanceWs = null;
+        let lastPrice = 0;
+        let currentCoin = '1000PEPEUSDT';
+
+        // Tab switching
+        function switchTab(tab) {
+            currentTab = tab;
+
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            if (event) event.target.classList.add('active');
+
+            // Update content
+            document.querySelectorAll('.calculator-content').forEach(c => c.classList.remove('active'));
+            document.getElementById(tab + '-tab').classList.add('active');
+
+            // Trigger calculation
+            if (tab === 'margin') calculateMargin();
+            else if (tab === 'pnl') calculatePnl();
+            else if (tab === 'target') calculateTarget();
+            else if (tab === 'liquidation') calculateLiquidation();
+            else if (tab === 'sizer' && typeof calculateSizer === 'function') calculateSizer();
+            else if (tab === 'scale' && typeof calculateScale === 'function') calculateScale();
+            else if (tab === 'roa' && typeof calculateRoa === 'function') calculateRoa();
+        }
+
+        // Display updates
+        function updateLeverageDisplay(prefix) {
+            const value = document.getElementById(prefix + '-leverage').value;
+            const display = document.getElementById(prefix + '-lev-display');
+            if (display) display.textContent = value;
+        }
+
+        function updateRiskDisplay() {
+            const value = parseFloat(document.getElementById('margin-risk').value).toFixed(2);
+            const wallet = parseFloat(document.getElementById('margin-wallet').value) || 1000;
+            const usdValue = (wallet * value / 100).toFixed(2);
+
+            document.getElementById('margin-risk-display').textContent = value;
+            document.getElementById('margin-risk-usd-display').textContent = usdValue;
+
+            // Sync USD input
+            document.getElementById('margin-risk-usd').value = parseFloat(usdValue);
+        }
+
+        function updateRiskFromUSD() {
+            const usdValue = parseFloat(document.getElementById('margin-risk-usd').value) || 0;
+            const wallet = parseFloat(document.getElementById('margin-wallet').value) || 1000;
+            const pctValue = ((usdValue / wallet) * 100).toFixed(2);
+
+            document.getElementById('margin-risk-pct-display').textContent = pctValue;
+
+            // Sync % slider (clamp to range)
+            const clampedPct = Math.max(0.5, Math.min(10, parseFloat(pctValue)));
+            document.getElementById('margin-risk').value = clampedPct;
+        }
+
+        function switchRiskMode(mode) {
+            // Update toggle buttons
+            document.getElementById('risk-mode-pct').classList.toggle('active', mode === 'pct');
+            document.getElementById('risk-mode-usd').classList.toggle('active', mode === 'usd');
+
+            // Show/hide inputs
+            document.getElementById('risk-pct-input').style.display = mode === 'pct' ? 'block' : 'none';
+            document.getElementById('risk-usd-input').style.display = mode === 'usd' ? 'block' : 'none';
+
+            // Sync values when switching
+            if (mode === 'usd') {
+                updateRiskDisplay();
+            } else {
+                updateRiskFromUSD();
+            }
+        }
+
+        function updateTradesDisplay() {
+            const value = document.getElementById('margin-trades').value;
+            document.getElementById('margin-trades-display').textContent = value;
+        }
+
+        function updateMMDisplay() {
+            const value = parseFloat(document.getElementById('margin-mm-rate').value).toFixed(2);
+            document.getElementById('margin-mm-display').textContent = value;
+        }
+
+        function setMMRate(rate) {
+            document.getElementById('margin-mm-rate').value = rate;
+            updateMMDisplay();
+            calculateMargin();
+        }
+
+        function toggleAdvanced(prefix) {
+            const settings = document.getElementById(prefix + '-advanced');
+            if (settings) settings.classList.toggle('show');
+        }
+
+        // Type toggles
+        function setPnlType(type) {
+            pnlType = type;
+            document.getElementById('pnl-long').classList.toggle('active', type === 'long');
+            document.getElementById('pnl-short').classList.toggle('active', type === 'short');
+            calculatePnl();
+        }
+
+        function setTargetType(type) {
+            targetType = type;
+            document.getElementById('target-long').classList.toggle('active', type === 'long');
+            document.getElementById('target-short').classList.toggle('active', type === 'short');
+            calculateTarget();
+        }
+
+        function setLiqType(type) {
+            liqType = type;
+            document.getElementById('liq-long').classList.toggle('active', type === 'long');
+            document.getElementById('liq-short').classList.toggle('active', type === 'short');
+            calculateLiquidation();
+        }
+
+        function setLiqMode(mode) {
+            liqMode = mode;
+            document.getElementById('liq-cross').classList.toggle('active', mode === 'cross');
+            document.getElementById('liq-isolated').classList.toggle('active', mode === 'isolated');
+            calculateLiquidation();
+        }
+
+        // Calculations
+        function calculateMargin() {
+            const wallet = parseFloat(document.getElementById('margin-wallet').value) || 0;
+            const leverage = parseFloat(document.getElementById('margin-leverage').value) || 20;
+            const riskPct = parseFloat(document.getElementById('margin-risk').value) / 100;
+            const numTrades = parseInt(document.getElementById('margin-trades').value) || 1;
+            const useDecreasing = document.getElementById('margin-decreasing').checked;
+            const mmRate = parseFloat(document.getElementById('margin-mm-rate').value) / 100;
+
+            let equity = wallet;
+            let totalUsedMargin = 0;
+            let totalPositionSize = 0;
+            let totalMaintMargin = 0;
+            const trades = [];
+
+            for (let i = 0; i < numTrades; i++) {
+                const margin = useDecreasing ? equity * riskPct : wallet * riskPct;
+                const position = margin * leverage;
+                const maintMargin = position * mmRate;
+
+                trades.push({
+                    num: i + 1,
+                    equity: equity,
+                    margin: margin,
+                    position: position,
+                    maintMargin: maintMargin
+                });
+
+                totalUsedMargin += margin;
+                totalPositionSize += position;
+                totalMaintMargin += maintMargin;
+
+                if (useDecreasing) {
+                    equity -= margin;
+                }
+            }
+
+            const marginPct = wallet > 0 ? (totalUsedMargin / wallet) * 100 : 0;
+            const marginRatio = wallet > 0 ? (totalMaintMargin / wallet) * 100 : 0;
+            const liqDistance = 100 - marginRatio;
+
+            // Update results
+            document.getElementById('total-margin').textContent = '$' + totalUsedMargin.toFixed(2);
+            document.getElementById('margin-percent').textContent = marginPct.toFixed(2) + '%';
+            document.getElementById('position-size').textContent = '$' + totalPositionSize.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('maint-margin').textContent = '$' + totalMaintMargin.toFixed(2);
+
+            const ratioEl = document.getElementById('margin-ratio');
+            ratioEl.textContent = marginRatio.toFixed(2) + '%';
+            ratioEl.className = 'result-value ' + (marginRatio >= 40 ? 'negative' : marginRatio >= 21 ? 'warning' : 'positive');
+
+            document.getElementById('liq-distance').textContent = liqDistance.toFixed(2) + '%';
+
+            // Risk gauge
+            const gaugeWidth = Math.min(marginRatio, 100);
+            document.getElementById('risk-gauge').style.width = gaugeWidth + '%';
+
+            const statusEl = document.getElementById('risk-status');
+            if (marginRatio >= 40) {
+                statusEl.className = 'risk-status danger';
+                statusEl.textContent = '🔴 DANGER - Critical margin level';
+            } else if (marginRatio >= 21) {
+                statusEl.className = 'risk-status blocked';
+                statusEl.textContent = '⛔ BLOCKED - Cannot open new positions';
+            } else if (marginRatio >= 15) {
+                statusEl.className = 'risk-status caution';
+                statusEl.textContent = '⚠️ CAUTION - High exposure';
+            } else {
+                statusEl.className = 'risk-status safe';
+                statusEl.textContent = '✅ SAFE - Ready for signals';
+            }
+
+            // Update table
+            const tbody = document.getElementById('margin-table-body');
+            if (tbody) {
+                tbody.innerHTML = '';
+                trades.forEach(t => {
+                    const row = tbody.insertRow();
+                    row.innerHTML = `
+                        <td>${t.num}</td>
+                        <td>$${t.equity.toFixed(2)}</td>
+                        <td>$${t.margin.toFixed(2)}</td>
+                        <td>$${t.position.toFixed(2)}</td>
+                        <td>$${t.maintMargin.toFixed(2)}</td>
+                    `;
+                });
+            }
+        }
+
+        function calculatePnl(fromMargin = true) {
+            const entry = parseFloat(document.getElementById('pnl-entry').value) || 0;
+            const exit = parseFloat(document.getElementById('pnl-exit').value) || 0;
+            const leverage = parseFloat(document.getElementById('pnl-leverage').value) || 20;
+            const marginInput = document.getElementById('pnl-margin');
+            const sizeInput = document.getElementById('pnl-size');
+            
+            let initialMargin = 0;
+            let positionSize = 0;
+            
+            if (fromMargin) {
+                initialMargin = parseFloat(marginInput.value) || 0;
+                positionSize = initialMargin * leverage;
+                sizeInput.value = positionSize.toFixed(2);
+            } else {
+                positionSize = parseFloat(sizeInput.value) || 0;
+                initialMargin = leverage > 0 ? positionSize / leverage : 0;
+                marginInput.value = initialMargin.toFixed(2);
+            }
+            
+            const quantity = entry > 0 ? positionSize / entry : 0;
+            const qtyHelper = document.getElementById('pnl-quantity-helper');
+            if (qtyHelper) qtyHelper.textContent = `Quantity: ${quantity.toFixed(4)} Koin`;
+
+            const includeFees = document.getElementById('pnl-include-fees').checked;
+            const feeRate = parseFloat(document.getElementById('pnl-fee-rate').value) / 100;
+
+            // Margin Warning Logic
+            const globalBalance = parseFloat(document.getElementById('global-balance').value) || 0;
+            const warningEl = document.getElementById('pnl-margin-warning');
+            if (warningEl) {
+                warningEl.style.display = (initialMargin > globalBalance) ? 'block' : 'none';
+            }
+
+            let pnl = 0;
+            if (pnlType === 'long') {
+                pnl = (exit - entry) * quantity;
+            } else {
+                pnl = (entry - exit) * quantity;
+            }
+
+            const pnlPct = positionSize > 0 ? (pnl / positionSize) * 100 : 0;
+            const roi = pnlPct * leverage;
+
+            const fees = includeFees ? (positionSize * feeRate * 2) : 0;
+            const netPnl = pnl - fees;
+
+            // Update results
+            const pnlEl = document.getElementById('pnl-result');
+            pnlEl.textContent = (pnl >= 0 ? '+' : '') + '$' + pnl.toFixed(2);
+            pnlEl.className = 'big-result-value ' + (pnl >= 0 ? 'positive' : 'negative');
+
+            document.getElementById('pnl-initial-margin').textContent = '$' + initialMargin.toFixed(2);
+
+            const pctEl = document.getElementById('pnl-percent');
+            pctEl.textContent = (pnlPct >= 0 ? '+' : '') + pnlPct.toFixed(2) + '%';
+            pctEl.className = 'result-value ' + (pnlPct >= 0 ? 'positive' : 'negative');
+
+            const roiEl = document.getElementById('pnl-roi');
+            roiEl.textContent = (roi >= 0 ? '+' : '') + roi.toFixed(2) + '%';
+            roiEl.className = 'result-value ' + (roi >= 0 ? 'positive' : 'negative');
+
+            document.getElementById('pnl-position-size').textContent = '$' + positionSize.toFixed(2);
+            document.getElementById('pnl-fees').textContent = '-$' + fees.toFixed(2);
+
+            const netEl = document.getElementById('pnl-net');
+            netEl.textContent = (netPnl >= 0 ? '+' : '') + '$' + netPnl.toFixed(2);
+            netEl.className = 'result-value ' + (netPnl >= 0 ? 'positive' : 'negative');
+
+            
+        }
+
+        
+
+        function calculateTarget(fromMargin = true) {
+            const entry = parseFloat(document.getElementById('target-entry').value) || 0;
+            const targetROI = parseFloat(document.getElementById('target-roi').value) || 0;
+            const leverage = parseFloat(document.getElementById('target-leverage').value) || 20;
+            const marginInput = document.getElementById('target-margin');
+            const sizeInput = document.getElementById('target-size');
+            
+            let initialMargin = 0;
+            let positionSize = 0;
+            
+            if (fromMargin) {
+                initialMargin = parseFloat(marginInput.value) || 0;
+                positionSize = initialMargin * leverage;
+                sizeInput.value = positionSize.toFixed(2);
+            } else {
+                positionSize = parseFloat(sizeInput.value) || 0;
+                initialMargin = leverage > 0 ? positionSize / leverage : 0;
+                marginInput.value = initialMargin.toFixed(2);
+            }
+            
+            const quantity = entry > 0 ? positionSize / entry : 0;
+            const qtyHelper = document.getElementById('target-quantity-helper');
+            if (qtyHelper) qtyHelper.textContent = `Quantity: ${quantity.toFixed(4)} Koin`;
+
+            const priceChangePct = leverage > 0 ? targetROI / leverage : 0;
+            let targetPrice = 0;
+
+            if (targetType === 'long') {
+                targetPrice = entry * (1 + priceChangePct / 100);
+            } else {
+                targetPrice = entry * (1 - priceChangePct / 100);
+            }
+
+            const priceMove = Math.abs(targetPrice - entry);
+            const unleveragedROI = priceChangePct;
+
+            
+            
+
+            // Margin Warning Logic
+            const globalBalance = parseFloat(document.getElementById('global-balance').value) || 0;
+            const warningEl = document.getElementById('target-margin-warning');
+            if (warningEl) {
+                warningEl.style.display = (initialMargin > globalBalance) ? 'block' : 'none';
+            }
+
+            // Update results
+            document.getElementById('target-price').textContent = '$' + targetPrice.toFixed(2);
+            document.getElementById('target-initial-margin').textContent = '$' + initialMargin.toFixed(2);
+
+            const changeEl = document.getElementById('target-change-pct');
+            changeEl.textContent = (targetType === 'long' ? '+' : '-') + Math.abs(priceChangePct).toFixed(2) + '%';
+            changeEl.className = 'result-value ' + (targetType === 'long' ? 'positive' : 'negative');
+
+            document.getElementById('target-roi-unlevered').textContent = unleveragedROI.toFixed(2) + '%';
+            document.getElementById('target-move-usd').textContent = '$' + priceMove.toFixed(2);
+
+            
+        }
+
+        
+
+        function calculateLiquidation() {
+            const entry = parseFloat(document.getElementById('liq-entry').value) || 0;
+            const quantity = parseFloat(document.getElementById('liq-quantity').value) || 0;
+            const balance = parseFloat(document.getElementById('liq-balance').value) || 0;
+            const leverage = parseFloat(document.getElementById('liq-leverage').value) || 20;
+            const mmRate = parseFloat(document.getElementById('liq-mm-rate').value) / 100;
+
+            
+            
+            const maintMargin = positionSize * mmRate;
+
+            let liqPrice = 0;
+
+            if (liqMode === 'cross') {
+                const side = liqType === 'long' ? 1 : -1;
+                const denominator = (side * quantity - (quantity * mmRate));
+                liqPrice = denominator !== 0 ? (maintMargin - balance + (side * quantity * entry)) / denominator : 0;
+            } else {
+                if (liqType === 'long') {
+                    liqPrice = entry * (1 - (1 / leverage) + mmRate);
+                } else {
+                    liqPrice = entry * (1 + (1 / leverage) - mmRate);
+                }
+            }
+
+            const distUsd = Math.abs(liqPrice - entry);
+            const distPct = entry > 0 ? (distUsd / entry) * 100 : 0;
+
+            // Update results
+            const liqEl = document.getElementById('liq-price');
+            liqEl.textContent = '$' + liqPrice.toFixed(2);
+            liqEl.className = 'big-result-value negative';
+
+            const distPctEl = document.getElementById('liq-dist-pct');
+            distPctEl.textContent = distPct.toFixed(2) + '%';
+            distPctEl.className = 'result-value ' + (distPct < 5 ? 'negative' : distPct < 15 ? 'warning' : 'positive');
+
+            document.getElementById('liq-dist-usd').textContent = '$' + distUsd.toFixed(2);
+            document.getElementById('liq-position-size').textContent = '$' + positionSize.toFixed(2);
+            document.getElementById('liq-initial-margin').textContent = '$' + initialMargin.toFixed(2);
+            document.getElementById('liq-maint-margin').textContent = '$' + maintMargin.toFixed(2);
+
+            // Margin Warning Logic
+            const globalBalance = parseFloat(document.getElementById('global-balance').value) || 0;
+            const warningEl = document.getElementById('liq-margin-warning');
+            if (warningEl) {
+                warningEl.style.display = (initialMargin > globalBalance) ? 'block' : 'none';
+            }
+
+            
+        }
+
+        
+
+        // --- LIVE PRICE ENGINE ---
+
+        function setLiveMode(mode) {
+            isLive = mode;
+            document.getElementById('mode-live').classList.toggle('active', isLive);
+            document.getElementById('mode-offline').classList.toggle('active', !isLive);
+
+            if (isLive) {
+                currentCoin = document.getElementById('global-coin').value.trim().toUpperCase() || '1000PEPEUSDT';
+                connectWebSocket();
+            } else {
+                if (binanceWs) {
+                    binanceWs.onclose = null; // Cegah loop reconnect 
+                    binanceWs.close();
+                }
+                document.getElementById('live-dot').classList.remove('active');
+                document.getElementById('live-status-text').textContent = 'OFFLINE';
+                document.getElementById('live-status-text').style.color = '#848e9c';
+            }
+        }
+
+        function connectWebSocket() {
+            if (binanceWs) {
+                binanceWs.onclose = null; // Cegah loop reconnect tabrakan
+                binanceWs.close();
+            }
+
+            const symbol = currentCoin.toLowerCase();
+            document.getElementById('live-status-text').textContent = 'CONNECTING...';
+            document.getElementById('live-status-text').style.color = '#f0b90b';
+
+            binanceWs = new WebSocket(`wss://fstream.binance.com/ws/${symbol}@ticker`);
+
+            binanceWs.onopen = () => {
+                document.getElementById('live-dot').classList.add('active');
+                document.getElementById('live-status-text').textContent = 'CONNECTED';
+                document.getElementById('live-status-text').style.color = '#0ecb81';
+            };
+
+            binanceWs.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+                const price = parseFloat(data.c);
+                if (isNaN(price)) return;
+
+                const priceEl = document.getElementById('global-price');
+                const oldPrice = parseFloat(priceEl.textContent) || 0;
+
+                // Menggunakan SSOT Precision
+                let dec = window.getPrecisionForAsset ? window.getPrecisionForAsset(price) : 4;
+
+                priceEl.textContent = price.toFixed(dec);
+                priceEl.className = 'price-ticker ' + (price > oldPrice ? 'up' : price < oldPrice ? 'down' : '');
+
+                if (isLive) {
+                    syncLivePrice(price);
+                }
+            };
+
+            binanceWs.onclose = () => {
+                document.getElementById('live-dot').classList.remove('active');
+                if (isLive) {
+                    document.getElementById('live-status-text').textContent = 'RECONNECTING...';
+                    setTimeout(connectWebSocket, 3000);
+                }
+            };
+
+            binanceWs.onerror = (err) => {
+                console.error("WS Error:", err);
+                document.getElementById('live-status-text').textContent = 'ERROR';
+                document.getElementById('live-status-text').style.color = '#f6465d';
+            };
+        }
+
+        function syncLivePrice(price) {
+            lastPrice = price;
+
+            // Tab 2: PnL - Exit Price
+            const pnlExit = document.getElementById('pnl-exit');
+            if (document.activeElement !== pnlExit) {
+                pnlExit.value = price;
+                calculatePnl();
+            }
+
+            // Market Entry Sync
+            if (isSyncEntry) {
+                const pnlEntry = document.getElementById('pnl-entry');
+                if (document.activeElement !== pnlEntry) {
+                    pnlEntry.value = price;
+                    calculatePnl();
+                }
+
+                const targetEntry = document.getElementById('target-entry');
+                if (document.activeElement !== targetEntry) {
+                    targetEntry.value = price;
+                    calculateTarget();
+                }
+
+                const liqEntry = document.getElementById('liq-entry');
+                if (document.activeElement !== liqEntry) {
+                    liqEntry.value = price;
+                    calculateLiquidation();
+                }
+
+                const roaEntry = document.getElementById('roa-entry');
+                if (roaEntry && document.activeElement !== roaEntry && typeof calculateRoa === 'function') {
+                    roaEntry.value = price;
+                    calculateRoa();
+                }
+            }
+        }
+
+        function toggleSyncEntry() {
+            isSyncEntry = document.getElementById('sync-entry').checked;
+            if (isSyncEntry && lastPrice > 0) {
+                syncLivePrice(lastPrice);
+            }
+        }
+
+        function syncGlobalBalance() {
+            const balance = document.getElementById('global-balance').value;
+
+            // Sync to Tab 1 (Margin Sim)
+            const marginWallet = document.getElementById('margin-wallet');
+            if (marginWallet) {
+                marginWallet.value = balance;
+                updateRiskDisplay();
+                calculateMargin();
+            }
+
+            // Sync to Tab 4 (Liquidation)
+            const liqBalance = document.getElementById('liq-balance');
+            if (liqBalance) {
+                liqBalance.value = balance;
+                calculateLiquidation();
+            }
+        }
+
+        function updateNotionalInfo(tab, size) {
+            const el = document.getElementById(tab + '-notional-info');
+            if (el) el.textContent = '≈ $' + size.toFixed(2);
+        }
+
+        // Global Event Listeners
+        document.getElementById('global-coin').addEventListener('change', () => {
+            const newCoin = document.getElementById('global-coin').value.trim().toUpperCase();
+            if (newCoin && newCoin !== currentCoin) {
+                currentCoin = newCoin;
+                if (window.fetchAssetPrecision) window.fetchAssetPrecision(currentCoin);
+                if (isLive) connectWebSocket();
+                else {
+                    document.getElementById('global-price').textContent = '---';
+                    document.getElementById('global-price').className = 'price-ticker';
+                }
+            }
+        });
+
+        document.getElementById('global-balance').addEventListener('input', syncGlobalBalance);
+
+        // Initialize on load
+        window.onload = function () {
+            updateRiskDisplay();
+            updateMMDisplay();
+            syncGlobalBalance();
+
+            // Initial calcs
+            calculateMargin();
+            calculatePnl();
+            calculateTarget();
+            calculateLiquidation();
+
+            // Show config info on load (non-blocking)
+            autoFillFromConfig(true);
+        };
+
+        // AUTO-FILL FROM BOT CONFIG
+        async function autoFillFromConfig(silentMode = false) {
+            try {
+                const res = await fetch('/api/strategy-config');
+                const cfg = await res.json();
+                const lev = cfg.leverage || cfg.defaultLeverage || 21;
+                const riskPct = cfg.riskPerTrade || cfg.marginPerTrade || 1;
+                const preset = cfg._activePreset || cfg.activePreset || 'unknown';
+
+                // Update info bar
+                const infoEl = document.getElementById('calc-config-info');
+                if (infoEl) infoEl.textContent = `Preset: ${preset.toUpperCase()} | Lev: ${lev}x | Risk: ${riskPct}%`;
+
+                if (!silentMode) {
+                    // Fill margin-leverage slider
+                    const levSlider = document.getElementById('margin-leverage');
+                    if (levSlider) {
+                        levSlider.value = Math.min(lev, 125);
+                        updateLeverageDisplay('margin');
+                    }
+                    // Fill pnl-leverage slider
+                    const pnlLev = document.getElementById('pnl-leverage');
+                    if (pnlLev) {
+                        pnlLev.value = Math.min(lev, 125);
+                        updateLeverageDisplay('pnl');
+                    }
+                    // Fill risk slider
+                    const riskSlider = document.getElementById('margin-risk');
+                    if (riskSlider) {
+                        riskSlider.value = Math.max(0.5, Math.min(riskPct, 10));
+                        updateRiskDisplay();
+                    }
+                    calculateMargin();
+                    calculatePnl();
+                    alert(`✅ Auto-filled from config:\nPreset: ${preset.toUpperCase()}\nLeverage: ${lev}x\nRisk/Trade: ${riskPct}%`);
+                }
+            } catch (e) {
+                if (!silentMode) alert('❌ Could not load config: ' + e.message);
+                const infoEl = document.getElementById('calc-config-info');
+                if (infoEl) infoEl.textContent = 'Config unavailable';
+            }
+        }
+
+                function calculateSizer() {
+            const equity = parseFloat(document.getElementById('sizer-equity').value) || 0;
+            const riskPct = parseFloat(document.getElementById('sizer-risk-pct').value) || 0;
+            const entry = parseFloat(document.getElementById('sizer-entry').value) || 0;
+            const sl = parseFloat(document.getElementById('sizer-sl').value) || 0;
+
+            const maxLossUsd = equity * (riskPct / 100);
+            document.getElementById('sizer-risk-usd').value = maxLossUsd.toFixed(2);
+
+            const warningEl = document.getElementById('sizer-warning');
+            if (warningEl) {
+                warningEl.style.display = (riskPct > 2.0) ? 'block' : 'none';
+            }
+
+            let slDistPct = 0;
+            let maxSize = 0;
+            let qty = 0;
+            let reqMargin = 0;
+            let recLev = 1;
+
+            if (entry > 0 && sl > 0 && entry !== sl) {
+                slDistPct = Math.abs(entry - sl) / entry;
+                
+                // Position Size = Risk / SL Distance %
+                maxSize = maxLossUsd / slDistPct;
+                qty = maxSize / entry;
+                
+                // Leverage calculation: Try to keep margin reasonable, e.g. 10x leverage
+                recLev = Math.min(125, Math.max(1, Math.ceil(maxSize / (equity * 0.1)))); // Try to use max 10% equity for margin
+                reqMargin = maxSize / recLev;
+            }
+
+            const distDisplay = slDistPct * 100;
+            const distEl = document.getElementById('sizer-res-dist');
+            if (distEl) {
+                distEl.textContent = distDisplay.toFixed(2) + '%';
+            }
+
+            document.getElementById('sizer-res-size').textContent = '$' + maxSize.toFixed(2);
+            document.getElementById('sizer-res-qty').textContent = qty.toFixed(4);
+            document.getElementById('sizer-res-margin').textContent = '$' + reqMargin.toFixed(2);
+            document.getElementById('sizer-res-lev').textContent = recLev + 'x';
+        }
+        
+        // Initial setup for Risk Sizer
+        document.getElementById('global-balance').addEventListener('input', () => {
+            const bal = document.getElementById('global-balance').value;
+            const sizerEq = document.getElementById('sizer-equity');
+            if(sizerEq) {
+                sizerEq.value = bal;
+                if(currentTab === 'sizer') calculateSizer();
+            }
+        });
+
+
+        // Logika Hitung Scaling Out Profit
+        let scalePosType = 'long';
+
+        function setScaleType(type) {
+            scalePosType = type;
+            document.getElementById('scale-type-long').classList.toggle('active', type === 'long');
+            document.getElementById('scale-type-short').classList.toggle('active', type === 'short');
+            calculateScale();
+        }
+
+        function autoRecommendScale() {
+            let entry = parseFloat(document.getElementById('scale-entry').value) || 0;
+
+            // Jika entry masih kosong, coba ambil harga LIVE (misal untuk plan entry baru)
+            if (entry === 0 || isNaN(entry)) {
+                const globalPrice = parseFloat(document.getElementById('global-price').textContent);
+                if (!isNaN(globalPrice) && globalPrice > 0) {
+                    entry = globalPrice;
+                    document.getElementById('scale-entry').value = entry;
+                } else {
+                    alert('Mohon isi Entry Price secara manual ATAU nyalakan Mode Live agar bot mencarikan angka saat ini!');
+                    return;
+                }
+            }
+
+            // Default Proyeksi Buaya (Berbasis Rata-rata Volatilitas Ayunan Kripto):
+            // TP1: Pembebasan Margin Cepat/Scalping (+0.41%)
+            // TP2: Rata-rata Ayunan Menengah (+1.77%)
+            // TP3: Tangkapan Ekor Buaya / Moonboy (+3.96%)
+            const v1 = 0.0041;
+            const v2 = 0.0177;
+            const v3 = 0.0396;
+
+            let tp1, tp2, tp3;
+            if (scalePosType === 'long') {
+                tp1 = entry * (1 + v1);
+                tp2 = entry * (1 + v2);
+                tp3 = entry * (1 + v3);
+            } else {
+                tp1 = entry * (1 - v1);
+                tp2 = entry * (1 - v2);
+                tp3 = entry * (1 - v3);
+            }
+
+            // Menggunakan SSOT Precision
+            let dec = window.getPrecisionForAsset ? window.getPrecisionForAsset(entry) : 4;
+
+            document.getElementById('scale-tp1-price').value = tp1.toFixed(dec);
+            document.getElementById('scale-tp2-price').value = tp2.toFixed(dec);
+            document.getElementById('scale-tp3-price').value = tp3.toFixed(dec);
+
+            // Standard Scale Size: 50% => 30% => 20%
+            document.getElementById('scale-tp1-pct').value = 50;
+            document.getElementById('scale-tp2-pct').value = 30;
+
+            calculateScale();
+        }
+
+        function calculateScale() {
+            const entry = parseFloat(document.getElementById('scale-entry').value) || 0;
+            const totalSize = parseFloat(document.getElementById('scale-size').value) || 0;
+
+            const tp1Price = parseFloat(document.getElementById('scale-tp1-price').value) || 0;
+            let tp1Pct = parseFloat(document.getElementById('scale-tp1-pct').value) || 0;
+
+            const tp2Price = parseFloat(document.getElementById('scale-tp2-price').value) || 0;
+            let tp2Pct = parseFloat(document.getElementById('scale-tp2-pct').value) || 0;
+
+            let tp3Pct = Math.max(0, 100 - tp1Pct - tp2Pct);
+            document.getElementById('scale-tp3-pct').value = tp3Pct;
+            const tp3Price = parseFloat(document.getElementById('scale-tp3-price').value) || 0;
+
+            if (tp1Pct + tp2Pct > 100) {
+                document.getElementById('scale-warning').style.display = 'block';
+            } else {
+                document.getElementById('scale-warning').style.display = 'none';
+            }
+
+            const size1 = totalSize * (tp1Pct / 100);
+            const size2 = totalSize * (tp2Pct / 100);
+            const size3 = totalSize * (tp3Pct / 100);
+
+            const mult = scalePosType === 'long' ? 1 : -1;
+            const pnl1 = (tp1Price - entry) * size1 * mult;
+            const pnl2 = (tp2Price - entry) * size2 * mult;
+            const pnl3 = (tp3Price - entry) * size3 * mult;
+
+            const fundingFee = parseFloat(document.getElementById('scale-funding-fee').value) || 0;
+
+            const formatMoney = (val) => {
+                let prefix = val > 0 ? '+' : '';
+                return prefix + '$' + val.toFixed(2);
+            };
+
+            const setColor = (el, val) => {
+                el.textContent = formatMoney(val);
+                el.className = 'result-value ' + (val > 0 ? 'positive' : (val < 0 ? 'negative' : ''));
+                el.style.color = val > 0 ? '#0ecb81' : (val < 0 ? '#f6465d' : '#fcd535');
+            };
+
+            document.getElementById('scale-res-tp1-pct').textContent = tp1Pct;
+            document.getElementById('scale-res-tp1-size').textContent = size1.toFixed(3);
+            document.getElementById('scale-res-tp1-price').textContent = tp1Price;
+            setColor(document.getElementById('scale-res-tp1-pnl'), pnl1);
+
+            document.getElementById('scale-res-tp2-pct').textContent = tp2Pct;
+            document.getElementById('scale-res-tp2-size').textContent = size2.toFixed(3);
+            document.getElementById('scale-res-tp2-price').textContent = tp2Price;
+            setColor(document.getElementById('scale-res-tp2-pnl'), pnl2);
+
+            document.getElementById('scale-res-tp3-pct').textContent = tp3Pct;
+            document.getElementById('scale-res-tp3-size').textContent = size3.toFixed(3);
+            document.getElementById('scale-res-tp3-price').textContent = tp3Price;
+            setColor(document.getElementById('scale-res-tp3-pnl'), pnl3);
+
+            setColor(document.getElementById('scale-res-funding-fee'), fundingFee);
+
+            const totalPnl = pnl1 + pnl2 + pnl3 + fundingFee;
+            setColor(document.getElementById('scale-total-pnl'), totalPnl);
+            document.getElementById('scale-total-pnl').style.fontSize = "32px";
+        }
+
+        async function fetchFundingFee() {
+            const symbol = typeof currentCoin !== 'undefined' && currentCoin ? currentCoin.toUpperCase() : '1000PEPEUSDT';
+            const totalSize = parseFloat(document.getElementById('scale-size').value) || 0;
+            const entry = parseFloat(document.getElementById('scale-entry').value) || 0;
+
+            if (totalSize === 0) {
+                alert("Mohon isi Total Size (Koin) terlebih dahulu untuk menghitung fee!");
+                return;
+            }
+
+            document.getElementById('scale-funding-info').textContent = "⏳ Mengambil data Funding Rate dari Binance...";
+
+            try {
+                const response = await fetch(`https://fapi.binance.com/fapi/v1/premiumIndex?symbol=${symbol}`);
+                const data = await response.json();
+
+                if (data && data.lastFundingRate) {
+                    const fundingRate = parseFloat(data.lastFundingRate);
+                    const markPrice = parseFloat(data.markPrice) || entry;
+                    const positionNotional = totalSize * markPrice;
+
+                    // Aturan Umum Funding Fee:
+                    // Rate (+) = Long bayar ke Short
+                    // Rate (-) = Short bayar ke Long
+                    const mult = scalePosType === 'long' ? 1 : -1;
+
+                    // Rumus net PnL Trader = -(Tipe Posisi) * (Notional) * (Funding Rate)
+                    const projectedFee = -1 * mult * positionNotional * fundingRate;
+
+                    document.getElementById('scale-funding-fee').value = projectedFee.toFixed(3);
+
+                    const ratePct = (fundingRate * 100).toFixed(4) + '%';
+                    document.getElementById('scale-funding-info').innerHTML = `Tingkat Rate Saat Ini: <span style="color:${fundingRate > 0 ? '#f6465d' : '#0ecb81'}; font-weight: 600;">${ratePct}</span> | <i>Proyeksi 1x siklus terhitung.</i>`;
+
+                    calculateScale();
+                } else {
+                    throw new Error('Rate tidak valid');
+                }
+            } catch (e) {
+                console.error(e);
+                document.getElementById('scale-funding-info').innerHTML = `<span style="color:#f6465d;">❌ Gagal mengambil data.</span> Coba lagi nanti.`;
+            }
+        }
+
+        // Tambahkan trigger hitung awal di window.onload (opsional)
+        calculateScale();
+        // calculateDca();
+
+        // --- ROA CALCULATOR ENGINE ---
+        let roaType = 'long';
+        function setRoaType(type) {
+            roaType = type;
+            document.getElementById('roa-long').classList.toggle('active', type === 'long');
+            document.getElementById('roa-short').classList.toggle('active', type === 'short');
+            calculateRoa();
+        }
+
+        function calculateRoa() {
+            const globalAsset = parseFloat(document.getElementById('roa-global-asset').value) || 0;
+            const entry = parseFloat(document.getElementById('roa-entry').value) || 0;
+            const exit = parseFloat(document.getElementById('roa-exit').value) || 0;
+            const quantity = parseFloat(document.getElementById('roa-quantity').value) || 0;
+            const leverage = parseFloat(document.getElementById('roa-leverage').value) || 20;
+
+            const notional = entry * quantity;
+            const margin = leverage > 0 ? notional / leverage : 0;
+
+            const infoEl = document.getElementById('roa-notional-info');
+            if (infoEl) infoEl.textContent = '≈ $' + notional.toFixed(2);
+
+            let pnl = 0;
+            if (roaType === 'long') {
+                pnl = (exit - entry) * quantity;
+            } else {
+                pnl = (entry - exit) * quantity;
+            }
+
+            const roi = margin > 0 ? (pnl / margin) * 100 : 0;
+            const roa = globalAsset > 0 ? (pnl / globalAsset) * 100 : 0;
+
+            const formatMoney = (val) => {
+                let prefix = val >= 0 ? '+' : '';
+                return prefix + '$' + val.toFixed(2);
+            };
+
+            const formatPct = (val) => {
+                let prefix = val >= 0 ? '+' : '';
+                return prefix + val.toFixed(2) + '%';
+            };
+
+            const roaEl = document.getElementById('roa-result-roa');
+            if (roaEl) {
+                roaEl.textContent = formatPct(roa);
+                roaEl.className = 'big-result-value ' + (roa >= 0 ? 'positive' : 'negative');
+                roaEl.style.color = roa >= 0 ? '#0ecb81' : '#f6465d';
+            }
+
+            const pnlEl = document.getElementById('roa-result-pnl');
+            if (pnlEl) {
+                pnlEl.textContent = formatMoney(pnl);
+                pnlEl.className = 'result-value ' + (pnl >= 0 ? 'positive' : 'negative');
+            }
+
+            const marginEl = document.getElementById('roa-result-margin');
+            if (marginEl) marginEl.textContent = '$' + margin.toFixed(2);
+
+            const roiEl = document.getElementById('roa-result-roi');
+            if (roiEl) {
+                roiEl.textContent = formatPct(roi);
+                roiEl.className = 'result-value ' + (roi >= 0 ? 'positive' : (roi < 0 ? 'negative' : ''));
+            }
+
+            const analogyRoi = document.getElementById('roa-analogy-roi');
+            if (analogyRoi) analogyRoi.textContent = roi >= 0 ? '+' + roi.toFixed(2) : roi.toFixed(2);
+
+            const analogyRoa = document.getElementById('roa-analogy-roa');
+            if (analogyRoa) analogyRoa.textContent = roa >= 0 ? '+' + roa.toFixed(2) : roa.toFixed(2);
+        }
+
+        // Initial calc if tab exists
+        if (document.getElementById('roa-tab')) calculateRoa();
+
+    </script>
+</body>
+
+</html>

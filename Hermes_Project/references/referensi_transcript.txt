@@ -1,0 +1,6260 @@
+Search transcript
+
+Chapter 1: What We're Building (Full Overview)
+
+0:00
+
+So, you upload a PDF, one agent stores it, one extracts
+full structured notes, one generates a quiz, one tracks
+your deadlines, and a full mission control
+
+0:08
+
+8 seconds
+
+dashboard that ties it all together. Six independent 
+Hermes agents working together in one steady setup 
+system. And we're going to build this from the
+
+0:16
+
+16 seconds
+
+scratch. What's up? It's Larry here. In this video, I'm 
+showing you exactly how to build a Hermes research or 
+student companion. This is a six agents system
+
+0:26
+
+26 seconds
+
+coordinated by a top level orchestrator on Telegram 
+with five specialist agents living on discord vault scholar 
+quiz
+
+0:32
+
+32 seconds
+
+master planner and dev. Each of these agents have 
+their own role, their own rules and their own set of 
+instructions.
+
+0:39
+
+39 seconds
+
+On top of that, we are building a mission control 
+dashboard which gives you a full overview of everything 
+the agents are doing. You can chat with the
+
+
+0:46
+
+46 seconds
+
+agents directly on the dashboard. You can see which 
+actions the agents are taking, which AI model they are 
+using and how many tasks they completed on that day. 
+We would collect the whole
+
+0:55
+
+55 seconds
+
+setup to a dedicated Discord server where every agent 
+gets their own channel. That means that you talk to 
+your developer directly, you talk to your planner directly 
+and each agent has
+
+1:04
+
+1 minute, 4 seconds
+
+their own space. And then once everything is in place, 
+we will link them all together so that one action from 
+you sets the whole chain in motion.
+
+1:11
+
+1 minute, 11 seconds
+
+You upload a file, it triggers the first agent. After that, 
+that agent hands of f to the next agent all the way down 
+the line in a fully automated flow. If
+
+1:18
+
+1 minute, 18 seconds
+
+you've never worked with Hermes or a VPS before, 
+don't worry. My tutorials are completely beginner 
+friendly. So, by the end of the video, you would have a 
+fully
+
+1:25
+
+1 minute, 25 seconds
+
+working agentic research and student companion. And 
+even if you're not a researcher or a student, the system 
+that we are building here, the document injection, 
+agents pipeline, and a live
+
+1:34            
+
+
+1 minute, 34 seconds
+
+dashboard, you can basically break it down and rebuild 
+it for your own use case. All right, let's kick of f with a 
+live demo. As an example, I have this
+
+Chapter 2: Live Demo — 6-Agent Agentic Pipeline
+
+1:42
+
+1 minute, 42 seconds
+
+lecture note on the introduction of cell biology which 
+includes the weekly lecture schedule, the lab session 
+dates, assignments deadline, examination dates,
+
+1:50
+
+1 minute, 50 seconds
+
+the lecturer's name, and the main content which is the 
+lecture. So what we're going to do is we're going to 
+come to the mission control dashboard, come to the 
+upload tab, and all we have to do
+
+1:59
+
+1 minute, 59 seconds
+
+is to just create a new subject called biology. Then 
+afterwards, we're going to drop our lecture notes. Then 
+all     we have to do is to just start the pipeline. We
+
+2:07
+
+2 minutes, 7 seconds
+
+get a notification that Bill who is the main agent is 
+coordinating all the agents to basically start their work. 
+And immediately the pipeline starts.
+
+2:14
+
+2 minutes, 14 seconds
+
+Bill who is the boss sends us a notification that the 
+pipeline has started. The scan agent vault is triggered 
+who is going to take the
+
+2:22
+
+2 minutes, 22 seconds
+
+lecture notes and store it in a secure location. So vault 
+was done in 30 seconds and now he's triggered the 
+
+
+next agent scholar who is going to read the
+
+2:30
+
+2 minutes, 30 seconds
+
+lecture notes, extract the content and put it in a well 
+structured markdown format that the other agents can 
+work with. Scholar is also done in 21 seconds
+
+2:38
+
+2 minutes, 38 seconds
+
+and he's triggered then quiz master who is going to 
+read the markdown files that scholar generated from 
+the lecture script and he's going to generates quizzes 
+out of them. Then planner is
+
+2:47
+
+2 minutes, 47 seconds
+
+also done with assessing all the deadlines, exams and 
+lecture notes and lecture times in the document. Now 
+what we're going to do is we're going to come to the 
+dashboard and we're going to
+
+2:55
+
+2 minutes, 55 seconds
+
+reload the dashboard. I'm going to create a new subject 
+called biology and after that I'm going to drop the 
+lecture notes in this section. When that is done I'm 
+going to trigger the entire
+
+3:03
+
+3 minutes, 3 seconds
+
+pipeline. We get a notification that Bill who is the boss 
+is coordinating all the agents to get to work. And 
+immediately Bill who is the boss sends
+
+3:11
+
+3 minutes, 11 seconds
+
+me a notification on Telegram that hey the pipeline has 
+started with the subject biology and this PDF and Bill 
+triggered the first agent vault who is
+
+3:20            
+
+
+3 minutes, 20 seconds
+
+taking the PDF that we uploaded and then putting it into 
+a save location that the other agents can work with. So 
+Walt finished his task in 50 seconds and now
+
+3:28
+
+3 minutes, 28 seconds
+
+the next agent scholar is triggered and create a 
+structured markdown file from it that the other agents 
+can easily read and work on. So scholar is also 
+complete. His job is the most tedious.
+
+3:38
+
+3 minutes, 38 seconds
+
+Hence he needed about 3 minutes to get this done. And 
+after that this also triggered quiz master who is looking 
+at the structured notes that scholar worked
+
+3:45
+
+3 minutes, 45 seconds
+
+on to generate quizzes that we can train for instance 
+before an exam. And here quiz master found the notes 
+that scholar worked on. So now quiz master is also
+
+3:53
+
+3 minutes, 53 seconds
+
+done. He generated the quizzes and saved the uned 
+dedicated quizzes folder. In the next and final stage is 
+going to be planner who is going to look at the
+
+4:01
+
+4 minutes, 1 second
+
+lecture notes and see if there are any relevant dates like 
+lecture times, exercise deadlines, exam dates and stuff 
+like that. And now planner is also done
+
+4:09
+
+4 minutes, 9 seconds
+
+and the full pipeline is complete. Let's come to the 
+dashboard and see everything that we just did. Now on 
+the homepage on the overview page we see the 
+
+
+number of
+
+Chapter 3: Mission Control Dashboard 
+Walkthrough
+
+4:16
+
+4 minutes, 16 seconds
+
+subjects that we have in the system the number of 
+notes files that has been created the number of quizzes 
+that we have and the number of tasks that the agents 
+have performed. On this side here
+
+4:25
+
+4 minutes, 25 seconds
+
+you have an agent breakdown where you see a 
+distribution from a pie chart the activities that the 
+agents are doing so that you can directly see which 
+agent has been more active. Here I have dev to
+
+4:34
+
+4 minutes, 34 seconds
+
+be more active because he's been doing most of the 
+building when I was setting this up. And on the right 
+side you have a 7-day activity heat map where you can 
+basically see the activities of all the
+
+4:42
+
+4 minutes, 42 seconds
+
+agents in one go. The brighter the spot, the more active 
+the agent was in that hour. You have your calendar 
+here. When you come down here, you have a 30-day
+
+4:49
+
+4 minutes, 49 seconds
+
+activity log where you can basically see where your 
+agents were most active. When you come to the activity 
+tab, you basically get even more information on
+
+4:57
+
+4 minutes, 57 seconds
+
+all the agents, the roles, the number of tasks that they 
+
+
+perform, the task distribution, the AI models that they 
+using for their task, and a detailed information of all the 
+things that they
+
+5:06
+
+5 minutes, 6 seconds
+
+did. So, for the pipeline that we just tested, you see that 
+every agent logged what they did. So quiz master said 
+that he generated the practice quiz scholar
+
+5:13
+
+5 minutes, 13 seconds
+
+generated the PDF lecture notes vault logged inventory 
+and everything that the agent did they locked down. 
+
+When you come to the chat section here you can
+
+5:21
+
+5 minutes, 21 seconds
+
+directly chat with all the agents. So I can send for 
+instance Bill a message hey how are you and Bill 
+responded right in the dashboard. So you do not need 
+to     go
+
+5:29
+
+5 minutes, 29 seconds
+
+to telegram or discord to talk to the agents you can talk 
+to them directly on this dashboard. When you come to 
+the upload section, that is where basically you upload a 
+lecture notes and this
+
+5:37
+
+5 minutes, 37 seconds
+
+triggers the whole casket of events going through vault 
+going through bill vault scholar quiz master and 
+planner.
+
+5:43
+
+5 minutes, 43 seconds
+
+And then when you come to the library tab, the idea 
+here is that for instance when you select a subject like 
+biology, you basically can see the structured lecture 
+
+
+note. And this is beautiful guys
+
+5:52
+
+5 minutes, 52 seconds
+
+like look at how detailed the structured lecture notes 
+that scholar worked on.
+
+5:55
+
+5 minutes, 55 seconds
+
+You see exactly all the things that were in the PDF but 
+in a better format that the agents can read. Now 
+remember when agents are reading markdown files it's
+
+6:03
+
+6 minutes, 3 seconds
+
+way better and cleaner for them than reading full-blown 
+PDFs and that is why we created this lecture notes and 
+this also saves on AI tokens. When we come to
+
+6:11
+
+6 minutes, 11 seconds
+
+the research tab whatever you want to research you 
+can just put it here. For instance for instance a title how 
+PhD students are using AI and automation to
+
+6:19
+
+6 minutes, 19 seconds
+
+improve their research workflow and the topic is the 
+kind of tools that the researchers are using to improve 
+the quality of the academic research. Now this can be 
+any research that you want
+
+6:27
+
+6 minutes, 27 seconds
+
+to do. After that just click on start research. Now what 
+this is going to do is it's going to trigger one of the 
+specialized agents like scholar who is going to do this 
+research. Let me wait
+
+6:35
+
+6 minutes, 35 seconds
+
+for the research to be done and scholar is done with the 
+
+
+research. On the right section here you see that the 
+research is completed. When I click on this and I scroll 
+down you see a well ststructured
+
+6:44
+
+6 minutes, 44 seconds
+
+research that scholar did with an executive summary, 
+key findings, evidence and sources with all the 
+references that he used for the research
+
+6:52
+
+6 minutes, 52 seconds
+
+including study notes and everything that would make 
+your life easier in your research. Now I do have a PhD in 
+chemistry and I wish that I had a tool
+
+6:59
+
+6 minutes, 59 seconds
+
+like this when I was doing my research because it 
+would have really facilitated the kind of research that I 
+did. On the left side here we have the practice. Now 
+here the idea is that you just select a
+
+7:08
+
+7 minutes, 8 seconds
+
+subject and the questions that quiz master generated 
+you can train on. You can select for instance the one 
+that we just did with biology and then you can click 
+start quiz and then we have the
+
+7:16
+
+7 minutes, 16 seconds
+
+practice tab where basically you can select the subjects 
+and then the quiz and the you can train the quizzes that 
+quiz master worked on. For instance, when I select this 
+one and I click start
+
+7:25
+
+7 minutes, 25 seconds
+
+a quiz, you can see that it starts the quiz. I can pick my 
+answer. If it's wrong, it tells you the right answer.
+
+
+7:30
+
+7 minutes, 30 seconds
+
+And you can do that for all the quizzes that were 
+generated. And every time you need something fresh, 
+you   can just tell quiz master to generate a new quiz for
+
+7:38
+
+7 minutes, 38 seconds
+
+you. Then we have the planner tab. Now here you just 
+select a subject like biology where we just uploaded the 
+lecture notes. And then you can see that
+
+7:45
+
+7 minutes, 45 seconds
+
+you have a detailed summary of all the classes that you 
+have today, your weekly time table, the deadlines that 
+you have and the exams that you also have. And
+
+7:52
+
+7 minutes, 52 seconds
+
+here as well you can tell Bill who is orchestrator send 
+you a morning digest every day where Bill can tell you 
+the temperature of the day the number of
+
+7:59
+
+7 minutes, 59 seconds
+
+lectures that you have on that day and the deadlines 
+that you have to take care of and then with this guys 
+you have a full workflow that would really help you in 
+your research or your academic
+
+8:08
+
+8 minutes, 8 seconds
+
+activities. Now let's get into the build. So the first thing 
+that we're going to have to do is to get a system on 
+which we want to run Hemis agent on.
+
+Chapter 4: Best VPS for Hermes Agents in 2026
+
+8:15
+
+8 minutes, 15 seconds
+
+And here are two options out there primarily. either you 
+
+
+want to run this at home on your home PC or you want 
+to run it on a hosted server elsewhere.
+
+8:23
+
+8 minutes, 23 seconds
+
+Now, if you do have a mini PC at home or for instance a 
+Raspberry Pi, you can flash this with YUbuntu and you 
+can do basically the same thing that we're
+
+8:31
+
+8 minutes, 31 seconds
+
+going to do here. The skin option is where you get a 
+server you rent to run this on. So I personally go with 
+this approach because one my internet connectivity at 
+home is quite horrible
+
+8:40
+
+8 minutes, 40 seconds
+
+and I typically prefer to run such systems of f my home 
+net so that in case there's a security breach I do not 
+have anything affected from my home net. But
+
+8:48
+
+8 minutes, 48 seconds
+
+of course this also comes with an option that you're 
+going to have to pay monthly for what is called a VPS. 
+A VPS means a virtual private server that you host
+
+8:56
+
+8 minutes, 56 seconds
+
+somewhere or you rent somewhere and use to run your 
+system on. So you can go with any of the options. If 
+you want to buy a mini PC and run this on, this
+
+9:03
+
+9 minutes, 3 seconds
+
+absolutely fine. If you prefer to run this on a rented 
+server where you're going to have to pay about $4 a 
+month, this isn't an option that you can use.
+
+9:10
+
+9     minutes,     10     seconds             
+
+
+In this example, I'm going to go with a VPS option 
+because that is what I'm personally using as well. There 
+are   a lot of VPS providers out there, but
+
+9:17
+
+9 minutes, 17 seconds
+
+Contabo has quite affordable VPS prices without you 
+having to break the bank.
+
+9:21
+
+9 minutes, 21 seconds
+
+And the specifications of the VPS that you get is pretty 
+good. Now, here in Contabo, they have different VPS 
+options. They have the cloud VPS 10, the
+
+9:28
+
+9 minutes, 28 seconds
+
+20, the 30, and the 40. And the price keeps increasing 
+as the specifications of the VPS server increases. Now, 
+for
+
+9:36
+
+9 minutes, 36 seconds
+
+what we're going to set up, this option here with a 
+
+$4.32 a month with four CPU core, 8 GB of RAM, and 1 
+GB of SSD is
+
+9:44
+
+9 minutes, 44 seconds
+
+typically way more sufficient for what you want to set 
+up. But if you want more power, you can also go with a 
+cloud VPS 2020 option where you're going to pay
+
+9:51
+
+9 minutes, 51 seconds
+
+$6.72 a month with a 6 CPU core, 12 GB of RAM, and 
+GB of SSD. You're going to pay more. But like I said, 
+but what
+
+9:58
+
+9 minutes, 58 seconds
+
+we're going to set up, these two are going to be way 
+
+
+more sufficient for what we want to do. Now, if you 
+want to go with any of these options, just click on get 
+started. And let me make this full
+
+10:06
+
+10 minutes, 6 seconds
+
+screen so that it's a bit easier. So here, what you're 
+going to have to select is the duration with which you 
+want to run this setup on. So typically, if you go for the 
+one-year subscription
+
+10:15
+
+10 minutes, 15 seconds
+
+option where you're going to be logged in for one year, 
+by the way, you're going to pay 5.6. In my case, it's EO 
+cuz I'm in Germany. 5.6 a month. And if
+
+10:23
+
+10 minutes, 23 seconds
+
+you want to go for the 6 months option, then it gets a 
+bit higher. If you want to go with a 1 month option, then 
+it gets even more expensive. Now, the flexibility is what 
+is sold here. If you
+
+10:31
+
+10 minutes, 31 seconds
+
+go with a one month option, you have the option to 
+cancel your VPS subscription every month. If you go for 
+the  6 months option that you're logged in for 6 months, 
+if you go for a 1 year option
+
+10:39
+
+10 minutes, 39 seconds
+
+that you're logged in for one year. If you just want to 
+test the waters and not sure really if you would use this 
+for a long time, you can go with a 1 month option. But if 
+you're pretty confident that you're going to use this VPS 
+for  a
+
+10:48
+
+10     minutes,     48     seconds              
+
+
+longer duration, then the 12 months option might be 
+good for you. And here, if you want to get any of these 
+VPS service, I'm going to put my referral
+
+10:55
+
+10 minutes, 55 seconds
+
+link in the description for you. It doesn't cost you 
+anything extra, but it does give me some credits to be 
+able   to come up with tutorials like this to you.
+
+11:02
+
+11 minutes, 2 seconds
+
+Now, the next option is to select a region where you 
+want your VPS server to be hosted. For what we're 
+going to set up with Hermes, we don't really have an 
+issue with latency. So, my
+
+11:11
+
+11 minutes, 11 seconds
+
+recommendation would be that you go with Europe 
+where it's going to be European Union. You're not 
+going to pay anything extra for the region because 
+Conabo is a German company. And that is why if you
+
+11:19
+
+11 minutes, 19 seconds
+
+choose European Union, it's typically free. Immediately 
+you decide to go for another country like America, like 
+United States or Asia, then it incurs an
+
+11:27
+
+11 minutes, 27 seconds
+
+additional cost on your monthly subscription. But like I 
+said, for what we're going to set up, latency is not really 
+an issue. So I would go with the European Union option 
+here. When you
+
+11:36
+
+11 minutes, 36 seconds
+
+scroll down, you can select the storage type that you 
+want to use. Then here you have two options. Either  
+
+
+you go with an SSD where you're going to get 200 GB 
+of
+
+11:43
+
+11 minutes, 43 seconds
+
+disk space or you go with an NVME where you're going 
+to get 100 GB of disc space. Now the MVME discs 
+typically have
+
+11:50
+
+11 minutes, 50 seconds
+
+a faster readr speed and that is why when you go with 
+this option you're going to get a bit less space 
+compared to when you go with this classical option. I 
+typically option because I get
+
+11:59
+
+11 minutes, 59 seconds
+
+more space and for what we're going to set up space is 
+really critical because we're going to dump in lecture 
+notes and all those things but option is yours.
+
+12:05
+
+12 minutes, 5 seconds
+
+Whatever option you want to go for is absolutely fine. 
+Then when you scroll down for the operating system 
+here we're going to stick with yuntu because he
+
+12:13
+
+12 minutes, 13 seconds
+
+runs flawlessly on yubuntu. We don't need any of the 
+options here. And then down here is very important. 
+There is an option for you to include an auto backup
+
+12:21
+
+12 minutes, 21 seconds
+
+in your VPS subscription. So when you pay $2 or two a 
+month in my case, you're going to have daily backups 
+to your VPN.
+
+12:28
+
+12     minutes,     28     seconds              
+
+
+This is not free, but I typically do it because imagine 
+you set up a mission control dashboard that you've 
+been using for one year. And probably one of your 
+agents does a mistake and basically
+
+12:36
+
+12 minutes, 36 seconds
+
+messes up your setup. Then you have no backup and 
+you have to start from the scratch. And that is why I 
+typically go with the auto backup option so that should 
+anything happen, I can just roll
+
+12:45
+
+12 minutes, 45 seconds
+
+back to the previous day. Beyond this additional 
+features add-on, you don't need to put in anything here. 
+Now, very important here, you're going to set up a
+
+12:53
+
+12 minutes, 53 seconds
+
+password that you're going to use to connect to the 
+VPS server. So, whenever you want to connect to the 
+VPS server, you need a username and a password. And 
+here, please make sure that you put in a
+
+13:01
+
+13 minutes, 1 second
+
+password that you're going to remember because once 
+you lose this, you're going to have to go through the 
+password reset option, which is not so nice. So here 
+just for an example I'm going to click
+
+13:09
+
+13 minutes, 9 seconds
+
+on generate new password and then you get your 
+password here copy it into a safe space and after that 
+click on next.
+
+13:14
+
+13 minutes, 14 seconds
+
+In the next stage just fill in your details make the    
+
+
+payment and we're going to proceed to the next step. 
+So after making the payment within a few minutes 
+sometimes it takes hours depending on
+
+13:22
+
+13 minutes, 22 seconds
+
+your location. You're going to get an email like this from 
+Contabo. Mine is in German but the layout is going to 
+be the same wherever you are. Now from this email the 
+two basic things that we're
+
+13:31
+
+13 minutes, 31 seconds
+
+going to need is one the IP address of your VPS. Every 
+VPS has a unique IP address and that is what you use 
+to connect to the VPS server. And the
+
+13:39
+
+13 minutes, 39 seconds
+
+second thing that we're going to need here is the 
+username which in all cases is going to be roots. So the 
+difference is always going to be your unique IP
+
+13:47
+
+13 minutes, 47 seconds
+
+address. Now with the IP address with the username 
+root and with the password that you generated or you 
+put in when you were setting up the server, we will
+
+13:54
+
+13 minutes, 54 seconds
+
+be able to connect to the VPS server. So to connect to 
+the VPS server, there are several applications out there 
+that you can use. The good news is that whether
+Chapter 5: SSH Into Your VPS — Step by Step
+
+14:01
+
+14 minutes, 1 second
+
+you're using a Windows system or a Mac operating 
+system, both do come with inbuilt applications that you 
+can use to connect to the VPS server. If you're
+
+
+14:09
+
+14 minutes, 9 seconds
+
+using Windows, just click on this search section here 
+and then type in Windows PowerShell. And then here 
+we can open the Windows PowerShell application. If
+
+14:17
+
+14 minutes, 17 seconds
+
+you're using a Mac operating system, the application 
+that you're going to use is called terminal. And whether 
+you're using a Mac operating system or a Windows 
+operating system, all the
+
+14:24
+
+14 minutes, 24 seconds
+
+commands that I'm going to be using here in my 
+PowerShell is going to be identical to what you're going 
+to      be using in your Mac OS terminal
+
+14:32
+
+14 minutes, 32 seconds
+
+application. Now, to connect to the VPS server, this is 
+the command that we're going to use SS space, which 
+is the username of the VPS server. And then
+
+14:39
+
+14 minutes, 39 seconds
+
+you're going to put in the IP address of your va. Now, 
+the trick here for you is that in PowerShell, whenever 
+you copy something outside and you come into 
+PowerShell and you right click, it paste
+
+14:48
+
+14 minutes, 48 seconds
+
+whatever you have in the clipboard for you. And after 
+that, just press enter.
+
+14:51
+
+14 minutes, 51 seconds
+
+Now, if this is the first time you're connecting to the 
+VPS server, you're going to be prompted if you want to 
+
+
+add this fingerprint to your PC. If you're sure you're 
+connecting to the right
+
+14:59
+
+14 minutes, 59 seconds
+
+server, just type in yes and then press enter. And then 
+in the next stage, we're going to be prompted to put in 
+the password of our VPS server. So, here as well, if you 
+have a complex password,
+
+15:08
+
+15 minutes, 8 seconds
+
+type it somewhere, Ctrl C to copy it, come into 
+PowerShell, and just right click. So, whenever you right 
+click     in PowerShell, it pastes whatever you have in the 
+clipboard. But for passwords, you
+
+15:16
+
+15 minutes, 16 seconds
+
+do not see this when you paste it, but it's been pasted. 
+And after that, just press enter. And then you can see 
+that we connected to the Contabo server. So
+
+15:24
+
+15 minutes, 24 seconds
+
+the first thing we're going to have to do after 
+connecting to the VPS server is to install the Hemis 
+agent application.
+
+Chapter 6: Install & Configure Hermes on Your 
+VPS
+
+15:30
+
+15 minutes, 30 seconds
+
+To do so, just come to the official news research 
+website where you're going to find the installer script. 
+He  just released the Windows Hemis agent. By the
+
+15:37
+
+15 minutes, 37 seconds
+
+way, I'm going to do a tutorial on this as well. But what 
+
+
+we're going to be doing, we're going to using the Linux 
+approach. So make sure that you switch from Windows 
+to Linux. And then we're going to copy this oneline 
+installer
+
+15:46
+
+15 minutes, 46 seconds
+
+command. And after that, come back into PowerShell. 
+and then paste in this command and press enter. But 
+the good thing here is that this oneline command
+
+15:54
+
+15 minutes, 54 seconds
+
+is going to install all the dependencies that are required 
+to run Hermes agent and it's also eventually going to 
+install the Hermes agent application for
+
+16:02
+
+16 minutes, 2 seconds
+
+you. And this is really a breeze because then you don't 
+have to install all the dependencies on your own. So I'm 
+going to wait for the installation to complete and we're 
+going to continue to the next
+
+16:10
+
+16 minutes, 10 seconds
+
+steps. The installation took a while. So it got really stuck 
+at installing Node.js dependencies. So when you get 
+there and it gets stuck for a while,
+
+16:17
+
+16 minutes, 17 seconds
+
+just be a bit more patient and the installation is going to 
+proceed. All right. So finally the installation is done and 
+we can proceed with the setup.
+
+16:24
+
+16 minutes, 24 seconds
+
+Now here you have two options. Either go with a quick 
+setup or to go with a full setup. My recommendation as 
+also recommended here is to go with a quick
+
+
+16:31
+
+16 minutes, 31 seconds
+
+setup. So make sure that option is green. If not, just 
+press down and arrow keys on your keyboard and 
+make sure that you select a quick setup and press
+
+16:39
+
+16 minutes, 39 seconds
+
+enter. Now, this is one new thing that I've seen now 
+with Hermes agents that somehow they always now 
+require you to create an account and to login in their
+
+16:47
+
+16 minutes, 47 seconds
+
+port before you can proceed with the installation, which 
+I find not to be optimal, but I'm going to show you how 
+you're going to do this as well. So, we're just going to 
+have to go to this
+
+16:54
+
+16 minutes, 54 seconds
+
+URL here. And this is how the page looks. So, it's going 
+to verify that we are not a bot. And after that, you're 
+going to have to create an account if you do not have 
+an account. So, I'm
+
+17:03
+
+17 minutes, 3 seconds
+
+going to sign in. Just click on whatever way you want to 
+sign in. And after signing in, it's going to bring you to 
+this page here. So what we're going to do now is we're 
+going to go to
+
+17:10
+
+17 minutes, 10 seconds
+
+PowerShell and then we're going to click on this URL 
+that they've given to us here. You can either press 
+CtrlClick to click on this or you can also highlight
+
+17:18
+
+17     minutes,     18     seconds               
+
+
+this and very important press control shift C not C cuz 
+C would cancel the installation application. So again 
+use
+
+17:26
+
+17 minutes, 26 seconds
+
+control shift C. So when you click on the link it's going 
+to bring you to this page here where you are signed in 
+into your account. Now here you can decide
+
+17:33
+
+17 minutes, 33 seconds
+
+for whatever plan you want to go for but I'm going to 
+suggest another model that we're going to use for the 
+setup. So I'm not going to go with any subscription 
+from news agent. Just come to this
+
+17:41
+
+17 minutes, 41 seconds
+
+option here. Select free and then click subscribe. Here 
+you have four somehow to put in a payment system to 
+make the payments. But don't worry, it's going to
+
+17:49
+
+17 minutes, 49 seconds
+
+be zero per month. So you're not going to have to pay 
+for this. It's just somehow some subscription that we're 
+going to have to do to use this. But that was just by the 
+way. I really hope
+
+17:57
+
+17 minutes, 57 seconds
+
+that the news guys gets rid of this because it's it's really 
+annoying. But that was just me complaining. So after 
+you sign in, choose the subscription.
+
+18:05
+
+18 minutes, 5 seconds
+
+When you come back to PowerShell, you see that it 
+automatically binds your account to the Hemet setup. 
+Now here for the model, just leave this as step one,
+
+
+18:14
+
+18 minutes, 14 seconds
+
+step 3.76 free and just press enter. And then here, news 
+just give you some free tools that you can use that you 
+can also
+
+18:21
+
+18 minutes, 21 seconds
+
+install as well if you want. So here all are selected. So 
+I'm just going to press enter. And then in this next 
+stage, we're going to select the terminal backend 
+setup. Now here you can leave
+
+18:30
+
+18 minutes, 30 seconds
+
+this as current and just press enter on your keyboard. 
+Now the next stage is very important. This is where 
+we're going to set up the messaging platform that we're 
+going to use to talk to our
+
+18:38
+
+18 minutes, 38 seconds
+
+Hemis agent. Now here the default is already selected 
+setup messaging agents now which is also 
+recommended. So just press enter to select this option 
+and
+
+18:47
+
+18 minutes, 47 seconds
+
+then it's going to load a number of messaging platforms 
+that we're going to be using. Now for our particular 
+setup we're going to be using Telegram and we're also 
+going to be using Discord.
+
+18:55
+
+18 minutes, 55 seconds
+
+But for the first part we're going to just set up Telegram 
+for now. And after that, we're going to set up the 
+Discord option. So if Telegram is not selected
+
+19:02            
+
+
+19 minutes, 2 seconds
+
+in your case, press down and up key on your keyboard. 
+Then once you see Telegram being green, press space 
+bar on your keyboard. Please do not press enter
+
+19:10
+
+19 minutes, 10 seconds
+
+because if you press enter, what I realized is that it 
+skips this setup and assumes that you don't want to 
+select anything. So once you press space bar, it's going 
+to take Telegram. And after
+
+19:19
+
+19 minutes, 19 seconds
+
+that, just press enter. And then here, it's going to ask 
+you for a bot token.
+
+19:22
+
+19 minutes, 22 seconds
+
+So we're going to have to go into Telegram, and we're 
+going to use the bot to generate a new bot that we're 
+going to use for our setup. And then in the process, 
+we're also going to get a bot
+
+19:30
+
+19 minutes, 30 seconds
+
+token that we're going to put in back here. So when you 
+come to Telegram, just look for a bot that is called Bot 
+Father. So you can just click in the
+
+19:37
+
+19 minutes, 37 seconds
+
+search section here and just type in bot. If you already 
+write, you're going to see that B has 6.8 plus million 
+monthly users. Once you select this bot
+
+19:46
+
+19 minutes, 46 seconds
+
+or you find this bot, just come down here and use the 
+command forward slash and type new bot. And after 
+that, it prepopulates here. You can click that or
+
+
+19:54
+
+19 minutes, 54 seconds
+
+you can also just press enter. Now here is going to ask 
+you hey what do you want to call this new board that 
+you want to set up. So I'm going to call this new MS
+
+20:02
+
+20 minutes, 2 seconds
+
+students. So I'm going to copy this and I'm going to 
+press enter. Now the reason why I copied the name is 
+that in the next stage we're going to be told to give the 
+board a. So in my case I'm
+
+20:10
+
+20 minutes, 10 seconds
+
+going to give it the same miss student and I'm just 
+going to add but as stated here always has to end with 
+a word but so whatever you put in here you have to
+
+20:19
+
+20 minutes, 19 seconds
+
+add the word but to it and after that just press enter. 
+And once this is done, Bot Father is going to generate a 
+special token for you. And that is what
+
+20:27
+
+20 minutes, 27 seconds
+
+is called a bot token that Hermes agent is asking. And 
+this is the token here.
+
+20:31
+
+20 minutes, 31 seconds
+
+When you click on it, it automatically copies the token 
+for you. Come back into your Hermes setup and then 
+right click.
+
+20:37
+
+20 minutes, 37 seconds
+
+When you right click, it's going to paste in the B token 
+that we just copied. And after that, just press enter. 
+
+Now, here, very important, one thing I like about   
+
+
+Hermes is that when you're setting up, it makes sure 
+that
+
+20:46
+
+20 minutes, 46 seconds
+
+you are the only one that can talk to this bot that we 
+just created. And for you to do that binding, you're 
+going to have to tell her what your user ID for
+
+20:53
+
+20 minutes, 53 seconds
+
+Telegram is. Now, to get your user ID, you're just going 
+to have to message a B that is called AI. The same way 
+come to Telegram and then just search for the bot 
+called and this is this bot here.
+
+21:03
+
+21 minutes, 3 seconds
+
+Now, you can see that this bot also has 600 plus 
+monthly users. So, you're pretty sure that you are 
+working with the right bot. Now, once you open the B, 
+just send the bot any message. For
+
+21:11
+
+21 minutes, 11 seconds
+
+instance, hi. And the B is going to respond with a 
+message that contains your user ID. So here just copy 
+the   user ID. Come back into the terminal for PowerShell 
+and paste in your user ID.
+
+21:23
+
+21 minutes, 23 seconds
+
+Oops, I copied something wrongly. Let me do it again. 
+Let me go back here. Let me copy this. Come back 
+here. Paste this in. And now I have this correct. And 
+now
+
+21:30
+
+21 minutes, 30 seconds
+
+I have this corrected. So after that, just press enter. And 
+he is going to ask you, hey, do you want to use this 
+
+
+user ID as your home channel? And then here,
+
+21:38
+
+21 minutes, 38 seconds
+
+just type Y for yes and press enter. And next stage, 
+Hems is going to ask you for the messaging platforms 
+that we configuring, do you want to install the
+
+21:46
+
+21 minutes, 46 seconds
+
+gateway as a system service? Now, here I highly 
+recommend that you do this because it's always going 
+to run the messaging gateway in the background.
+
+21:53
+
+21 minutes, 53 seconds
+
+Even if your VPS reboots, it's going to automatically 
+start the gateway so that you do not have to start this 
+manually every time. So, just type in Y for yes
+
+22:01
+
+22 minutes, 1 second
+
+here and press enter. Now, the next stage, we're going 
+to have to select how we want the gateway to run in the 
+background. Now, as stated here, if you're using a 
+laptop, then you go with
+
+22:09
+
+22 minutes, 9 seconds
+
+this option here. But because we are using a VPS, 
+we're going to go to this option here. Right? So just 
+press down to get the green to the system service
+
+22:18
+
+22 minutes, 18 seconds
+
+start on boots requested and press the space bar to 
+select it. And then he is going to ask you, hey, which 
+user do you want to run the system gateway on here.
+
+22:27
+
+22 minutes, 27 seconds
+
+We're going to go with the root because that is the only 
+
+
+account that we have on this VPS. And press enter. 
+And then the gateway is going to be installed as a
+
+22:35
+
+22 minutes, 35 seconds
+
+service with your root account. And then he is going to 
+ask you, hey, do you want to start the service now? I'm 
+going to say yes for Y and then press enter. And then 
+again, Hermes is going to ask you,
+
+22:43
+
+22 minutes, 43 seconds
+
+hey, would you like to install the gateway as a 
+background server here as well? Press Y for yes and 
+press enter.
+
+22:50
+
+22 minutes, 50 seconds
+
+And then technically, now we are done with this. And 
+now very important when we're setting up the HES 
+agent, remember that we use the free AI model from 
+news
+
+22:59
+
+22 minutes, 59 seconds
+
+research and that is this free plan here. But for the 
+setup that we're going to do, I would be using my 
+Chach GPT subscription. Now, the good news is that
+
+23:07
+
+23 minutes, 7 seconds
+
+if you have a ChachiPT subscription, be it the plus 
+subscription where you pay $20 a month or the pro 
+subscription where you pay $100 a month, you would 
+be
+
+23:14
+
+23 minutes, 14 seconds
+
+able to use the Codex AI model from OpenAI through 
+your Chacht subscription on Hermes agent for free. And 
+this is
+
+
+23:22
+
+23 minutes, 22 seconds
+
+really for me one of the best values for your money 
+because you do have a charge account that you can 
+use for all your chach chats and on top of that you can
+
+23:31
+
+23 minutes, 31 seconds
+
+use your charg subscription to use the AI model codeex 
+from charg for free. So personally I started with a $20 a 
+month
+
+23:39
+
+23 minutes, 39 seconds
+
+plan and the limits are very decent but I do have a very 
+complex setup. I have several looping claw setups and 
+several hemis agent setups. So the dollar a
+
+23:48
+
+23 minutes, 48 seconds
+
+month subscription the limits were too low for me. So 
+currently I'm using the $100 a month subscription, but 
+like I said, you can use the $20 a month
+
+23:55
+
+23 minutes, 55 seconds
+
+subscription. Try it out and if the limits are really too 
+little for you, then you can go with a hair subscription. 
+But you would be surprised
+
+24:02
+
+24 minutes, 2 seconds
+
+how much you can go within the 20 a month 
+subscription. And I'm going to show you how you're 
+going     to do this and connect this to her. I'm going to 
+walk you through how to get a charity
+
+24:10
+
+24 minutes, 10 seconds
+
+subscription, but just get your subscription whether you 
+want to go for the 20 month plan or you want to go for 
+
+
+the pro plan. Now once you create your account and 
+you have your subscription,
+
+24:18
+
+24 minutes, 18 seconds
+
+come back to Hermes agent and let me clear the 
+screen here just to make it a bit cleaner for you to see 
+what we're doing and put in the command Hemis 
+model. Now this command is going to walk
+
+24:27
+
+24 minutes, 27 seconds
+
+us through a model selection process that we want to 
+use to run Hemis on and then once on and you see this 
+option here open AI codeex and that is a
+
+24:36
+
+24 minutes, 36 seconds
+
+secret. So press space bar to select this option here. 
+And then here we're going to be logging in with open 
+ecodex.
+
+24:42
+
+24 minutes, 42 seconds
+
+That is the one that is going to allow you to use your 
+child subscription on her for free. If you go with the 
+open API, you're going to do pay as you go
+
+24:51
+
+24 minutes, 51 seconds
+
+where you're going to be paid depend on how much 
+you use. So I wouldn't go for this option. Go with the 
+open AI codeex here where we're going to use our 
+charg subscription. Press the space bar and
+
+24:59
+
+24 minutes, 59 seconds
+
+then here they're going to give you that you're going to 
+have to use to login to authenticate or your charg or 
+your openi account to this hem setup. To do so you
+
+25:08            
+
+
+25 minutes, 8 seconds
+
+can just controlclick on the URL here and you're going 
+to have to login into your charging account. And once 
+you logged in just click on continue to sign
+
+25:16
+
+25 minutes, 16 seconds
+
+in with codeex with your charg account and you're 
+going to be prompted to put in an access device code. 
+Now when you come back to the her setup you 
+remember
+
+25:24
+
+25 minutes, 24 seconds
+
+that you would see that it gave you a a code that you 
+can use here. So just copy this code here and very 
+important press shift Ctrl C not C because Ctrl C would
+
+25:33
+
+25 minutes, 33 seconds
+
+cancel this as they say here. So use shift Ctrl C to copy 
+the code. Come back into the authentication page and 
+put in
+
+25:41
+
+25 minutes, 41 seconds
+
+this code and after that just click on continue and then 
+you get a message you are signed in to codeex. So 
+when you come back to the hemisphere, you see that it 
+picked the authentication and
+
+25:49
+
+25 minutes, 49 seconds
+
+then automatically brings you to the model selection 
+page and then here just go with the latest version as at 
+the time of recording the latest version
+
+25:56
+
+25 minutes, 56 seconds
+
+from OpenAI is 5.5. So I'm going to use this one if there 
+is a 5.6 or whatever as at the time that you're watching 
+
+
+this video just go with the highest model.
+
+26:04
+
+26 minutes, 4 seconds
+
+And then you can see that it says that my default model 
+has been set to GPT 5.5 using the OpenAI codeex. And 
+this is my
+
+26:12
+
+26 minutes, 12 seconds
+
+charg subscription that I'm using. And this is legal. This 
+is not going to get your account blocked or anything. 
+
+This is a legit way to use your charg account
+
+26:20
+
+26 minutes, 20 seconds
+
+on Hemis agent. Now, once we're done with this, I'm 
+going to clear the screen and we're going to test to see 
+if the setup that we did worked. The first way I'm going 
+to test this is to type in
+
+26:28
+
+26 minutes, 28 seconds
+
+Hemus. And this is going to open the terminal user 
+interface for us to chat with the Hermes bot. Now, if 
+that part works, then we can be sure that the
+
+26:37
+
+26 minutes, 37 seconds
+
+installation was done successfully and then we can 
+continue with the connection with our bots. So now you 
+can  see that the Hermes agent terminal user interface
+
+26:46
+
+26 minutes, 46 seconds
+
+has loaded and then when you scroll down here you 
+see that it says welcome to her agent. Now just to test 
+to see if everything worked with the setup and
+
+26:53
+
+26 minutes, 53 seconds
+
+also if our GPT like stated here 5.5 connection worked. 
+
+
+I'm just going to type in the message hello and if the 
+agent responded then it means that my
+
+27:01
+
+27 minutes, 1 second
+
+chat GPT connection was done successfully and my 
+Hermes agent setup was also successfully done. So 
+here the board responded hello how can I help
+
+27:10
+
+27 minutes, 10 seconds
+
+you? So this is enough for me to know that the hemis 
+installation was done successfully and my charg 
+connection model is also working. So we don't need
+
+27:18
+
+27 minutes, 18 seconds
+
+to do anything here. Just type in exit or press Ctrl C. It's 
+going to be the same and then this is going to bring you 
+out of the interface. I promise you that
+
+27:26
+
+27 minutes, 26 seconds
+
+is that with a terminal user interface for now. Now we're 
+going to go to a more friendly user interface that we're 
+going to be working with. So now that we know that he 
+setup was correctly done, the AI
+
+27:35
+
+27 minutes, 35 seconds
+
+model connection is done. The first thing that we're 
+going to have to do is we're going to try to talk to our 
+bot that we just set up on to do. So, botfather always 
+gives you a URL that
+
+27:44
+
+27 minutes, 44 seconds
+
+you can just click here in my case and start talking to 
+the agent. It's going to open a new chat session here. 
+And then once you're here, just click on
+
+27:51            
+
+
+27 minutes, 51 seconds
+
+start. So, if you've been using OpenCL for a while, 
+typically when you send a command start, the bot 
+responds. But for her, the bot doesn't understand what 
+the
+
+28:00
+
+28 minutes
+
+stat is. So, what we're going to do is we're just going to 
+send the bot a message like hi instead. And then if 
+everything worked out, we should see the
+
+28:07
+
+28 minutes, 7 seconds
+
+bot typing. Like you see here, the bot is typing. So this 
+is a good sign that the Telegram bot is up and running. 
+So
+
+28:14
+
+28 minutes, 14 seconds
+
+now he is set up, board is set up, and we're going to 
+start with the main gig.
+
+28:18
+
+28 minutes, 18 seconds
+
+Building the infrastructure for our student operating 
+system. So now the Telegram board is set up. He is 
+also configured and installed. We can now
+
+28:26
+
+28 minutes, 26 seconds
+
+continue to start building the infrastructure. So when 
+you install Hermes for the first time, you're building from 
+a clean slate. The agent doesn't know who you are. The 
+agent
+
+28:35
+
+28 minutes, 35 seconds
+
+doesn't have a name. It has no idea what you want to 
+build. So, the first thing that you're going to have to do 
+after we test to see that the agent is responding is 
+
+
+typically to introduce yourself.
+
+28:44
+
+28 minutes, 44 seconds
+
+Probably give the agent a name and tell the agent what 
+you're going to be working with or how the agent can 
+help you with what you want to build. Now, for 
+everything that we're going to do
+
+28:52
+
+28 minutes, 52 seconds
+
+here, I have packaged all the prompts that we're going 
+to be using in a readytouse copy paste format that you 
+can also apply. So, you do not have to
+
+28:59
+
+28 minutes, 59 seconds
+
+type all these things on your own. But this is flexible. 
+You can always adapt the prompt or the architecture to 
+whatever you want and you should be good to go. The 
+first prompt that we're going
+
+Chapter 7: 6-Agent Infrastructure Setup (The 
+Core)
+
+29:08
+
+29 minutes, 8 seconds
+
+to give to the agent is to introduce ourselves. And to 
+this I'm going to use this prompt. Hey, my name is Larry 
+and the agent's name is Bill. And I'm telling the agent 
+he's going to be my
+
+29:17
+
+29 minutes, 17 seconds
+
+orchestrator for an AI student companion system that 
+I'm building. And I'm telling the agent that he's going to 
+be the primary point of contact and he
+
+29:25
+
+29 minutes, 25 seconds
+
+would coordinate with five specialist agents. Now this is 
+
+
+very important because I tell the orchestrator from the 
+beginning that hey there are five other
+
+29:33
+
+29 minutes, 33 seconds
+
+agents that you're going to be working with. These are 
+going to be their names and also I'm giving the agent a 
+gist of how the whole setup is going to look like. For 
+instance, when I send a file
+
+29:42
+
+29 minutes, 42 seconds
+
+send it to vout then to scholar and when scholar is 
+done he uses to the quiz master and basically 
+explaining shortly what the entire pipeline is going to be
+
+29:50
+
+29 minutes, 50 seconds
+
+orchestrated. What is also very important is that I'm 
+telling Bill that hey I am going to be the highest 
+authority in the system and I may
+
+29:57
+
+29 minutes, 57 seconds
+
+instruct you directly anytime. I'm telling the agent to 
+remember my name and use it whenever it's referring to 
+me or the other agents. And his job is
+
+30:06
+
+30 minutes, 6 seconds
+
+technically whenever I send him a task, he routes it to 
+the right agent and reports back to me exactly what the 
+agent did. So I'm going to copy this and
+
+30:15
+
+30 minutes, 15 seconds
+
+I'm going to paste it in here and I'm going to send this. 
+So the agent is typing. So it's a good sign. Now a tip 
+here is that whenever you're working with the agents 
+and you see that they
+
+30:23            
+
+
+30 minutes, 23 seconds
+
+are typing try not to send something else to them. 
+Always wait till they are done typing and then send your 
+next message otherwise it basically sometimes
+
+30:31
+
+30 minutes, 31 seconds
+
+the message that you sent to them gets lost. So Bill 
+responded they understood Larry. So with all the 
+agents there's a file called user.md and it updated the
+
+30:38
+
+30 minutes, 38 seconds
+
+file and memory that hey my name is Larry and he also 
+updated his memory that what we're going to be 
+working on
+
+30:45
+
+30 minutes, 45 seconds
+
+is Larry's AI student companion. So, Bill responded, 
+"Understood, Larry. I will act as Bill, your coordinator, 
+and route a report according to these
+
+30:54
+
+30 minutes, 54 seconds
+
+rules." Now, the next thing that I typically like to do is I 
+give the agents a set of rules that I want to work with. 
+And here, this is optional or you can adapt it to 
+whatever you want.
+
+31:03
+
+31 minutes, 3 seconds
+
+Typically, what I prefer to do is that when the agents are 
+working, whatever tasks that I give to them, I prefer that 
+they break this down into different sections and then 
+they update me on every step that they are in the 
+process.
+
+31:14
+
+31 minutes, 14 seconds
+
+Now this typically very important because if an agent is 
+
+
+doing a very complicated stuf f sometimes you just sit 
+there in the dark and you do not know whether the 
+agent is done or not. And
+
+31:22
+
+31 minutes, 22 seconds
+
+also additionally I give the agent some important 
+communication rules from my perspective that they 
+should keep their responses very short and clear. Now 
+this
+
+31:29
+
+31 minutes, 29 seconds
+
+is important because remember with every message 
+that the agent sends the longer the message the more 
+tokens that you bend and what I see is that some of the 
+agents just like talking too much
+
+31:38
+
+31 minutes, 38 seconds
+
+unnecessarily. So I'm telling you, hey, keep it short and 
+concise and clear. And this way, I'm also going to save 
+a lot of tokens. And these are just my orientation of 
+working, which you can
+
+31:46
+
+31 minutes, 46 seconds
+
+also adapt to whatever you want. And some delegation 
+rules that I'm giving to build as well. I'm going to copy 
+this and I'm going to paste this here. And we're going 
+to send this. So Bill
+
+31:55
+
+31 minutes, 55 seconds
+
+responded. All rules are saved. So we should be good 
+to go. Now next stage is one of the most important 
+aspect of the whole setup. We're going to be setting up 
+the five agents that Bill are going
+
+32:04
+
+32     minutes,     4     seconds               
+
+
+to be working with. And here I'm telling Bill, hey create 
+five persistent Hermes profiles. Now profiles in Hermes 
+just means agents. Now the word persistent
+
+32:13
+
+32 minutes, 13 seconds
+
+here is very very important because we want an agent 
+that is active 24/7. We don't want an agent that is going 
+to be only active when he or she is activated.
+
+32:22
+
+32 minutes, 22 seconds
+
+If you do not add this word persistence that typically 
+with open claw or Hermes agents are then created on 
+need basis.
+
+32:30
+
+32 minutes, 30 seconds
+
+We're going to be setting up a discord agent where 
+we're going to talk to all the agents directly. And that is 
+why it's important that we keep these agents persistent. 
+And in the next stage, I'm
+
+32:39
+
+32 minutes, 39 seconds
+
+telling Bill the name the names of all the agents where I 
+would like their profile location to be stored and the 
+exact information I want to put into
+
+32:47
+
+32 minutes, 47 seconds
+
+their soul. So MD is basically what tells the agent what 
+they are. So for instance, for vault, I'm telling him, hey, 
+your name is Vault. You are the
+
+32:55
+
+32 minutes, 55 seconds
+
+file librarian of Larry's AI student companion. And when 
+Larry uploads a file, confirm that it has arrived. Logit
+
+33:02
+
+33     minutes,     2     seconds             
+
+
+target and all that. And I'm also giving you some 
+orientation as to where the file should be stored. I don't 
+want   to read through all the prompts, but you get the 
+gist  of what I'm talking about.
+
+33:10
+
+33 minutes, 10 seconds
+
+And I'm doing the same thing for scholar who is going 
+to work on the extraction of content from the PDF 
+lecture notes that we're going to give to him. And 
+Scholar is also later going to be our
+
+33:19
+
+33 minutes, 19 seconds
+
+research agent. And the same thing for quiz master who 
+is going to take the information that Scholar builds and 
+create quizzes out of them. planner who
+
+33:27
+
+33 minutes, 27 seconds
+
+is going to take care of our calendar planning, school 
+planning and all the things that has to do with planning 
+and dev who is later going to be one of the
+
+33:35
+
+33 minutes, 35 seconds
+
+most important guys going to build their mission control 
+dashboard that is going to coordinate all of this. So I'm 
+telling him once he's done he should verify that all the 
+agents are created
+
+33:43
+
+33 minutes, 43 seconds
+
+and report back with their file location their sold 
+information for every agent and the verified identity 
+responses. So I'm going to copy this and I'm going to
+
+33:51
+
+33 minutes, 51 seconds
+
+send this to Bill. And here just an example of what I was 
+talking about. So you see that Bill is working and 
+
+
+because this is a very complex tax he's broken
+
+33:59
+
+33 minutes, 59 seconds
+
+them down into steps based on the instructions or the 
+written instructions that if you remember we gave to 
+him. So here he's currently at steps two, step
+
+34:06
+
+34 minutes, 6 seconds
+
+two or 15. Then I can basically track everything that 
+he's doing always. And whenever you see something 
+like this it means that the agent needs your approval
+
+34:14
+
+34 minutes, 14 seconds
+
+to proceed here. You can either click allow once or you 
+can also click always which I typically do so that they 
+don't have to bother me every time. If you're
+
+34:22
+
+34 minutes, 22 seconds
+
+not happy with this, hey, you can also click deny and 
+the agents would basically stop and look for more 
+instructions from you. All right, so Bill is done. Just like 
+we instructed,
+
+34:30
+
+34 minutes, 30 seconds
+
+he told him, he told me the five agents are created and 
+verified, Larry. And then for all the agents, he tells me 
+what the agent location is, confirming
+
+34:38
+
+34 minutes, 38 seconds
+
+that the soul.md is written and verified by prompting all 
+the agents something like who are you? So the agent 
+responded, hey, I'm vault. I'm the file
+
+34:47
+
+34 minutes, 47 seconds
+
+librarian of Larry's AI student companion. I did not 
+
+
+summarize or interpret this is scholar job and then 
+basically the same thing for all the agents. Now the next 
+stage we're going
+
+34:55
+
+34 minutes, 55 seconds
+
+to set up dedicated workspaces for all the agents. And 
+by the way you see what the agent just did. This is one 
+of the things that I like about him is whenever
+
+35:04
+
+35 minutes, 4 seconds
+
+it does something it creates a skill out of it so that next 
+time you tell him to do it he knows exactly how he did it 
+the first time and he can process it faster next time. 
+
+Now back to the next prompt.
+
+35:14
+
+35 minutes, 14 seconds
+
+So what we're going to do is we're going to create sort 
+of a dedicated space. Now for all these five agents, it's 
+going to be very very clumsy if all the agents
+
+35:21
+
+35 minutes, 21 seconds
+
+are using a shared memory because all the agents are 
+going to do completely different tasks. So it'll be good if 
+they can keep their own independent
+
+35:28
+
+35 minutes, 28 seconds
+
+memories and that is what we're going to do with this 
+prompt. We're going to create a dedicated memory for 
+all the agents. We're going to give them a dedicated 
+identity and very very
+
+35:37
+
+35 minutes, 37 seconds
+
+important we're going to give them a dedicated 
+workspace as well. And then we're going to let every 
+agent understand that hey, if you are given a role that is 
+
+
+not within your
+
+35:44
+
+35 minutes, 44 seconds
+
+jurisdiction, just decline it and tell whoever give you that 
+role to give it to the right agent. And after that, we're 
+also going to tell him we want to have
+
+35:52
+
+35 minutes, 52 seconds
+
+session continuity where whenever where the agents 
+always remember previous conversations and build on 
+them over time. And this is one of the excellent
+
+35:59
+
+35 minutes, 59 seconds
+
+things that Heis can easily do. We're going to send this 
+out to Bill. So here they require me to approve the 
+request.
+
+36:06
+
+36 minutes, 6 seconds
+
+I'm going to click always and then it's going to proceed. 
+So the next stage whenever such request comes I'm 
+going to click approve without having to tell you guys 
+but you know the flow so that it
+
+36:15
+
+36 minutes, 15 seconds
+
+gets a bit faster. So bill is done all the five agents are 
+updated and verified and then you can see that every 
+agent has currently their dedicated workspace
+
+36:24
+
+36 minutes, 24 seconds
+
+and also the boundary testing also passed. Now the 
+next stage we're going to build something that is called 
+a shared team awareness. Now the idea here
+
+36:31
+
+36 minutes, 31 seconds
+
+is that we want every agent that is currently on this  
+
+
+infrastructure that we are building to understand their 
+role and also to understand the roles of the
+
+36:38
+
+36 minutes, 38 seconds
+
+other agents that they working with or to even know 
+what are the other agents that are in my team. This is 
+very important because for instance when scholar is 
+doing something specific and
+
+36:47
+
+36 minutes, 47 seconds
+
+scholar realize hey it's not working I need a developer 
+to check this scholar knows that hey there's another 
+agent called developer who can basically take care of 
+this. So this shared team
+
+36:55
+
+36 minutes, 55 seconds
+
+awareness is one of the useful features that you can 
+also have to your infrastructure. Think of it like if you're 
+working with an office and you don't know where your 
+other team members are, then you don't even know 
+who  to go
+
+37:03
+
+37 minutes, 3 seconds
+
+to if you need help. And that is basically the idea of the 
+shared team awareness. So I send this also and I send 
+this also to Bill. Let's wait till he's done. That is also 
+done. In the
+
+37:12
+
+37 minutes, 12 seconds
+
+next stage, we're going to set up what is called a router 
+cheat sheet. A router cheat sheet cheat. I always 
+struggle to mention this word. Now the idea is that
+
+37:21
+
+37 minutes, 21 seconds
+
+I want to be able to talk to Bill with natural language  
+
+
+and then when I tell him whatever I want he reads this 
+and dispatches it to the right agent.
+
+37:30
+
+37 minutes, 30 seconds
+
+Additionally we also going to set up what is called /
+comand shortcuts. Now currently whenever I talk in this 
+telegram chat I'm talking exclusively to
+
+37:38
+
+37 minutes, 38 seconds
+
+Bill. But for instance, if I want to talk to one of the 
+specific agents like dev, you can just use something like 
+dev and then put in your message and then
+
+37:46
+
+37 minutes, 46 seconds
+
+this message will be routed exclusively to dev not to 
+bill. And that is why these slash commands are 
+sometimes quite useful. We're going to set up discord
+
+37:55
+
+37 minutes, 55 seconds
+
+anyway where we're going to give all the agent 
+dedicated channels but this could also be coming in 
+handy   if you want to work for instance in telegram 
+alone. So
+
+38:03
+
+38 minutes, 3 seconds
+
+the router cheat sheet is also done and like B is 
+explaining for instance if you say forward/quiz make a 
+missque quiz on biology chapter 3 then you talk directly
+
+38:12
+
+38 minutes, 12 seconds
+
+to quiz without it having to be channelled through bill. 
+The next stage is one of also the most important aspect 
+of the setup where we're going to create an agent login 
+system. Now the idea here
+
+Chapter 8: Agent Logging System — Never Lose 
+
+
+a Run Again
+
+38:21
+
+38 minutes, 21 seconds
+
+is that whenever an agent performs a task we're 
+creating sort of a database where they can log the ID of 
+the task.
+
+38:28
+
+38 minutes, 28 seconds
+
+They would log in their name. They will log in the task 
+description that they did, the AI model they used and 
+the status whether it's completed or not
+
+38:36
+
+38 minutes, 36 seconds
+
+done. And also very important they're also going to log 
+a timestamp or the date and time exactly when they did 
+that job. Now this is one of the most
+
+38:43
+
+38 minutes, 43 seconds
+
+powerful and useful aspect of the setup because it 
+gives you full transparency on all the things the agents 
+the agents are doing. So we're going to copy this.
+
+38:52
+
+38 minutes, 52 seconds
+
+Now this is going to be a very very light SQL light 
+database that would take absolutely no toll on your 
+VPS. We're going to paste this here and we're going
+
+39:00
+
+39 minutes
+
+to send this to Bill. So that is also done. The agent's 
+login system is built and then Bill also just did a smoke 
+test that passed. So from the database we can
+
+39:08
+
+39 minutes, 8 seconds
+
+read Bill logged his name what exactly he did the task 
+is completed and he als and here for instance Bill did a 
+
+
+smoke test where he logged in all these things
+
+39:17
+
+39 minutes, 17 seconds
+
+and then we can see that this was correctly logged into 
+the database with his name a description of exactly 
+what he did. The AI model that he used is
+
+39:25
+
+39 minutes, 25 seconds
+
+being completed and the time stamp. So now we have 
+built a setup for the agent login system. But the other 
+agents do not even know that something like that
+
+39:33
+
+39 minutes, 33 seconds
+
+exists. And that is why we're going to create an agent 
+login rule that we're going to send to all the agents that 
+the agents know we have built this agent login 
+database. And we're telling the
+
+39:41
+
+39 minutes, 41 seconds
+
+agents, hey, store this in your long-term memory as a 
+durable operating rules before sending any response to 
+any
+
+39:48
+
+39 minutes, 48 seconds
+
+task. Please log exactly what you did by running this 
+command. So this is a command that they going to run 
+and they're going to log in their name, the test that they 
+per the description of
+
+39:57
+
+39 minutes, 57 seconds
+
+the task that they performed, the model that they used, 
+the status and also the time stamp. So this is done. This 
+has been saved to all the agents and then
+
+40:04
+
+40     minutes,     4     seconds               
+
+
+the agents also did a smoke test. So Bill did a smoke 
+test. Vault did a smoke test. Scholar and all the agents 
+did a smoke test and they were able to log into the 
+database. Now to the next part.
+
+Chapter 9: Connect Your AI Agents to Discord
+
+40:14
+
+40 minutes, 14 seconds
+
+Currently we're talking to Bill as a single agent here on 
+Telegram. when we want to talk to the other agents.
+
+40:20
+
+40 minutes, 20 seconds
+
+Remember we did a forward slash/comands that we 
+can use to talk to the agents.
+
+40:25
+
+40 minutes, 25 seconds
+
+But what is even cool is if we set up a discord server for 
+this particular infrastructure where we create channels
+
+40:32
+
+40 minutes, 32 seconds
+
+for all the individual agents and then we can bind every 
+agent to that particular channel. So vault gets its own 
+channel, dev gets its own channel,
+
+40:40
+
+40 minutes, 40 seconds
+
+quiz master gets its own channel and so on. And by so 
+doing whenever you want to talk to an agent you can 
+talk to them directly without having to come through
+
+40:48
+
+40 minutes, 48 seconds
+
+bill. A lot of questions that I also get is why don't we set 
+up this on telegram but set this up on discord. You can 
+also set this up on telegram if you want.
+
+40:56
+
+40 minutes, 56 seconds
+
+Telegram has this feature that is called topics. So you 
+
+
+basically have to create a telegram group and then in 
+this group you enable topics and create different
+
+41:04
+
+41 minutes, 4 seconds
+
+topics. So in telegram these topics are what is called 
+channels and then you bind every agent to that 
+particular
+
+41:11
+
+41 minutes, 11 seconds
+
+topic. The reason why I don't like doing this on 
+Telegram is that with Telegram currently, at least at as 
+at   the time that I'm recording, for every agent,
+
+41:19
+
+41 minutes, 19 seconds
+
+you're going to have to create a different Telegram B 
+token. Now, this is possible, but it's just a complicated 
+setup. So, Bill gets his dedicated
+
+41:27
+
+41 minutes, 27 seconds
+
+token, Vault gets his dedicated token, and the same 
+thing for all the other agents, and after that, you bind 
+the agents to the channel. I tried this.
+
+41:35
+
+41 minutes, 35 seconds
+
+It's possible, but it's a very complicated setup because 
+you're going to have six gateways running at a time.
+
+41:40
+
+41 minutes, 40 seconds
+
+The reason why I prefer to do this on Discord is that 
+with Discord, you can just have one Discord B token 
+that you can use for all the other agents. So,
+
+41:47
+
+41 minutes, 47 seconds
+
+it's easier to work there. And as well, I find Discord to 
+be a bit more interactive in terms of when working with 
+
+
+agents where you have to work with
+
+41:54
+
+41 minutes, 54 seconds
+
+codes and stuf f like that. And that is why I prefer to use 
+Discord. The last aspect is that I typically like to have 
+two messaging platforms for my setup. It
+
+42:03
+
+42 minutes, 3 seconds
+
+does happen sometimes that Telegram just goes dead. 
+The agent on Telegram goes dead and you have no 
+idea what to do.
+
+42:09
+
+42 minutes, 9 seconds
+
+And in that way maybe dev on discord can help you fix 
+the telegram channel or the gateway. The same way 
+sometimes discord can go dead and then you can talk 
+to
+
+42:17
+
+42 minutes, 17 seconds
+
+your agent on telegram that hey fix this for me. And this 
+is why I find this to be quite helpful. Now to set up the 
+discord setup you're going to have to go
+
+42:25
+
+42 minutes, 25 seconds
+
+and create a discord server. So just come to discord 
+and in the left section here click add a server and then 
+select create my own and I'm going to set this
+
+42:32
+
+42 minutes, 32 seconds
+
+up for me and my friends and I'm going to call this 
+computer mechanic student OS. I'm going to create a 
+server. Once the server is created, we're now going
+
+42:40
+
+42 minutes, 40 seconds
+
+to have to create a bot that we're going to be using in  
+
+
+this. And to do so, just come to discord.com/developer.
+
+42:48
+
+42 minutes, 48 seconds
+
+I'm also going to provide this URL to you so that you 
+guys can just copy paste. Now, once you are here, just 
+come to the right section here and click on new 
+application. And then for the
+
+42:55
+
+42 minutes, 55 seconds
+
+application, I'm just going to call this in my case 
+computer mechanic student OS just like I had for the 
+server.  It can't be a different name. I just keep this
+
+43:03
+
+43 minutes, 3 seconds
+
+for consistency. I'm going to create this. I'm going to 
+say I'm a human and this is going to be created. Now 
+once this is created, this is basically what is going to be 
+your application name or
+
+43:12
+
+43 minutes, 12 seconds
+
+your bot's name. When this is created, come to the left 
+section here under bots. We're going to have to enable 
+a few things. When you scroll down, we're
+
+43:19
+
+43 minutes, 19 seconds
+
+going to have to enable presence intent, separate 
+members intent, and message content intents. So just 
+enable these by enabling these check marks here and
+
+43:28
+
+43 minutes, 28 seconds
+
+click on save changes. And then when you're done, 
+scroll down. Still on the same bot page, click on 
+administrator to enable Twitter privileges for this bot.
+
+43:38
+
+43     minutes,     38     seconds               
+
+
+The reason why I do administrator is because I want the 
+bot to be able to create all the channels for me without 
+me having to do them manually. But again, sometimes 
+it's not a good idea to
+
+43:47
+
+43 minutes, 47 seconds
+
+give the bot administrative roles and there you can 
+basically enable the specific ones that you want the the 
+agents to be able to do. For instance, send messages, 
+create events and stuff
+
+43:55
+
+43 minutes, 55 seconds
+
+like that. But I give the bot administrator privileges so 
+that they can do this for me. But again, this also could 
+be risky if the bots basically
+
+44:03
+
+44 minutes, 3 seconds
+
+mess up. Now, after that, scroll up and we're going to 
+have to create a Discord B token. Now, because this is 
+a new application, we don't have any token
+
+44:11
+
+44 minutes, 11 seconds
+
+anyway. Still on the B page under token, click on reset 
+token and then say yes, I want to do it. And then a B 
+token is going to be created for you. So, just
+
+44:19
+
+44 minutes, 19 seconds
+
+copy this B token and save this in a safe space. After 
+you have the B token ready, come to the left section 
+here.
+
+44:25
+
+44 minutes, 25 seconds
+
+Let me check to see that everything is set. We have the 
+three aspects ticked.
+
+44:28            
+
+
+44 minutes, 28 seconds
+
+We have administrator. Come to O. And then when you 
+are on the OT page, come here and select bots. Now 
+once you select bot for bot permissions, we're
+
+44:37
+
+44 minutes, 37 seconds
+
+going to say administrator. And then you're going to 
+copy this URL here. Now this is the URL that we're 
+going to use to invite this bot that we just created
+
+44:45
+
+44 minutes, 45 seconds
+
+into our Discord server. I'm going to paste in the URL 
+here and press enter.
+
+44:49
+
+44 minutes, 49 seconds
+
+And then because I already have Discord open, it's 
+telling me, hey, Discord app is already launched. So 
+when I go to Discord, you see that now I have this
+
+44:57
+
+44 minutes, 57 seconds
+
+popup telling me, hey, there is a bot called Computer 
+Mechanic Student OS.
+
+45:01
+
+45 minutes, 1 second
+
+Which server do you want to add this bot to? So in my 
+case, it's going to be this server. So I'm going to click 
+on continue. And then it's going to tell me the bot is 
+going to be administrator.
+
+45:10
+
+45 minutes, 10 seconds
+
+I'm going to say authorize. I'm going to enable that I'm 
+a human. And we're good to go. Now once we are on 
+this page, a few things that we're going to do. I'm
+
+45:17
+
+45     minutes,     17     seconds              
+
+
+going to delete this other channels here because I do 
+not need this. I do not need a voice channel just to keep 
+it a bit clean. And then we also going to
+
+45:25
+
+45 minutes, 25 seconds
+
+rename this general channel to be a home channel. I'm 
+going to we're going to see exactly what the purpose of 
+this channel is going to be. So typically on Hemis
+
+45:33
+
+45 minutes, 33 seconds
+
+they always want you to have one channel which is also 
+very useful because on this channel you're going to get 
+everything that is happening to the system. So if the 
+gateway the Hemis
+
+45:42
+
+45 minutes, 42 seconds
+
+gateway is restart you get a notification on that channel 
+that hey the gateway is restarting the gateways back 
+and stuf f like that. So just right click on this channel, 
+come to edit channel and I'm going to call this home.
+
+45:52
+
+45 minutes, 52 seconds
+
+Now I'm going to click on save changes.
+
+45:54
+
+45 minutes, 54 seconds
+
+And then we're basically done. I'm going to click on 
+escape. And then now we have our home channel. 
+Whilst we are here, there are a few things that we're 
+going
+
+46:01
+
+46 minutes, 1 second
+
+to need. We're going to need the server ID of this 
+particular discord server.
+
+46:05
+
+46     minutes,     5     seconds               
+
+
+And you are also going to need your Discord user ID. 
+Now typically when you click here, you can you should 
+see copy
+
+46:13
+
+46 minutes, 13 seconds
+
+server ID. But in my case, I do not see this. And that is 
+why you're going to have to enable something that is 
+called developer options for you to see this.
+
+46:20
+
+46 minutes, 20 seconds
+
+Now come down here and click on the user settings. 
+Scroll down here and come to developer. Now in 
+developer, you see that currently developer is disabled. 
+So
+
+46:28
+
+46 minutes, 28 seconds
+
+click on this to enable this. And then after that, you 
+should see the copy server ID. I'm going to close this. 
+And now when I come and I click on the server here, 
+you see that I have the
+
+46:36
+
+46 minutes, 36 seconds
+
+option to copy server ID. So click on this. And I'm also 
+going to save this in my notes. Server ID. The next thing 
+that we're going to need is we're going to
+
+46:43
+
+46 minutes, 43 seconds
+
+need our discord user. So for that as well, click on your 
+username here and click copy user ID. I have added 
+this as well to the notepad cuz I just don't
+
+46:52
+
+46 minutes, 52 seconds
+
+want to share the user ID here. Now with these three 
+things with your discord token with the server ID and 
+the user
+
+
+46:59
+
+46 minutes, 59 seconds
+
+ID, we can bind our Hermes setup to discord. Now to 
+do that, we're going to have to come back into the 
+Hermes configuration. So I'm going to have to
+
+47:08
+
+47 minutes, 8 seconds
+
+SSH back into the VPS server. Remember we use SSH 
+space root at and the IP address of your VPS server. 
+
+And after
+
+47:16
+
+47 minutes, 16 seconds
+
+that just press enter. Then I'm going to put in the 
+password of my VPS server.
+
+47:19
+
+47 minutes, 19 seconds
+
+And then we should be connected to the VPS server. 
+I'm going to clear the screen here. And then once you 
+connected to the VPS server, just put in the command 
+hemis space setup. It's going to
+
+47:28
+
+47 minutes, 28 seconds
+
+work us through the whole setup, but we're going to 
+skip a lot of things because we basically just want to 
+work on the Discord aspect. So here for the models, I'm 
+not going to choose
+
+47:36
+
+47 minutes, 36 seconds
+
+anything. Just scroll down here to the last option and 
+choose leave unchanged.
+
+47:41
+
+47 minutes, 41 seconds
+
+That is this green option here. And press the space bar. 
+For all this, I'm going to keep the current. I'm not going 
+to change anything there. And then this is where we 
+
+
+want to make a change. So
+
+47:49
+
+47 minutes, 49 seconds
+
+here currently, you see that I have the gram set up with 
+a checkbox. We want to add discord. So press down 
+on your keyboard. And then we're going to look
+
+47:56
+
+47 minutes, 56 seconds
+
+for Discord, which is this one here. And then when 
+you're here, please do not press enter because it's 
+going   to skip this. You have to press space bar for this 
+to be checked. And after that, you
+
+48:04
+
+48 minutes, 4 seconds
+
+press enter. And then it's going to tell us, do you want 
+to reconfigure Telegram?
+
+48:08
+
+48 minutes, 8 seconds
+
+I'm going to say no because the only thing that we want 
+to configure is Discord. And then here we're going to be 
+asked to put in our Discord B token. So I'm going to 
+paste in the Discord B
+
+48:16
+
+48 minutes, 16 seconds
+
+token by just copying it from my notepad. Coming to 
+PowerShell and then right click. Whenever you right 
+click in PowerShell, you paste whatever you have in the 
+clipboard and press enter. And
+
+48:24
+
+48 minutes, 24 seconds
+
+then we're going to be asked to add our Discord user 
+ID. Now this is a very very important and recommended 
+step because if you do this only your user or you can
+
+48:33
+
+48     minutes,     33     seconds              
+
+
+talk to your bot. If you did not do that, then it means 
+that the gateway is opened and everyone can talk to 
+your bot and that is why we have this allowed user ID. 
+So here I'm going to put in my user ID and I'm going to 
+press enter.
+
+48:44
+
+48 minutes, 44 seconds
+
+And then her ask us to create this home channel. And if 
+you remember that is why we basically took the default 
+general channel that was created for us and we
+
+48:52
+
+48 minutes, 52 seconds
+
+called it home. So I'm going to right click on this and 
+I'm going to copy the channel ID because this is what 
+Hermes needs. I'm going to paste this in and I'm going 
+to press enter. And because we
+
+49:00
+
+49 minutes
+
+have made changes to the Herman setup, we're going 
+to have to restart the gateway for this to take effect. So 
+here I'm just going to press Y that I want to
+
+49:07
+
+49 minutes, 7 seconds
+
+restart to effect the changes and press enter. And then 
+you can see that the gateway is restarting. And 
+whenever the gateway is restarting, all your messaging 
+channels gives you a
+
+49:15
+
+49 minutes, 15 seconds
+
+notification. So for instance, here you can see on I get a 
+notification that hey the gateway is restarting. If Bill was 
+doing anything, it's going to be interrupted and he's 
+going to continue
+
+49:23
+
+49     minutes,     23     seconds               
+
+
+when he's done. And once the gateway restart is ready, 
+you also get a message gateway is online. And this is 
+one of the things that I like about hemis that are 
+currently for instance not on open
+
+49:32
+
+49 minutes, 32 seconds
+
+clock. And then when you come to discord as well if the 
+connection worked you see see now a messaged on 
+your discord server that gateway is online which
+
+49:40
+
+49 minutes, 40 seconds
+
+means that now your hemis is able to access this 
+discord server. Back to the configuration here. We're 
+not going to change anything. We're just going to 
+choose done. And then basically we're
+
+49:48
+
+49 minutes, 48 seconds
+
+done. And I promise we are never going to come into 
+the SSH again. Like basically finish from this section. 
+But whilst I'm here just one more tip. This is going to be 
+quick guys. Hemis does come with a builtin messaging 
+platform.
+
+49:59
+
+49 minutes, 59 seconds
+
+So currently we are using telegram chatting which 
+everyone is going to use.
+
+50:03
+
+50 minutes, 3 seconds
+
+We also using discord to talk to the agent. Sometimes it 
+does happens weirdly that this gram are all not working 
+and then you basically stuck. But this is a
+
+50:11
+
+50 minutes, 11 seconds
+
+secret that I can give to you. Just come s into your VPS 
+and put in a command hemis. So it's basically going to 
+
+
+open what is called a HMS terminal user
+
+50:20
+
+50 minutes, 20 seconds
+
+interface and there as well you're going to have a chat 
+window like here where you can basically chat with your 
+an agent like hey how are you right and
+
+50:28
+
+50 minutes, 28 seconds
+
+then here if you're having any problem with discord or 
+telegram you can tell the agent here hey telegram and 
+discord are of f can you please see what's wrong and fix 
+it that was just a trick that I
+
+50:36
+
+50 minutes, 36 seconds
+
+had for you but we don't use this to chat with the agent 
+because it always means that you're going to have to 
+come into the terminal and it's quite a night to leave the 
+space you can press Ctrl C
+
+50:43
+
+50 minutes, 43 seconds
+
+or you can just type forward slash and type exit And 
+that was just by the way.
+
+50:48
+
+50 minutes, 48 seconds
+
+And one more tip and I promise we're going to 
+continue. If your Hemis setup is screwed up for 
+whatever reason, just use the command Hemis doctor. 
+And  this
+
+50:55
+
+50 minutes, 55 seconds
+
+is an inbuilt application that basically looks at your he 
+setup and see what is wrong and fixes it for you. That 
+was that. And like I promise, we're not
+
+51:02
+
+51     minutes,     2     seconds               
+
+
+going to come here again till a few hours later. So now 
+our Discord server is set up. The next thing that we're 
+going to have to do is to basically tell Bill that, hey, Bill, 
+we have this
+
+51:11
+
+51 minutes, 11 seconds
+
+Discord server that we have created. Can you update 
+our Hemis setup so that it can work with this discord 
+server and then here we're going to copy the server
+
+51:19
+
+51 minutes, 19 seconds
+
+ID and we're going to paste this in here. Just replace 
+the suspect with the server ID that we copied and then 
+press enter. And now that the agent is working, I 
+actually realize that
+
+51:26
+
+51 minutes, 26 seconds
+
+probably you wouldn't need this command here. The 
+reason being that the hemis configuration is already 
+bound to this discord server and that is why technically 
+we saw that the agent was
+
+51:35
+
+51 minutes, 35 seconds
+
+able to send a message here. So probably you can skip 
+this step as well. And here by the way one is one of the 
+beautiful things. So because we said that dev is
+
+51:42
+
+51 minutes, 42 seconds
+
+our developer. Basically what Bill did is that he 
+delegated this task to dev to do the task for us and that 
+is    why you see delegate task because this has been 
+sent to them. So Bill and Dev are done.
+
+51:52
+
+51 minutes, 52 seconds
+
+So when I go to discord you see that they also sent a 
+
+
+test message her discord reachability for lar. So that 
+means that the configuration is working
+
+52:00
+
+52 minutes
+
+perfectly. Now in the next stage we're going to start to 
+create the agent channels where every agent is going to 
+have the dedicated channel. But before that, I just want 
+to make sure that the
+
+52:08
+
+52 minutes, 8 seconds
+
+agent has administrator privileges to be able to create 
+channels. So I'm just going to tell him to create a test 
+channel on the Discord server that is
+
+52:16
+
+52 minutes, 16 seconds
+
+called herm test. And then once we see that her mist 
+test is on the discord server, then we know that the 
+agent can create the other channels that we need
+
+52:23
+
+52 minutes, 23 seconds
+
+as well. So Bill is done. When I come to Discord, you 
+can see that he created a Hermes test. So that means 
+that Bill has the administrative privileges to be to
+
+52:31
+
+52 minutes, 31 seconds
+
+create channels. Now in the next stage I'm going to tell 
+him to delete the channel that he created and create 
+five new channels. One for vault, one for scholar, one 
+for quiz master, planner
+
+52:40
+
+52 minutes, 40 seconds
+
+and dev. Going to copy this and I'm going to send this 
+to him as well. All is done. So let's go to discord. 
+
+Hooray.
+
+52:46            
+
+
+52 minutes, 46 seconds
+
+Now you can see that we have five discord channels 
+that are created. We have one for vault scholar quiz 
+master
+
+52:53
+
+52 minutes, 53 seconds
+
+planner and dev. And he also deleted the test channel 
+like we told him to do. Now the next stage is also very 
+important.
+
+53:00
+
+53 minutes
+
+We have all these discord channels created. But there 
+is no agents behind it. What we want to do is we want 
+to bind vault agents only to this channel.
+
+53:07
+
+53 minutes, 7 seconds
+
+Scholar only to this channel. The same for all the other 
+agents. And to do so, we're going to give the build this 
+prompt. Bind each of the agents to the
+
+53:14
+
+53 minutes, 14 seconds
+
+dedicated channel using their ids. So you can see that 
+build gave us the ids of all the channels. So he knows 
+all the ids of all these individual channels.
+
+53:22
+
+53 minutes, 22 seconds
+
+And he would be able to do the agent to channel 
+binding. And when he's done, we're going to go into 
+Discord and we're
+
+53:30
+
+53 minutes, 30 seconds
+
+going to send a message like who are you on all the 
+channels and if the agents binding worked then the 
+right agent is supposed to respond with who they are.
+
+53:37            
+
+
+53 minutes, 37 seconds
+
+All right. So the agent to channel binding is done. Now 
+we're going to test this out. I'm going to come to 
+Discord and then we're going to start with vault. Just 
+going to put in who are you?
+
+53:47
+
+53 minutes, 47 seconds
+
+And if the binding was done correctly, I should get a 
+response. I'm vout. Okay, so this is no workout 
+because he's responding I'm Bill. Let's just check
+
+53:55
+
+53 minutes, 55 seconds
+
+with all the other channels to see that it's not only V's 
+channel but all the other channels are also not 
+responding correctly. So let's look at scholar
+
+54:03
+
+54 minutes, 3 seconds
+
+responding bill responding bill responding bill. So it 
+means that the agent to channel binding didn't work. 
+So I'm going to tell dev this. I'm going to
+
+54:10
+
+54 minutes, 10 seconds
+
+send this message to Bill. I'm telling him hey the agent 
+to channel binding is not working correctly. When I 
+send who are you? They all responding I am Bill.
+
+54:18
+
+54 minutes, 18 seconds
+
+So he should check the agent binding logic and make 
+sure that each channel is correctly bound to the right 
+agent. So, Bill says he's done. Apparently, there
+
+54:25
+
+54 minutes, 25 seconds
+
+was something wrong with mapping or something. So, 
+let's try it again. Let's go to Discord and let's start again 
+with who are you. So, it looks like it's
+
+
+54:32
+
+54 minutes, 32 seconds
+
+working now. So, vault responded, I'm vault. Let me do 
+the same thing for scholar. So, scholar responded I'm 
+scholar. Quiz master responded I'm quiz
+
+54:40
+
+54 minutes, 40 seconds
+
+planner responded correctly and dev also responded 
+correctly. So, now it looks like we are good to go. The 
+agent to channel binding is now working
+
+54:48
+
+54 minutes, 48 seconds
+
+correctly. And whilst we are here, sometimes it happens 
+that the agents sometimes do not get that they have to 
+log the activity. So I'm going to send them this agent 
+login script again just
+
+54:57
+
+54 minutes, 57 seconds
+
+to be sure that they have this stored in their memory. 
+So I'm going to go to vault. I'm going to tell them that 
+they have to log everything because this is a very very 
+important step because that is
+
+55:05
+
+55 minutes, 5 seconds
+
+the only way we're going to be able to monitor what the 
+agents are doing.
+
+55:08
+
+55 minutes, 8 seconds
+
+Typically when you send it to them like build did it's 
+saved in their memory again. But I'm just reiterating this 
+to them so that they are very sure that they loging 
+whatever they're going to be
+
+55:17
+
+55 minutes, 17 seconds
+
+doing. And whilst the agents are rendering this, we're 
+
+
+going to proceed to the next step which we are all 
+waiting for, which is going to be the mission control 
+dashboard. We're going
+
+Chapter 10: Build the Mission Control Dashboard 
+(Live Coding)
+
+55:25
+
+55 minutes, 25 seconds
+
+to be using dev exclusively for everything that has to do 
+with the mission control dashboard because that is 
+going to be dev's role. Dev is going
+
+55:32
+
+55 minutes, 32 seconds
+
+to be our back end and our front-end developer. We're 
+going to start by telling him to build the backend for the 
+mission control dashboard. And then here
+
+55:40
+
+55 minutes, 40 seconds
+
+I'm telling him the text stack that I want to use. And I'm 
+telling him I want it to be a single file which is going to 
+be hosted on a Python server and the
+
+55:48
+
+55 minutes, 48 seconds
+
+dashboard would be accessed through the spot. And 
+I'm giving some instructions on the things that he 
+should install for this mission control dashboard. I'm
+
+55:56
+
+55 minutes, 56 seconds
+
+telling him the databases that we are going to be using. 
+There's going to be a students folder and all the other 
+technical aspects of it. So I'm going to
+
+56:04
+
+56 minutes, 4 seconds
+
+copy this and I'm going to go back to dev and then now 
+we're going to get into the build. So let me just read all 
+
+
+the messages. So all of them have rendered
+
+56:11
+
+56 minutes, 11 seconds
+
+that. Yeah. supposed to log the activity. So, we should 
+be good to go.
+
+56:15
+
+56 minutes, 15 seconds
+
+So, let me just prep dev. Hey, are you ready to build 
+something magical? You do not need to do this, but I 
+just want to switch topics for him to know, hey, we
+
+56:23
+
+56 minutes, 23 seconds
+
+now going to get into a build so that we basically ready 
+to go. So, Dev says he's ready. Tell me what we 
+building and I would handle the technical aspect. Setup
+
+56:30
+
+56 minutes, 30 seconds
+
+files good. This also looks good. But here, you can you 
+can see that dev was typing. So, whenever the agents 
+are typing, just let them be done before you
+
+56:38
+
+56 minutes, 38 seconds
+
+send a message. And I'm going to send this first 
+message to dev to do the building of the dashboard. So 
+from this point, we're not going to do much with
+
+56:45
+
+56 minutes, 45 seconds
+
+Bill. Bill is technically done with his part. He was 
+basically setting up the infrastructure for us. So now 
+we're going to let dev do all the building.
+
+56:53
+
+56 minutes, 53 seconds
+
+And after that, we're going to switch back to Bill where 
+he's going to do the coordination. And whenever you 
+see something like this, you're going to have to either 
+
+
+allow once or always
+
+57:00
+
+57 minutes
+
+allow just so that dev can work on the technical aspects 
+that he's working on.
+
+57:04
+
+57 minutes, 4 seconds
+
+So dev is done. He built this. And also we can see that 
+he also give us a way that we're going to access the 
+dashboard using what is called SSH tunneling. And
+
+57:12
+
+57 minutes, 12 seconds
+
+I'm going to show you how we're going to do this. What 
+I also see weirdly there is some GBridge that also 
+comes with his message. But we're going to see if this 
+keeps repeating. We're going to fix this
+
+57:20
+
+57 minutes, 20 seconds
+
+later. So to access the dashboard, he also already 
+fetched the IP address of our VPS server. So just copy 
+this prompt that we have here and then open Windows
+
+57:28
+
+57 minutes, 28 seconds
+
+PowerShell. And then this is a command that we're 
+going to use. This is a command that we're going to 
+use for the SS tunnel. is basically going to allow us to 
+be able it's basically going to
+
+57:35
+
+57 minutes, 35 seconds
+
+it's basically going to set up a local host on our PC on 
+this port of the VPS server so that we can access the 
+dashboard. So just put in this command
+
+57:43
+
+57 minutes, 43 seconds
+
+here and press enter and then you would be prompted 
+
+
+to put in the password of your VPS server. And this is 
+one of the reasons why I like to build the
+
+57:50
+
+57 minutes, 50 seconds
+
+dashboards like this because if someone doesn't have 
+access to your VPS server password, they technically 
+wouldn't be able to access the dashboard. Now when
+
+57:58
+
+57 minutes, 58 seconds
+
+it brings you to this line here where you see this cursor 
+blinking it technically means that you are connected to 
+the VPS server through SSA tunnel. So when you come 
+to your browser just put
+
+58:06
+
+58 minutes, 6 seconds
+
+in the command dot dot 51763 and if this works it 
+should open something like this and you see that dev
+
+58:14
+
+58 minutes, 14 seconds
+
+also give us another command that you can use. You 
+can also copy this or we can also try this and this 
+should also bring you to the dashboard. So
+
+58:21
+
+58 minutes, 21 seconds
+
+technically dev did a very good job with this. The back 
+end is built. We can access the mission control 
+dashboard. In the next stage, we're going to proceed
+
+58:29
+
+58 minutes, 29 seconds
+
+with the build. I'm going to tell Dev that in the next 
+stage, we're going to give Dev a template that I want to 
+use for the entire build because I want all
+
+58:36
+
+58 minutes, 36 seconds
+
+my design orientation to be with this particular     
+
+
+template. And here, and then here, this is the template 
+that I'm going to give to Dev. I want every build
+
+58:43
+
+58 minutes, 43 seconds
+
+that he's going to be doing to be looking like this 
+template just as an orientation for the design because 
+one   of the places where I spend the most
+
+58:51
+
+58 minutes, 51 seconds
+
+time is getting the structure and the build of the 
+dashboard. And that is why we're going to build this 
+template  back end that we can use. And we tell him dev
+
+58:58
+
+58 minutes, 58 seconds
+
+that hey this is going to be the first design step before 
+we build anything on the dashboard. I want him to set 
+up an upload point and a folder on the server
+
+59:07
+
+59 minutes, 7 seconds
+
+where we can upload this dashboard. And this is going 
+to be the self-contained HTML file. And basically all we 
+are telling him that hey whenever you are building 
+anything for all the sections
+
+59:15
+
+59 minutes, 15 seconds
+
+on the dashboard look at a template and use it as an 
+orientation. So I'm going to copy this and I'm going to 
+send this to Bill. I hope that this thing that keeps 
+popping up doesn't repeat again.
+
+59:25
+
+59 minutes, 25 seconds
+
+If it repeats, we're going to have to fix this somehow. 
+And this is how the template looks. So, we're going to 
+have an overview tab with a pie chart showing all the 
+things that the agents are
+
+
+59:33
+
+59 minutes, 33 seconds
+
+doing. We're going to have the agent activity map. 
+We're going to have the agents tab where we can see 
+all  the agents with their distribution of their task. We're 
+going to have an upload
+
+59:41
+
+59 minutes, 41 seconds
+
+point, a library, a research practice, and we're also 
+going to have over here also a light and dark team 
+toggle so that when you're working in the evening, 
+probably you can work with a dark team.
+
+59:51
+
+59 minutes, 51 seconds
+
+If you're working in the morning or whatever, you can 
+switch to the lighting irrespective as you would like to 
+use.
+
+59:56
+
+59 minutes, 56 seconds
+
+So dev says he's done. He built the upload point and 
+now you can see that this gear bridge that we were 
+hovering before didn't come. So this looks good.
+
+1:00:04
+
+1 hour, 4 seconds
+
+Now I'm going to go to the mission control dashboard 
+and I'm going to reload the page and then hopefully we 
+should have an upload point. So I'm going to click now 
+we have an open
+
+1:00:12
+
+1 hour, 12 seconds
+
+design reference upload page. I'm going to click on this 
+and then we're going to upload the reference template. 
+I've selected a template and then now we're
+
+1:00:19
+
+1      hour,      19      seconds                
+
+
+going to upload the reference. Now the design of the 
+upload page would be different for you probably but 
+then basically we just need to be able to
+
+1:00:27
+
+1 hour, 27 seconds
+
+upload the dashboard template and then the agents 
+would be able to work with it. So now you can see that 
+this is saved here when I click on open. You can see 
+that the template is now been loaded
+
+1:00:35
+
+1 hour, 35 seconds
+
+from my VPS which is very good. So I'm going to go to 
+the next prompt where I'm going to tell dev that hey 
+build the dashboard front end. And then here I'm
+
+1:00:43
+
+1 hour, 43 seconds
+
+giving him an orientation of how I want the design to 
+look like. Basically, that is what all this text is doing. 
+And we also already told him that whenever he's
+
+1:00:50
+
+1 hour, 50 seconds
+
+building something, he should make sure that he 
+referenced this to the template.
+
+1:00:53
+
+1 hour, 53 seconds
+
+So, dev would build this exactly as the template looks 
+like hopefully. Now, I'm going to send this to him and 
+then we're going to send this. Then, we see what
+
+1:01:00
+
+1 hour, 1 minute
+
+happens. Now, when you're posting a long message on 
+Discord, typically they do not allow you to send long 
+messages if you are not on the paid Discord plan.
+
+1:01:08
+
+1   hour,   1   minute,   8   seconds             
+
+
+So, when you send a message, sometimes they tell you 
+that, hey, if you want to send it as a message, you have 
+to be on the paid Discord subscription. If you do
+
+1:01:16
+
+1 hour, 1 minute, 16 seconds
+
+not have the paid subscription, you can only send this 
+as a file as you can see here. But don't worry, you do 
+not need to pay for the disco subscription. You can 
+send this as a file and the agents
+
+1:01:24
+
+1 hour, 1 minute, 24 seconds
+
+would be able to read this as well as if you had sent this 
+as a normal message.
+
+1:01:28
+
+1 hour, 1 minute, 28 seconds
+
+So dev says he's done. Let's see what he built. Now 
+this part always makes me nervous because I'm curious 
+what comes out of the design. So this looks very
+
+1:01:35
+
+1 hour, 1 minute, 35 seconds
+
+good, right? So if you compare this to what we had as a 
+template, this is a template that we had and this is what 
+Dev built which looks very good. So we're going to 
+continue to build the
+
+1:01:44
+
+1 hour, 1 minute, 44 seconds
+
+next part. In the next step, we're going to be building 
+this overview page. And here as well, we're going to 
+send dev this prompt. We're telling him basically the 
+design orientation that we want to
+
+1:01:52
+
+1 hour, 1 minute, 52 seconds
+
+go for, the colors that we want for all the agents, how 
+we want the activity heat map to be. Basically 
+describing what we have in this template so that he
+
+
+1:02:00
+
+1 hour, 2 minutes
+
+can build something similar. I'm going to copy this 
+prompt here and I'm going to send this to dev. All right. 
+So dev is done with the overview page. Let's
+
+1:02:08
+
+1 hour, 2 minutes, 8 seconds
+
+see what he built. I'm going to refresh this and this 
+looks fine. I mean there are a few things that are not 
+corrected.
+
+1:02:14
+
+1 hour, 2 minutes, 14 seconds
+
+For instance, you can see that the activity heat map 
+looks weird here and also the calendar also looks weird 
+and the agent status looks weird as well. So
+
+1:02:22
+
+1 hour, 2 minutes, 22 seconds
+
+what I'm going to do is I'm going to tell dev to fix these 
+as well. Dev says he's done. Let's see how this looks. 
+Now I'm going to go to the dashboard and I'm going to 
+reload the page. So this looks
+
+1:02:31
+
+1 hour, 2 minutes, 31 seconds
+
+good. You can see that now we have the activity map 
+looking good. We have the calendar and we also have 
+the agent status. Now, there's one more thing that I'm 
+going to do because I'm a bit picky
+
+1:02:39
+
+1 hour, 2 minutes, 39 seconds
+
+with design. So, what I would like to do is that I have 
+the agent status already here in the left section. So, 
+technically I can remove the agent status from this 
+section and then this
+
+1:02:48
+
+1   hour,   2   minutes,   48   seconds             
+
+
+card really looks better. But that I'm telling dev, hey, the 
+overview page looks much better now. But however, 
+please remove the agent status card that
+
+1:02:55
+
+1 hour, 2 minutes, 55 seconds
+
+we have here on the right side because we already have 
+the indicators on the left sidebar. And then basically 
+giving him an orientation on what I want. A tip
+
+1:03:02
+
+1 hour, 3 minutes, 2 seconds
+
+that I can give to you as well is typically before I send 
+any prompt to the agents, I try to polish my prompt.
+
+1:03:09
+
+1 hour, 3 minutes, 9 seconds
+
+So what I do is that I typically give the prompt to charge 
+like hey polish this text for my AI agent and I basically 
+put my raw thoughts and chip
+
+1:03:17
+
+1 hour, 3 minutes, 17 seconds
+
+always has a way of rewriting the prompt to make it a 
+bit more clearer so that the agents see exactly what I 
+want. And in some cases I even upload an image of
+
+1:03:25
+
+1 hour, 3 minutes, 25 seconds
+
+what I'm talking about so that chat GPT has a better 
+orientation to rewrite the prompt for me very well. And 
+this is a secret that I always recommend that you
+
+1:03:34
+
+1 hour, 3 minutes, 34 seconds
+
+guys also try as well because sometimes you know 
+what you want but you can't really put it out there 
+clearly so that the agents can do this. And whilst dev
+
+1:03:41
+
+1 hour, 3 minutes, 41 seconds
+
+is working I wanted to show you something as well. So 
+
+
+Hermes the good thing about Hermes is that Hermes 
+does come with sort of an inbuilt browser. So
+
+1:03:48
+
+1 hour, 3 minutes, 48 seconds
+
+whenever the agent like dev is building he's able to use 
+the headless browser that is installed that comes with 
+her.
+
+1:03:55
+
+1 hour, 3 minutes, 55 seconds
+
+So basically he's able to see everything that he's doing 
+and that is why here you can see browser navigate he's 
+technically on the dashboard that he's
+
+1:04:03
+
+1 hour, 4 minutes, 3 seconds
+
+building and he's going through the dashboard to make 
+sure that everything is working and that is why you see 
+browser vision browser console and this is one of the 
+cool aspects that of what
+
+1:04:11
+
+1 hour, 4 minutes, 11 seconds
+
+I like with Hemis. So this looks very good. We have the 
+overview tab completely built. We can see the total 
+number of tasks that the agents have performed. We 
+have here the agent
+
+1:04:19
+
+1 hour, 4 minutes, 19 seconds
+
+breakdown pie chart where we see that Bill was the 
+most active agent because he did most of the 
+infrastructure work and now devs also increasing more 
+inactivity because he's now building the
+
+1:04:28
+
+1 hour, 4 minutes, 28 seconds
+
+agent and all these bad coming from the agent login 
+database because the agents always log whatever they 
+do and then we pull this traffic from there and then
+
+
+1:04:36
+
+1 hour, 4 minutes, 36 seconds
+
+here as well we see an activity heat map where 
+basically the brighter the color the more active the 
+agent was in that
+
+1:04:43
+
+1 hour, 4 minutes, 43 seconds
+
+hour. It's a 7-day kind of map. Then here you can see 
+on the right side we also have a calendar where 
+basically you can see today's date and what the month
+
+1:04:51
+
+1 hour, 4 minutes, 51 seconds
+
+looks like. And on the bottom section here we have the 
+30-day activity chart and on the right side we can also 
+see the recent activity from the agent login
+
+1:05:00
+
+1 hour, 5 minutes
+
+database. Now there is one more important thing that I 
+forgot that we should do and this comes from building 
+several mission control dashboards.
+
+1:05:07
+
+1 hour, 5 minutes, 7 seconds
+
+Sometimes when the agents are working on the 
+dashboard they can probably make a mistake that 
+screw    up the whole dashboard. So it's very important 
+that we tell dev that before he makes any
+
+1:05:16
+
+1 hour, 5 minutes, 16 seconds
+
+changes to the dashboard he should make sure that he 
+saves a backup of the index.html file that we are 
+looking at before he writes any edits to the file.
+
+1:05:24
+
+1 hour, 5 minutes, 24 seconds
+
+Now this very important because if the agent screws up 
+for whatever reason you can always tell the agent hey 
+
+
+go back to the latest version or the previous
+
+1:05:32
+
+1 hour, 5 minutes, 32 seconds
+
+version that we had so that you don't lose all your 
+things. It happened to me once that I built a mission 
+control dashboard. For a long time, my agent screwed 
+up with something and we
+
+1:05:40
+
+1 hour, 5 minutes, 40 seconds
+
+couldn't go back and I had to build everything again 
+from the scratch. And this why I always recommend 
+that we do this. Now, for that, we're going to let dev 
+create a dedicated folder in this
+
+1:05:49
+
+1 hour, 5 minutes, 49 seconds
+
+root directory, we're going to tell him that before 
+making any changes to the index.html file, he should 
+always save a backup of the current file into this
+
+1:05:57
+
+1 hour, 5 minutes, 57 seconds
+
+folder with this particular format. And then we're telling 
+him some additional things that we want him to do. on 
+the dashboard you see that we have this version 0.1. 
+
+So I'm telling dev that hey
+
+1:06:05
+
+1 hour, 6 minutes, 5 seconds
+
+we have this version number badge on the dashboard. 
+Hence you can always update this number whenever 
+you make any changes. So I'm going to copy this and
+
+1:06:13
+
+1 hour, 6 minutes, 13 seconds
+
+I'm going to send this to dev. Now what I also want to 
+add at this point is that sometimes when you're talking 
+to the agent you see this pre-flight compression. Now 
+what happens is that
+
+
+1:06:21
+
+1 hour, 6 minutes, 21 seconds
+
+whenever you're talking to the agent there is something 
+called a context window and that contains all the 
+messages with the current session that you have been 
+exchanging with the agent.
+
+1:06:29
+
+1 hour, 6 minutes, 29 seconds
+
+Now whenever you send the agents any message it 
+always reads that whole context window before it 
+responds. So if
+
+1:06:37
+
+1 hour, 6 minutes, 37 seconds
+
+that context window gets very big then it starts to burn 
+tokens and that is why when it realizes that hey the 
+context window is getting very big for this
+
+1:06:45
+
+1 hour, 6 minutes, 45 seconds
+
+particular session it automatically comp that session 
+size to a smaller size so that you don't have to burn 
+through your tokens. So Dev says he's done he's
+
+1:06:53
+
+1 hour, 6 minutes, 53 seconds
+
+created a backup for you can also check to see if this 
+folder truly exist. I'm going to copy the file path here. 
+I'm going to come back into PowerShell and
+
+1:07:00
+
+1 hour, 7 minutes
+
+we can just use the command cd change directory and 
+then we're going to put the file paths that dev give to 
+us. Now
+
+1:07:07
+
+1 hour, 7 minutes, 7 seconds
+
+we press enter and we type in ls. It's basically going to 
+show us all the contents of that folder. And then you 
+
+
+can see that dev did a backup of the
+
+1:07:15
+
+1 hour, 7 minutes, 15 seconds
+
+file just like we instructed version 0.1 the date and the 
+time. So that means that whenever he's working on the 
+dashboard, he's always going to save a backup before 
+he writes anything new.
+
+1:07:26
+
+1 hour, 7 minutes, 26 seconds
+
+Now, in the next stage, we're going to build the agents 
+page. The idea here is that when I come to this page, I 
+would like to be able to see all the things that the 
+agents are doing, have their
+
+1:07:35
+
+1 hour, 7 minutes, 35 seconds
+
+recent activity, basically like we have on the overview 
+tab here, but in a more structured format exclusively for 
+this tab. Now, to do that, we're going to use
+
+1:07:43
+
+1 hour, 7 minutes, 43 seconds
+
+this prompt here. I'm going to copy this prompt and I'm 
+going to tell dev to, hey, add an end point that returns 
+for each of the six agents this information.
+
+1:07:51
+
+1 hour, 7 minutes, 51 seconds
+
+as well. I'm telling dev how I would like the agents page 
+to look from a design perspective. So I'm going to go to 
+this and I'm going to send this to
+
+1:07:58
+
+1 hour, 7 minutes, 58 seconds
+
+dev. All right. So dev says he's done with the build of 
+the agents analytics page. He did all that we told him to 
+implement. So now let's check this out.
+
+1:08:06
+
+1   hour,   8   minutes,   6   seconds            
+
+
+I'm going to come to the mission control. I'm going to 
+reload the page and I'm going to go to the left side 
+here. Click on the agents tab. And this looks beautiful. 
+So we have the total
+
+1:08:15
+
+1 hour, 8 minutes, 15 seconds
+
+agents that are online. We have the total task that the 
+agents have performed so far. The number of agents 
+are correct. We do see here the tasks that they have 
+performed today. So this
+
+1:08:23
+
+1 hour, 8 minutes, 23 seconds
+
+a new day that I'm recording and that is why for most of 
+the agents is just one and bill is also zero because I've 
+not talked to Bill today. But when you scroll down you 
+can see the pie chart
+
+1:08:31
+
+1 hour, 8 minutes, 31 seconds
+
+distribution. The success rate I'm sure you might have 
+realized a lot goes into creating these tutorials. It takes 
+me a while to build all the prompts. I test everything 
+about 20 to 30 times. I
+
+1:08:39
+
+1 hour, 8 minutes, 39 seconds
+
+provide all this for you for free. The templates directly 
+available. The dashboard live view and all the prompts 
+that you can download for free. And I'm not charging 
+this. And a lot of people
+
+1:08:48
+
+1 hour, 8 minutes, 48 seconds
+
+are even asking that I charge this. All that I would plead 
+from you is for you to like this video and subscribe to 
+my channel to see more like this. It doesn't cost you 
+anything, but it does
+
+1:08:56               
+
+
+1 hour, 8 minutes, 56 seconds
+
+help YouTube to keep pushing the video to more 
+people out there and for the channel to get a bigger 
+audience. And thanks for doing this. If you want to
+
+1:09:03
+
+1 hour, 9 minutes, 3 seconds
+
+also support my work, you can just come to my 
+website, buy me a coffee, you can give me a tip. It's not 
+mandatory, but if you want to do this, a token of 
+appreciation   to you as well. Now, let's
+
+1:09:12
+
+1 hour, 9 minutes, 12 seconds
+
+continue the tutorial. Now, the next prompt here is one 
+of the most important for the whole mission control or 
+setup that we are building. Now we're going to set up 
+what is called a document
+
+1:09:21
+
+1 hour, 9 minutes, 21 seconds
+
+pipeline where we're going to trigger all the agents in 
+one task. Now how this is going to happen is that 
+whenever you
+
+1:09:28
+
+1 hour, 9 minutes, 28 seconds
+
+upload any PDF whatever subject it is if to vault and the 
+vault logs the upload into what is called a subject.md
+
+1:09:36
+
+1 hour, 9 minutes, 36 seconds
+
+immediately vault uploads the file it triggers caller who 
+is going to read that PDF or whatever lecture note that 
+you uploaded and extract the information
+
+1:09:45
+
+1 hour, 9 minutes, 45 seconds
+
+into a structured notes in a dedicated subjects notes 
+folder and then once scholar is done it's also going to 
+trigger quiz master who is going to look
+
+
+1:09:53
+
+1 hour, 9 minutes, 53 seconds
+
+at the notes that scholar created and then generate 
+from these notes quizzes that you can trade. And then 
+once that is also done then planner comes in who
+
+1:10:02
+
+1 hour, 10 minutes, 2 seconds
+
+scans the document for any dates that are in there like 
+exam dates, deadlines, lecture times and stuf f like that. 
+And then he can also add this to the
+
+1:10:10
+
+1 hour, 10 minutes, 10 seconds
+
+planning file and then here we are just describing to dev 
+how we want the whole orchestration to look like. Now 
+you might be wondering why don't we directly
+
+1:10:18
+
+1 hour, 10 minutes, 18 seconds
+
+work with the PDF but ask can scholar to create the 
+structured notes. Most of the agents work better files 
+that are called markdown files than working with for
+
+1:10:27
+
+1 hour, 10 minutes, 27 seconds
+
+instance PDF. If you have a PDF size of about 10 
+megabytes and scholar extracts this into a markdown 
+file, the file size
+
+1:10:34
+
+1 hour, 10 minutes, 34 seconds
+
+is going to be way lesser and it's going to be way 
+structured so that the agents can read this faster and 
+also   lead you to burning less tokens. Now I'm going to
+
+1:10:43
+
+1 hour, 10 minutes, 43 seconds
+
+copy this prompt here and I'm going to give to dev. So 
+here as I said the message is too long. Discord is going 
+to tell us to pay but we don't have to pay.
+
+
+1:10:50
+
+1 hour, 10 minutes, 50 seconds
+
+He can just upload this as a file and dev would be able 
+to read this as well. Dev says he's done with building 
+this.
+
+1:10:55
+
+1 hour, 10 minutes, 55 seconds
+
+So the pipeline behavior like we said is going to be vault 
+is going to log the upload into subject.md. Then scholar 
+is going to extract the lecture notes that
+
+1:11:03
+
+1 hour, 11 minutes, 3 seconds
+
+we give him into structured notes. And then after that 
+quiz master will be triggered and generates quiz 
+questions out of the lecture notes. Then planner
+
+1:11:10
+
+1 hour, 11 minutes, 10 seconds
+
+will also scan the lecture notes to see if there is 
+anything like deadlines, exams, lecture times and 
+planning activities. Now in the next stage we're
+
+1:11:17
+
+1 hour, 11 minutes, 17 seconds
+
+going to build something like a research tool. Now if 
+you're a researcher or if you're a student one of the 
+things that we always like to do is to do research.
+
+1:11:25
+
+1 hour, 11 minutes, 25 seconds
+
+So I was looking at all the agents that we have and I 
+was like hey scholar can actually be our researcher. So 
+we're going to send a prompt to scholar where we're 
+going to tell him hey you have a
+
+1:11:33
+
+1 hour, 11 minutes, 33 seconds
+
+second capability in addition to the note extraction 
+because currently scholar is just extracting notes but 
+
+
+we can also let him know that hey when I or
+
+1:11:42
+
+1 hour, 11 minutes, 42 seconds
+
+Bill send you a research request which is a topic a 
+question or whatever I want to to research on please 
+gather current information from reputable sources and
+
+1:11:51
+
+1 hour, 11 minutes, 51 seconds
+
+I'm just giving him some guide as to how I want him to 
+do the research and where I want him to put the results 
+of the research into a structured markdown.
+
+1:11:59
+
+1 hour, 11 minutes, 59 seconds
+
+down format. Like I said, agents work very well with 
+markdown format. And then I'm telling him I want this to 
+be stored here. And then here I'm giving some guide on 
+to how I want the output to be.
+
+1:12:10
+
+1 hour, 12 minutes, 10 seconds
+
+I want normally a summary, key insights, supporting 
+evidence, references, actionable takeaways and stuff 
+like that. So whenever you want to do a
+
+1:12:18
+
+1 hour, 12 minutes, 18 seconds
+
+research, you just come to the dashboard, put in your 
+research question. It's going to trigger scholar and he's 
+going to do the research for you. Now to do that, we're 
+going to copy this prompt. But remember, this is a
+
+1:12:26
+
+1 hour, 12 minutes, 26 seconds
+
+prompt that we given to scholar. So we're not going to 
+give to this to dev.
+
+1:12:29
+
+1 hour, 12 minutes, 29 seconds
+
+We're going to come to scholar's channel and we're  
+
+
+going to paste this for scholar. All right. So scout said 
+he's done. He's confirmed that research is
+
+1:12:36
+
+1 hour, 12 minutes, 36 seconds
+
+now part of his role. And then here basically explain 
+exactly the instructions that we give to him. So scout is 
+going to do the research but we
+
+1:12:45
+
+1 hour, 12 minutes, 45 seconds
+
+want to have a front end on the mission control 
+dashboard like here where we can put in our research 
+topic   and then this basically is going to trigger scholar.
+
+1:12:53
+
+1 hour, 12 minutes, 53 seconds
+
+And to do this we're going to have to let dev build this 
+front end. So we're telling dev, hey build a research 
+workspace backed by a small research
+
+1:13:01
+
+1 hour, 13 minutes, 1 second
+
+database that is going to store ID, title, query, file name 
+and stuf f like that. And then I'm going to say that add, 
+this is the important part, add an
+
+1:13:09
+
+1 hour, 13 minutes, 9 seconds
+
+endpoint to submit a research request that stores a 
+request as researching.
+
+1:13:14
+
+1 hour, 13 minutes, 14 seconds
+
+And then this triggers scholar with a prompt telling him 
+or to search the web for that research. And then we 
+already
+
+1:13:21
+
+1 hour, 13 minutes, 21 seconds
+
+prepped scholar exactly how the research should be. 
+So I'm going to copy this prompt and I'm going send  
+
+
+this to scholar. I'm going to come to dev's channel and 
+I'm going to send this to dev to build the front end. All 
+right.
+
+1:13:31
+
+1 hour, 13 minutes, 31 seconds
+
+So dev is done with the research endpoint. Let's go to 
+the dashboard. Then I'm going to reload the dashboard.
+
+1:13:37
+
+1 hour, 13 minutes, 37 seconds
+
+When I come to the research section here, you see that 
+I have this research workspace now nicely written. Now 
+I'm going to do a test a title AI and
+
+1:13:45
+
+1 hour, 13 minutes, 45 seconds
+
+automation. And for the topic I'm going to write versus 
+hemis. And then I'm going to trigger the stat research. If 
+everything is working, it should
+
+1:13:52
+
+1 hour, 13 minutes, 52 seconds
+
+basically trigger Scholar to start working on this 
+research. Now, let's wait and see what comes up. So, 
+it's  been a few minutes and I still do not
+
+1:14:01
+
+1 hour, 14 minutes, 1 second
+
+see the research done. I'm going to open the 
+dashboard in another space and I'm going to go to the 
+overview tab to see if Scholar has locked anything. So, 
+the
+
+1:14:10
+
+1 hour, 14 minutes, 10 seconds
+
+last activity from Scholar was save the research row to 
+memory. So, that means that this task that we sent to 
+him or this task that we we triggered from the
+
+1:14:17
+
+1   hour,   14   minutes,   17   seconds          
+
+
+research section here wasn't sent to Scholar. So I'm 
+going to come here and I'm going to tell dev this. I'm 
+going to tell dev, hey, I just triggered a
+
+1:14:25
+
+1 hour, 14 minutes, 25 seconds
+
+research task. Can you check to see if this task was 
+successfully delivered to scholar? And I want him to 
+also verify if he actually received a reset request
+
+1:14:32
+
+1 hour, 14 minutes, 32 seconds
+
+and whether he's currently working on it or there is a 
+bug somewhere in the delivery line. And I'm basically 
+telling him to check this. If there is an error somewhere, 
+you should all right. So dev
+
+1:14:41
+
+1 hour, 14 minutes, 41 seconds
+
+says he's done. He did find a few issues. So the issue 
+was not from the front end trigger. The issue was 
+actually a bug with the handoff. But I'm
+
+1:14:49
+
+1 hour, 14 minutes, 49 seconds
+
+not going to try this myself. I'm going to tell Dev to 
+perform a real scholar web reset job as a smoke test to 
+verify that the end to end is working. Then
+
+1:14:57
+
+1 hour, 14 minutes, 57 seconds
+
+here I'm giving him some guide as to what exactly that I 
+want to do. And I'm telling him after the smoke test 
+report whether scholar completed the research
+
+1:15:04
+
+1 hour, 15 minutes, 4 seconds
+
+successfully and whether the results was delivered. I'm 
+now going to send this to dev and hopefully this should 
+be resolved now. All right. So dev is done.
+
+1:15:12                
+
+
+1 hour, 15 minutes, 12 seconds
+
+He did a smoke test and this passed end to end. So let 
+me come to the dashboard and let me reload the 
+dashboard. Then when I look into the activity tab, you
+
+1:15:19
+
+1 hour, 15 minutes, 19 seconds
+
+can see that actually scholar performed the old one that 
+we gave to him which was open claw versus her 
+research. And this is also the smoke test that dev
+
+1:15:27
+
+1 hour, 15 minutes, 27 seconds
+
+did. When I come to the reset tab, you see that I have 
+all these two tests also done. I'm going to perform a 
+new test just to be sure that everything is
+
+1:15:35
+
+1 hour, 15 minutes, 35 seconds
+
+working end to end. Going to perform a research on 
+students and AI. And the topic is basically how students 
+and researchers are using AI to facilitate
+
+1:15:43
+
+1 hour, 15 minutes, 43 seconds
+
+their work. And I'm going to click on start research. And 
+if everything works out, this should trigger scholar who 
+is going to do this research. So I'm going
+
+1:15:51
+
+1 hour, 15 minutes, 51 seconds
+
+to wait a while and I'm going to come back when the 
+research is complete. And I'm also going to tell you how 
+long this took. All right. So I got a notification
+
+1:15:58
+
+1 hour, 15 minutes, 58 seconds
+
+that the research is now completed. So still on the 
+research tab, you now see that I have a new research 
+that is called students and AI. And when I click
+
+1:16:05               
+
+
+1 hour, 16 minutes, 5 seconds
+
+on this and I scroll down, you see a very nicely 
+structured research where we have an executive 
+summary,   the key finders, and all the research that the
+
+1:16:14
+
+1 hour, 16 minutes, 14 seconds
+
+agents did. Now, this took about 5 minutes to run in 
+total. And the best part of it is that for researchers, we 
+always want references. Scholar did a
+
+1:16:23
+
+1 hour, 16 minutes, 23 seconds
+
+very good job and I'm really impressed about this. And 
+then over here as well, when you scroll down, you can 
+always find the other researches that you did.
+
+1:16:29
+
+1 hour, 16 minutes, 29 seconds
+
+So, this is the one that we did with Open Club versus 
+Hermes AI automation.
+
+1:16:33
+
+1 hour, 16 minutes, 33 seconds
+
+This is smoke test that Dev did and everything is now 
+working perfectly as we expected. So, I'm going to give 
+Dev a feedback. Thanks a lot. I'm telling Dev,
+
+1:16:41
+
+1 hour, 16 minutes, 41 seconds
+
+thanks a lot. I tested this and it works. Are you ready for 
+the next step?
+
+1:16:44
+
+1 hour, 16 minutes, 44 seconds
+
+Now in the next step, what I find quite useful when I 
+was building something like that for myself as a 
+researcher is that it's always nice when you can read
+
+1:16:51
+
+1 hour, 16 minutes, 51 seconds
+
+your lecture notes right in the dashboard. So I'm telling 
+
+
+dev, hey, build a lecture notes reader inside a 
+dashboard using Mosulus pre-built PDF.
+
+1:17:00
+
+1 hour, 17 minutes
+
+And I'm also telling him to build an endpoint that 
+connects the storage location of the lecture notes to the 
+dashboard so that we can read this
+
+1:17:07
+
+1 hour, 17 minutes, 7 seconds
+
+directly on the dashboard. And I'm also giving him a 
+few information on exactly how I want this to work. For 
+instance, I want to have a full screen. I want to be able 
+to   add some annotations to the PDF.
+
+1:17:18
+
+1 hour, 17 minutes, 18 seconds
+
+I want to be able to highlight it and stuf f like that. And 
+for me as a researcher, I find this for instance to be 
+extremely helpful. So, I'm going to copy this. I'm going 
+to come to Dev and
+
+1:17:26
+
+1 hour, 17 minutes, 26 seconds
+
+I'm going to send him this prompt. So, Dev says he's 
+done. He actually built the lecture notes reader. And he 
+is also telling us that he built this in the
+
+1:17:33
+
+1 hour, 17 minutes, 33 seconds
+
+left panel under library. So, let's go to the dashboard 
+and let's reload the dashboard. We're going to go to 
+the library section and then up here you see
+
+1:17:41
+
+1 hour, 17 minutes, 41 seconds
+
+that we have lecture notes. So when you click on 
+lecture notes, you see that you have a PDF reader that 
+is viewing all the PDFs that you're going to be 
+uploading here. You can open this in full screen. You 
+
+
+can add annotations.
+
+1:17:51
+
+1 hour, 17 minutes, 51 seconds
+
+You can highlight stuffs and stuf f like that. So this 
+endpoint is also working exactly as we would expect it. 
+And then whenever you want to upload anything
+
+1:17:58
+
+1 hour, 17 minutes, 58 seconds
+
+here, you can come to the upload point and then you 
+can basically upload the PDF and it basically passes 
+through the cascade of events. Now the next stage is
+
+1:18:07
+
+1 hour, 18 minutes, 7 seconds
+
+an optional feature. We're going to build sort of a a quiz 
+where quiz master one of the agents that we have here 
+is going to look at the notes that are generated and 
+generate quizzes for you.
+
+1:18:16
+
+1 hour, 18 minutes, 16 seconds
+
+So that for instance if you have an exams and you want 
+to train for a particular subject then you can basically be 
+training with the questions that quiz master is going to 
+generate.
+
+1:18:24
+
+1 hour, 18 minutes, 24 seconds
+
+Now they're also going to be building dashboard in a 
+way that you can access the dashboard wherever you 
+are so that whenever you're in a bus in a train you can 
+be training all these quizzes. So to
+
+1:18:32
+
+1 hour, 18 minutes, 32 seconds
+
+do this, I'm going to copy this prompts here and I'm 
+going to tell dev to build the quiz feature and to add an 
+on the dashboard so that the questions that are
+
+1:18:40                
+
+
+1 hour, 18 minutes, 40 seconds
+
+generated by quiz master can be read on the 
+dashboard so that you can train this. Like I said, this is 
+an optional feature, but if you need it, I have the
+
+1:18:48
+
+1 hour, 18 minutes, 48 seconds
+
+prompt ready for you to use. I'm going to send this to 
+dev. I'm going to wait and see. And dev is done with 
+that as well. So he said is implemented under practice 
+increase. So I'm going to come
+
+1:18:56
+
+1 hour, 18 minutes, 56 seconds
+
+to the dashboard. I'm going to reload the dashboard 
+again. I'm going to go to practice. And then you see 
+that now we have quiz. And then when I come to
+
+1:19:03
+
+1 hour, 19 minutes, 3 seconds
+
+select subject and I pick the one that dev just tested, he 
+generated some test quiz. So when I click on start quiz, 
+you see that the questions basically come
+
+1:19:12
+
+1 hour, 19 minutes, 12 seconds
+
+and then you can pick your answer. Now we're going to 
+test this with a real lecture notes soon. But before that, I 
+want to extend quiz masters role. Now
+
+1:19:20
+
+1 hour, 19 minutes, 20 seconds
+
+what I typically did when I'm in a bus is that I always 
+had a set of flash cards that you can be swiping and 
+learning as you are on the go. I was
+
+1:19:28
+
+1 hour, 19 minutes, 28 seconds
+
+thinking of building something like a flash card and 
+these are like small cards. I think when you're a student 
+or researcher you know that we always took like snipers 
+
+
+of lecture notes on like a
+
+1:19:35
+
+1 hour, 19 minutes, 35 seconds
+
+card and wherever you are you could be flipping this 
+and you can be learning on the go. And here I'm going 
+to tell quiz master to build something like that. I'm going 
+to copy this prompt and I'm going
+
+1:19:43
+
+1 hour, 19 minutes, 43 seconds
+
+to give it to quiz master. Oops, not dev quiz master. 
+And then I'm going to explain what the prompt is as 
+he's working on it. So I'm telling him, hey,
+
+1:19:50
+
+1 hour, 19 minutes, 50 seconds
+
+two permanent updates to your role. Save this to your 
+persona. Save this to your persona and your memory. 
+First from now on only use two question types in
+
+1:19:59
+
+1 hour, 19 minutes, 59 seconds
+
+quizzes and multiple choices and I'm saying basically 
+that I want him to generate flashc cards texts from the 
+notes that scholar does. So remember
+
+1:20:08
+
+1 hour, 20 minutes, 8 seconds
+
+scholar basically takes the PDF and scholar puts the 
+PDF into a structured markdown format and based on 
+this structured markdown format quiz master
+
+1:20:17
+
+1 hour, 20 minutes, 17 seconds
+
+can generate some flash cards that we can use and 
+after quiz master is done with this we're going to tell 
+dev to basically build the flash cards feature.
+
+1:20:24
+
+1 hour, 20 minutes, 24 seconds
+
+So quiz is done with that. I'm going to tell dev to also 
+
+
+build the flash card feature on the dashboard and I'm 
+going to give him this prompt to basically
+
+1:20:31
+
+1 hour, 20 minutes, 31 seconds
+
+build that feature for us. So dev is done with that one as 
+well. He says when we come to practice and then we 
+go to flashcards we should see this. So I'm going to 
+reload the dashboard. I'm going
+
+1:20:40
+
+1 hour, 20 minutes, 40 seconds
+
+to come to practice and then when you come to 
+flashcards for instance we can select a subject like the 
+one   that he did and then we can start study. When I
+
+1:20:47
+
+1 hour, 20 minutes, 47 seconds
+
+come to flashcards you see that currently there are 
+some flash cards that have been generated. For 
+instance, this is smoke test that dev did. When I
+
+1:20:55
+
+1 hour, 20 minutes, 55 seconds
+
+click on start study, you see that we have some flash 
+cards that you can just swipe, swipe, and then you can 
+be learning on the go. Like I said, this is an optional 
+feature, but if you want to
+
+1:21:03
+
+1 hour, 21 minutes, 3 seconds
+
+have this, I have this ready for you as well. Now, three 
+more prompts and we're going to be done with the 
+build. What I would like is to now build a sort of a 
+canvan taskboard. Now, as a student, we always have 
+tasks that we have to do.
+
+1:21:14
+
+1 hour, 21 minutes, 14 seconds
+
+We're going to build a task tracker where you can 
+group task into to-do, in progress, and done. So that 
+
+
+you can basically organize your life, organize your 
+students, the things that you have
+
+1:21:22
+
+1 hour, 21 minutes, 22 seconds
+
+to do, timelines, deadlines and stuf f like that. All from 
+the mission control dashboard. I'm going to send this to 
+dev and he's going to build this as well.
+
+1:21:29
+
+1 hour, 21 minutes, 29 seconds
+
+All right. So dev is done. He built the canban taskboard. 
+Let's go to the mission control dashboard. Let's reload 
+the page. Then when I come to planner
+
+1:21:37
+
+1 hour, 21 minutes, 37 seconds
+
+under plan, when I come to task, you see that now we 
+have this nice canban dashboard where you can 
+basically move task between to-do in done and 
+progress.
+
+1:21:46
+
+1 hour, 21 minutes, 46 seconds
+
+And this gives you a very nice planning of all the 
+activities that you want to do. Now in the next step as 
+students or as a researcher I always like this
+
+1:21:53
+
+1 hour, 21 minutes, 53 seconds
+
+pomodoro timer where you basically going to study and 
+then basically take periodic breaks every time and 
+we're going to build something like that in a productivity 
+tab and also we are going
+
+1:22:02
+
+1 hour, 22 minutes, 2 seconds
+
+to add some sticky notes that you can also use as well. 
+We're going to cover this prompts and I'm going to give 
+this to dev to build this as well. So dev says he's done 
+with the focus tab as
+
+
+1:22:09
+
+1 hour, 22 minutes, 9 seconds
+
+well. Let's go to the dashboard. Let's refresh this. I 
+come to planner and I come to focus. You can see that 
+you have your own pomodoro timer that you can start, 
+stop, reset and stuf f like that.
+
+1:22:19
+
+1 hour, 22 minutes, 19 seconds
+
+So I'm going to try this out. When I click on start, I don't 
+see the timer rolling. It would be nice to see sort of a 
+timer in the cycle where you can see
+
+1:22:26
+
+1 hour, 22 minutes, 26 seconds
+
+how much time is left. So I'm going to tell dev, hey, the 
+pomodoro timer look design looks good, but there is an 
+important usability issue. When I click
+
+1:22:34
+
+1 hour, 22 minutes, 34 seconds
+
+the start button, I do not see any visible countdown 
+anywhere. And I'm basically telling him what I would 
+like to have. And I'm going to send this to dev so that 
+he corrects this as well.
+
+1:22:42
+
+1 hour, 22 minutes, 42 seconds
+
+All right, so dev is done. Let me go back to the 
+dashboard. Let me reload the page. Come back to 
+planner. Come to focus. And now when I click on start,
+
+1:22:50
+
+1 hour, 22 minutes, 50 seconds
+
+the countdown is working. And this makes more sense. 
+Now the final aspect of the dashboard that we're going 
+to build is chat tab. Now for most of the tutorials
+
+1:22:58
+
+1 hour, 22 minutes, 58 seconds
+
+that I created, I realized a lot of people prefer a chat  
+
+
+function integrated on the dashboard here where you 
+can basically chat with all the agents
+
+1:23:07
+
+1 hour, 23 minutes, 7 seconds
+
+without you having to go to Discord or going to 
+Telegram. And to do that, we're going to give Dev this 
+prompt to build that feature for us as well. All right,
+
+1:23:15
+
+1 hour, 23 minutes, 15 seconds
+
+so Dev says he's done with the build of the chat. Let's 
+go to the dashboard. Let's reload the page. Come to 
+chats.
+
+1:23:21
+
+1 hour, 23 minutes, 21 seconds
+
+Let make this a bit bigger. We can see that we have the 
+chat for Bill, Vela, Scholar, and all the agents. Now, let's 
+just test this out. Let me say, hey, how are you doing? 
+
+Let's send this to Bill.
+
+1:23:31
+
+1 hour, 23 minutes, 31 seconds
+
+But the reason why I'm sending this independently is 
+that Bill is an agent on Telegram. And immediately that I 
+send this I can see that the message also got
+
+1:23:40
+
+1 hour, 23 minutes, 40 seconds
+
+replicated on telegram. So you can see I sent hey how 
+you doing and then immediately on telegram we also 
+see the message that I sent hey from Larry hey
+
+1:23:48
+
+1 hour, 23 minutes, 48 seconds
+
+how you doing and Bill also responded hey doing good 
+Larry ready when you are and we can also see that 
+response here
+
+1:23:55
+
+1   hour,   23   minutes,   55   seconds           
+
+
+so that means that the telegram chat is working for the 
+next part we also going to test the discord part so here 
+I'm also going to send b hey hey how are you
+
+1:24:03
+
+1 hour, 24 minutes, 3 seconds
+
+doing and if vault also responds then it means that it 
+should work technically for all the agents as well 
+because all the agents here scholar quiz master
+
+1:24:12
+
+1 hour, 24 minutes, 12 seconds
+
+planner dev are all on discord. Now let's wait and see 
+what happens here. So here as well you can see that 
+the message that I sent to vault appeared here that 
+Larry says hey how you doing?
+
+1:24:22
+
+1 hour, 24 minutes, 22 seconds
+
+Let's see if vault is going to respond. Perfect. So vault 
+responded on discord.
+
+1:24:26
+
+1 hour, 24 minutes, 26 seconds
+
+Hey Larry I'm doing well and ready to log anything you 
+upload. And here as well on the dashboard you see that 
+vault responded hey Larry I'm doing well and ready to 
+log anything that you upload.
+
+1:24:37
+
+1 hour, 24 minutes, 37 seconds
+
+So now the chat integration is also working. The idea is 
+that when you sit on this mission control dashboard, my 
+goal is that you can you will be able to
+
+1:24:44
+
+1 hour, 24 minutes, 44 seconds
+
+orchestrate everything without you having to go to 
+Discord or Telegram. So now we are done with the 
+entire build, right? We have all the tabs populated
+
+1:24:52                
+
+
+1 hour, 24 minutes, 52 seconds
+
+like we would like to have them. So now we're going to 
+test the end to end stream. And how are we going to do 
+this? We're going to upload a lecture notes.
+
+1:25:00
+
+1 hour, 25 minutes
+
+And when we upload the lecture notes, we expect this 
+to trigger vault who is going to create a subject and 
+then put the notes in our storage location. And
+
+1:25:08
+
+1 hour, 25 minutes, 8 seconds
+
+then once he's done, this should trigger scholar who is 
+going to read the lecture notes and draft everything into 
+a markdown file version of a notes which would be 
+easier for the agents to read.
+
+1:25:19
+
+1 hour, 25 minutes, 19 seconds
+
+And then once scholar is done, quiz master is going to 
+read the notes that scholar has done and generates 
+quizzes out of this. And once quiz master is
+
+1:25:26
+
+1 hour, 25 minutes, 26 seconds
+
+also done, then planner would come in and see if there 
+are any deadlines, exam dates and stuffs in there. And 
+to test this out, I created a dummy lecture notes of 
+introduction to cell biology.
+
+1:25:38
+
+1 hour, 25 minutes, 38 seconds
+
+So it contains course schedules and key dates, lecture 
+schedules, lab sessions, assignment deadlines, 
+examination dates,
+
+1:25:45
+
+1 hour, 25 minutes, 45 seconds
+
+office hours of the lectures, and then here the content 
+itself to the lecture node. Now we're going to upload 
+
+
+this lecture node that we created and test
+
+1:25:53
+
+1 hour, 25 minutes, 53 seconds
+
+the end to end stream if everything is working as 
+expected. So I'm going to reload the dashboard again 
+to   make sure that I have the latest version and I'm 
+going to drop a file here. I have
+
+1:26:01
+
+1 hour, 26 minutes, 1 second
+
+uploaded the file. So we can click on start pipeline to 
+trigger the whole cascade of events. I'm going to come 
+to the subject and I'm going to create a
+
+1:26:09
+
+1 hour, 26 minutes, 9 seconds
+
+new subject and I'm going to call this biology. Going to 
+press enter and after that I'm going to start Bill's 
+pipeline.
+
+1:26:15
+
+1 hour, 26 minutes, 15 seconds
+
+And if everything is working, this should trigger Bill to 
+start working. So I got a notification on Telegram that 
+Bill pipeline started. Subject biology
+
+1:26:23
+
+1 hour, 26 minutes, 23 seconds
+
+and Bill has the PDF. Now let's wait till the whole thing 
+passes through all the agents. So we got another 
+notification that vault has been
+
+1:26:31
+
+1 hour, 26 minutes, 31 seconds
+
+activated and he's logging the upload and then once 
+vault is finished this will be transferred to the next 
+agents.
+
+1:26:38
+
+1 hour, 26 minutes, 38 seconds
+
+All right. So vault is complete subject biology finish. He 
+
+
+finished in 48 seconds. Now the next pipeline has been
+
+1:26:45
+
+1 hour, 26 minutes, 45 seconds
+
+triggered where scholar is extracting the notes from the 
+lecture notes that we uploaded. And then once scholar 
+is done this would also be sent to the next agent who is 
+going to be quiz master.
+
+1:26:55
+
+1 hour, 26 minutes, 55 seconds
+
+Then we got another notification that scholar is also 
+completed. So he registered the subject as biology and 
+with him it took a bit longer about 5
+
+1:27:02
+
+1 hour, 27 minutes, 2 seconds
+
+minutes which expected because that is the most 
+difficult job from all the pipeline. And then this also 
+triggered the next event which is quiz master who
+
+1:27:11
+
+1 hour, 27 minutes, 11 seconds
+
+is going to look at the content and generate a quiz out 
+of it. Quiz master is also completed. He's generated the 
+quizzes from the lecture notes and the quizzes are 
+saved in the quizzes folder.
+
+1:27:20
+
+1 hour, 27 minutes, 20 seconds
+
+And then the last stage planner is going to look through 
+the lecture notes to see if there are any deadlines, 
+exams and lecture times. Awesome guys, the
+
+1:27:28
+
+1 hour, 27 minutes, 28 seconds
+
+pipeline completed successfully. So we have the 
+subject biology. The PDF has been saved in the 
+workspace. We have the entire activity of the log. Now 
+let's    go
+
+1:27:37                
+
+
+1 hour, 27 minutes, 37 seconds
+
+to the dashboard and let's see how this looks. So I'm 
+going to reload the page.
+
+1:27:40
+
+1 hour, 27 minutes, 40 seconds
+
+I'm going to come first to library and then when I come 
+to lecture notes, beautiful. You can see that we have 
+the lecture notes that was just created for
+
+1:27:48
+
+1 hour, 27 minutes, 48 seconds
+
+us. We have the PDF that we can read and everything 
+looks very good. So vault does work correctly. He 
+logged
+
+1:27:55
+
+1 hour, 27 minutes, 55 seconds
+
+everything that we did. Now let's go to practice and 
+then let's select a quiz.
+
+1:27:59
+
+1 hour, 27 minutes, 59 seconds
+
+Let's select biology. This is the one that was just 
+uploaded. Let's click on start quiz. And you can see 
+that it picks the quizzes that were generated.
+
+1:28:07
+
+1 hour, 28 minutes, 7 seconds
+
+So we have 25 questions that we can answer. Which of 
+the statements is true?
+
+1:28:11
+
+1 hour, 28 minutes, 11 seconds
+
+You can play with it. Choose your answer and if it's 
+incorrect, it tells you, hey, this is incorrect. This is the 
+correct answer and stuf f like that. So the quiz also 
+worked very well. Now
+
+1:28:19
+
+1 hour, 28 minutes, 19 seconds
+
+let's come to the library and then let's come to notes. 
+
+
+So here basically the idea was that the notes that was 
+generated here by scholar we should be able to read 
+those notes if you want to.
+
+1:28:30
+
+1 hour, 28 minutes, 30 seconds
+
+But I can see that we didn't create the endpoint. So 
+when I come to library and I come to notes you see that 
+there is nothing there. And also when I come to
+
+1:28:37
+
+1 hour, 28 minutes, 37 seconds
+
+planner and I come to schedule the schedule is also not 
+there. So probably we can build those two endpoints so 
+that we can see some content or we can read
+
+1:28:45
+
+1 hour, 28 minutes, 45 seconds
+
+the notes that scholar marked down and then we can 
+also see what planner also worked on and to do that 
+we're going to use this prompt here and I'm going to
+
+1:28:53
+
+1 hour, 28 minutes, 53 seconds
+
+send this to dev to basically build the notes page and 
+also to work on the schedule. All right so dev says he's 
+done with the building of the schedule and the notes 
+pages and let's see how
+
+1:29:01
+
+1 hour, 29 minutes, 1 second
+
+this looks. I'm going to reload the dashboard and then 
+when I come to library, beautiful. Now we see that we 
+have the notes library and when I click on this and I 
+select biology, I can read
+
+1:29:10
+
+1 hour, 29 minutes, 10 seconds
+
+the markdown file that scholar extracted from the 
+lecture notes and this is exactly as we would like to 
+have   it. And when we come to the planner tab, we can
+
+
+1:29:18
+
+1 hour, 29 minutes, 18 seconds
+
+also see that the planner tab has been now built out 
+with everything as we would expect it. So now 
+everything is working. We have the entire flow up and
+Chapter 11: Access Your Dashboard Anywhere 
+with Tailscale
+
+1:29:26
+
+1 hour, 29 minutes, 26 seconds
+
+running. Now one more important thing you remember 
+that when we want to access the mission control 
+dashboard we always have to use this prompt here with 
+SSH
+
+1:29:33
+
+1 hour, 29 minutes, 33 seconds
+
+minus N the minus L the port this IP address the port 
+again our VPS username and our password and our 
+VPS IP address
+
+1:29:41
+
+1 hour, 29 minutes, 41 seconds
+
+then we have to press enter and then put in the 
+password to access the dashboard and then only when 
+this    is activated we come to the browser and then we 
+can
+
+1:29:50
+
+1 hour, 29 minutes, 50 seconds
+
+access the mission control dashboard remember it only 
+works when you are sitting by your PC and you always 
+have to go through PowerShell to activate this as a 
+tunnel. There's a better way
+
+1:29:58
+
+1 hour, 29 minutes, 58 seconds
+
+that we can do this using tails skill which is absolutely 
+free. Now the idea with tails skill is that it's going to set 
+
+
+up the VPN on your PC and then
+
+1:30:06
+
+1 hour, 30 minutes, 6 seconds
+
+whenever tail skill is activated on your PC can access 
+the dashboard without you having to type the password 
+or the IP address every time you're going to get a URL. 
+Then once you bookmark and click on
+
+1:30:14
+
+1 hour, 30 minutes, 14 seconds
+
+that URL, it brings you directly to the mission control 
+dashboard. The best part of this TK skill approach is 
+that you can even access the dashboard on your
+
+1:30:22
+
+1 hour, 30 minutes, 22 seconds
+
+phone. So most of the time I'm working on my 
+dashboard whether I'm on my PC at home or whether 
+I'm    on my mobile phone and I have access to the 
+mission control dashboard as well. And that's what 
+we're
+
+1:30:30
+
+1 hour, 30 minutes, 30 seconds
+
+going to do next. Now to do this come to.com and then 
+download tail scale. In my case I'm going to be using 
+Windows.
+
+1:30:36
+
+1 hour, 30 minutes, 36 seconds
+
+I'm just going to download tail scale for Windows. Then 
+I'm going to run the installer and I'm going to agree and 
+then just click on install. Now whilst tail skill is installing 
+you're going to
+
+1:30:44
+
+1 hour, 30 minutes, 44 seconds
+
+have to create an account with tail skill and it's free. 
+Come to get started and click it's free and then just 
+create an account. During the account creation, they're 
+
+
+going to ask you some question
+
+1:30:52
+
+1 hour, 30 minutes, 52 seconds
+
+as to what do you want to use Tails School for, what 
+are your role and stuf f like that. Just choose anything. It 
+doesn't really affect the account creation. And after 
+that, you'll be
+
+1:30:59
+
+1 hour, 30 minutes, 59 seconds
+
+brought to this page. Now, once you are logged in, 
+we're going to go to dev and we're going to tell dev to 
+activate tail skill for our mission control dashboard.
+
+1:31:07
+
+1 hour, 31 minutes, 7 seconds
+
+So, tail skill is completed. I'm just going to close this. 
+And this is a prompt that we're going to give to dev.
+
+1:31:11
+
+1 hour, 31 minutes, 11 seconds
+
+We're going to tell dev, hey, set up tail skill on this VPS 
+so I can securely access the mission control dashboard 
+from anywhere both on my PC and my
+
+1:31:20
+
+1 hour, 31 minutes, 20 seconds
+
+mobile phone. And then we're going to tell him to install 
+and configure the authentication process. After that, 
+he's going to give us a URL which we're going to have 
+to use to authenticate our
+
+1:31:27
+
+1 hour, 31 minutes, 27 seconds
+
+account. And after that, we should be good to go. And 
+very important, I'm also telling dev that hey, make sure 
+that the dashboard remains secure and not
+
+1:31:35
+
+1 hour, 31 minutes, 35 seconds
+
+unnecessarily exposed to the public internet. I'm going 
+
+
+to send this to dev to build this for us. So dev installed 
+this on the V. We're going to have to
+
+1:31:42
+
+1 hour, 31 minutes, 42 seconds
+
+just authenticate this. I'm going to click on the link here 
+to authenticate.
+
+1:31:45
+
+1 hour, 31 minutes, 45 seconds
+
+Then I'm going to sign in to my TK skill account. And 
+after signing in, you're going to get a message like this. 
+Hey, do you want to connect this device, which is 
+mission controlVs in our case,
+
+1:31:54
+
+1 hour, 31 minutes, 54 seconds
+
+to my TK skill account. I'm going to click on connect. 
+And then we're going to get a notification that the 
+connection was done successfully. So I'm going to 
+come to dev. I'm going to tell
+
+1:32:01
+
+1 hour, 32 minutes, 1 second
+
+him that authentication complete. All right. So Deus 
+says he's complete. He also give us a URL that we can 
+use to access this. Now before we check this,
+
+1:32:10
+
+1 hour, 32 minutes, 10 seconds
+
+make sure that tilk skill is running on your VPS. And 
+once the tail skill installation is complete, come to the 
+search button here and type skill and
+
+1:32:17
+
+1 hour, 32 minutes, 17 seconds
+
+then we can launch the application. Then once you 
+launch it, it's going to ask you to sign in. It's going to 
+open   a browser like this. And then once you are signed 
+in, you're going to be asked, hey, do you want to 
+connect this device
+
+
+1:32:26
+
+1 hour, 32 minutes, 26 seconds
+
+to your TK skill account? And I'm going to say yes, 
+connect to this. And then once you connected, when 
+you come down here, you should see TK skill here. And
+
+1:32:33
+
+1 hour, 32 minutes, 33 seconds
+
+then when you right click on it, you can see your 
+account is connected. If you did not see any accounts 
+here, you would just see an option to add an account 
+and
+
+1:32:41
+
+1 hour, 32 minutes, 41 seconds
+
+you can add your account in the same way that we did 
+ours. So, right click and we can see that our tail skill is 
+still connected. So, when you click on it, it disconnects. 
+When you come here, you
+
+1:32:50
+
+1 hour, 32 minutes, 50 seconds
+
+right click and you click on it again, then it's connected. 
+What you want to see is that it's connected here. Very 
+important. If you have any VPN running
+
+1:32:57
+
+1 hour, 32 minutes, 57 seconds
+
+on your PC, you're going to have to stop this before 
+you activate Tail Skill because I typically see an issue 
+when I have two VPNs running because Tail Skill
+
+1:33:05
+
+1 hour, 33 minutes, 5 seconds
+
+sets its own kind of VPS. Now, to access the browser, 
+we can use the URL that dev gave to us, which is this 
+one here. I'm going to put this in the browser and
+
+1:33:14
+
+1 hour, 33 minutes, 14 seconds
+
+then we're going to open this and you can see that I'm 
+
+
+connected to the VPS and mission control dashboard 
+without me having to go through a sit tunnel and
+
+1:33:22
+
+1 hour, 33 minutes, 22 seconds
+
+all that. The next stage, the last prompt that we're going 
+to do is we're going to set up some automation. Now, 
+the idea here is that every morning you're going to get a 
+morning brief from
+
+1:33:29
+
+1 hour, 33 minutes, 29 seconds
+
+Bill, which is going to give you the current weather of 
+your city. Gives you an overview of the lectures that you 
+have today, if there are any upcoming deadlines that 
+you have to take care of
+
+1:33:38
+
+1 hour, 33 minutes, 38 seconds
+
+and stuf f like that. And to do this, I'm going to copy this 
+prompt here. I'm going to come to Discord and I'm 
+going to send this to Bill. All right. So, Dev is done with 
+that one. And when I look
+
+1:33:45
+
+1 hour, 33 minutes, 45 seconds
+
+into Telegram, I see that the smoke test well. The only 
+thing is that I didn't tell Dev what my location was. So 
+the weather could not be configured in a
+
+1:33:54
+
+1 hour, 33 minutes, 54 seconds
+
+morning brief. And then you can see that if I have any 
+classes today or deadlines this week, dev bill is going 
+to tell me this as well. So I'm just going to tell
+
+1:34:02
+
+1 hour, 34 minutes, 2 seconds
+
+Bill you can set my location as Berlin, Germany. And 
+then run another smoke test. Right. So this worked 
+beautifully.
+
+
+1:34:08
+
+1 hour, 34 minutes, 8 seconds
+
+I got a message from Bill. Good morning, Larry. Today's 
+date 7th, Sunday 7th, 2026. And the weather in Berlin is 
+going
+
+1:34:15
+
+1 hour, 34 minutes, 15 seconds
+
+to be 17° overcast and what the wind speed is going to 
+be. And for this configuration, I haven't loaded any 
+classes or anything for today. So today
+
+1:34:23
+
+1 hour, 34 minutes, 23 seconds
+
+has no classes, no deadline for this week, no upcoming 
+exams and stuf f like that. And this is very useful if you 
+load a lot of lecture notes and stuff
+
+1:34:30
+
+1 hour, 34 minutes, 30 seconds
+
+like that or calendar into the mission control dashboard. 
+So that every morning, Bill sends you a brief of what is 
+coming for that particular day or
+
+1:34:38
+
+1 hour, 34 minutes, 38 seconds
+
+week. And with that folks, this brings us to the end of 
+the tutorial. I hope you found this useful. If you have any 
+questions or had any difficulty in the
+
+1:34:45
+
+1 hour, 34 minutes, 45 seconds
+
+setup, please drop this in the comment section and I 
+respond to every single comment on my video. If you 
+need help, you can also book a one-on-one meeting
+
+1:34:53
+
+1 hour, 34 minutes, 53 seconds
+
+with me where we can go through your setup and 
+troubleshoot this together. If you would like me to set 
+up any automation, anything different than what
+
+
+1:35:01
+
+1 hour, 35 minutes, 1 second
+
+we have here, drop this in the comment section, like the 
+video, subscribe to my channel, and see you the next 
+one. Have a good one. Bye.
+

@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="id" class="">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DASHBOARD</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* --- PREMIUM DARK THEME --- */
+        :root {
+            --bg-dark: #050505;
+            --card-dark: #0f0f0f;
+            --border-dark: #1a1a1a;
+            --text-primary: #ededed;
+            --text-secondary: #a1a1aa;
+            --accent-gold: #d4af37;
+            /* Premium Gold */
+            --accent-gold-hover: #b5952f;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-blue: #3b82f6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .card {
+            background-color: var(--card-dark);
+            border: 1px solid var(--border-dark);
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background-color: var(--accent-gold);
+            color: #000000;
+            font-weight: 600;
+            padding: 0.625rem 1.25rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-gold-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            background-color: #333333;
+            color: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background-color: #262626;
+            color: var(--text-primary);
+            font-weight: 600;
+            padding: 0.625rem 1.25rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: 1px solid var(--border-dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: #404040;
+        }
+
+        /* Inputs */
+        .input-primary {
+            background-color: #000000;
+            border: 1px solid var(--border-dark);
+            border-radius: 0.5rem;
+            padding: 0.625rem 1rem;
+            width: 100%;
+            color: var(--text-primary);
+        }
+
+        .input-primary:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Tags */
+        .tag {
+            padding: 0.25rem 0.625rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .tag-green {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+        }
+
+        .tag-red {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+        }
+
+        .tag-yellow {
+            background-color: rgba(212, 175, 55, 0.2);
+            color: #fcd34d;
+        }
+
+        .tag-gray {
+            background-color: rgba(113, 113, 122, 0.2);
+            color: #a1a1aa;
+        }
+
+        /* Text Colors */
+        .text-gray-500,
+        .text-gray-600 {
+            color: var(--text-secondary) !important;
+        }
+
+        .text-gray-700,
+        .text-gray-800,
+        .text-gray-900 {
+            color: var(--text-primary) !important;
+        }
+
+        hr {
+            border-color: var(--border-dark);
+        }
+
+        .positive {
+            color: var(--accent-green);
+        }
+
+        .negative {
+            color: var(--accent-red);
+        }
+
+        /* Toggle Button */
+        .toggle-btn {
+            background-color: #262626;
+            color: var(--text-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid var(--border-dark);
+        }
+
+        .toggle-btn:hover {
+            background-color: #404040;
+        }
+
+        .toggle-btn.active {
+            background-color: rgba(212, 175, 55, 0.15);
+            color: var(--accent-gold);
+            border-color: var(--accent-gold);
+        }
+
+        .projection-results-container .card {
+            background-color: #1c1b1b;
+            border-color: #444;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .projection-results-container h4 {
+            font-size: 1rem;
+            color: #008c38;
+        }
+
+        .projection-results-container p {
+            color: #e0e0e0;
+        }
+
+        .btn-yellow {
+            background-color: #f59e0b;
+            color: #1f2937;
+            font-weight: 600;
+            padding: 0.625rem 1.25rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-yellow:hover {
+            background-color: #b5a38d;
+        }
+
+        .collapsible-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.4s ease-in-out;
+        }
+
+        .collapsible-content.expanded {
+            grid-template-rows: 1fr;
+        }
+
+        .collapsible-content>div {
+            overflow: hidden;
+        }
+
+        #trade-link:hover {
+            text-decoration: none;
+        }
+
+        /* === CSS BARU UNTUK KONFLUENSI CEPAT (MULAI) === */
+        .status-uptrend {
+            color: #34d399;
+        }
+
+        .dark .status-uptrend {
+            color: #4ade80;
+        }
+
+        .status-downtrend {
+            color: #ef4444;
+        }
+
+        .dark .status-downtrend {
+            color: #f87171;
+        }
+
+        .status-chop {
+            color: #fbbf24;
+        }
+
+        .dark .status-chop {
+            color: #fcd34d;
+        }
+
+        .confluence-bar-container {
+            background-color: #e5e7eb;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            height: 30px;
+            display: flex;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .dark .confluence-bar-container {
+            background-color: #374151;
+        }
+
+        .confluence-bar {
+            height: 100%;
+            transition: width 0.5s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.875rem;
+            color: #111827;
+        }
+
+        .confluence-bar-bullish {
+            background: linear-gradient(to right, #22c55e, #86efac);
+        }
+
+        .confluence-bar-bearish {
+            background: linear-gradient(to right, #ef4444, #fca5a5);
+        }
+
+        /* === CSS BARU UNTUK KONFLUENSI CEPAT (SELESAI) === */
+        .dark .btn-yellow {
+            color: #120f0f;
+        }
+
+        /* === TAMBAHKAN BLOK CSS DI BAWAH INI === */
+        .btn-secondary {
+            background-color: #ff1869;
+            /* gray-500 */
+            color: #070707;
+            font-weight: 600;
+            padding: 0.625rem 1.25rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            background-color: #226756;
+            /* gray-600 */
+        }
+
+        .dark .btn-secondary {
+            background-color: lab(42.97% -24.5 -10.46);
+            /* gray-600 */
+        }
+
+        .dark .btn-secondary:hover {
+            background-color: hsl(189, 95%, 25%);
+            /* gray-700 */
+        }
+
+        .tooltip-trigger {
+            cursor: help;
+            border-bottom: 1px dashed rgba(128, 128, 128, 0.5);
+        }
+
+        #ai-narrative-content .prose h3 {
+            margin-top: 1.25rem;
+            /* Beri jarak di atas setiap judul (###) */
+            margin-bottom: 0.5rem;
+        }
+
+        #ai-narrative-content .prose ul {
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        #ai-narrative-content .prose li {
+            margin-bottom: 0.5rem;
+            /* Beri jarak antar poin-poin (*) */
+        }
+
+        .vwap-mode-btn {
+            background-color: #4a5568;
+            /* gray-600 */
+            color: #e2e8f0;
+            /* gray-200 */
+            border: 1px solid #718096;
+            /* gray-500 */
+            opacity: 0.6;
+        }
+
+        .vwap-mode-btn.active {
+            background-color: #f59e0b;
+            /* yellow-500 */
+            color: #1f2937;
+            /* gray-800 */
+            opacity: 1;
+            font-weight: bold;
+        }
+
+        .hybrid-bar {
+            background-color: #2d3748;
+            border-radius: 4px;
+            height: 12px;
+            width: 100px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #4a5568;
+        }
+
+        .pump-strength {
+            background-color: #48bb78;
+            height: 100%;
+            position: absolute;
+            left: 0;
+            top: 0;
+            transition: width 0.3s ease-in-out;
+        }
+
+        .dump-risk {
+            background-color: #f56565;
+            height: 100%;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: width 0.3s ease-in-out;
+        }
+
+        /* === CSS BARU UNTUK SKOR TENSI (MULAI) === */
+        .tension-bar-bg {
+            background-color: #374151;
+            /* dark:bg-gray-700 */
+            border-radius: 9999px;
+            height: 8px;
+            width: 100%;
+            margin: 4px auto 0;
+            overflow: hidden;
+            border: 1px solid #4b5563;
+        }
+
+        .tension-bar-fill {
+            height: 100%;
+            border-radius: 9999px;
+            transition: width 0.5s ease-in-out;
+            background: linear-gradient(to right, #fcd34d, #f59e0b, #ef4444);
+            /* yellow to orange to red */
+        }
+
+        /* === CSS BARU UNTUK SKOR TENSI (SELESAI) === */
+        /* === CSS UNTUK MODAL TRAILING STOP === */
+        #ts-modal-content .input-field {
+            width: 100%;
+            padding: 12px;
+            background-color: #2c2f36;
+            border: 1px solid #3a3f4a;
+            border-radius: 8px;
+            color: #e0e0e0;
+            font-size: 1.1em;
+        }
+
+        #ts-modal-close-btn {
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        .mtf-clickable-box {
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .mtf-clickable-box:hover {
+            background-color: #4b5563;
+            /* Sesuaikan warna hover jika perlu */
+        }
+
+        /* Dark Mode Styles */
+        .dark .positive {
+            color: #4ade80;
+        }
+
+        .dark .negative {
+            color: #f87171;
+        }
+
+        .dark .text-gray-800 {
+            color: #E0E0E0;
+        }
+
+        .dark .text-gray-500 {
+            color: #d8d2d2;
+        }
+
+        .dark .text-gray-600 {
+            color: #dddddd;
+        }
+
+        .dark .text-gray-700 {
+            color: #e0e0e0;
+        }
+
+        /* Chart Container Styles */
+        .chart-container {
+            position: relative;
+            width: 100%;
+        }
+
+        #main-chart-container {
+            height: 450px;
+        }
+
+        .pane-chart-container {
+            height: 150px;
+            margin-top: 8px;
+            border-top: 1px solid rgba(128, 128, 128, 0.2);
+            padding-top: 8px;
+        }
+
+        .pane-title {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 10;
+            font-size: 12px;
+            font-weight: bold;
+            color: #dddddd;
+        }
+
+        .dark .pane-title {
+            color: #d9d5d5;
+        }
+
+        .collapsible-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.4s ease-in-out;
+        }
+
+        .collapsible-content.expanded {
+            grid-template-rows: 1fr;
+        }
+
+        .collapsible-content>div {
+            overflow: hidden;
+        }
+
+        /* Blinking Green Slow */
+        .blinking-green-slow {
+            animation: blinking-green-slow-animation 0.5s infinite;
+        }
+
+        @keyframes blinking-green-slow-animation {
+
+            0%,
+            100% {
+                color: #16a34a;
+                /* Warna hijau solid */
+                opacity: 1;
+            }
+
+            50% {
+                color: #4ade80;
+                /* Warna hijau terang saat berkedip */
+                opacity: 0.7;
+            }
+        }
+
+        .dark .blinking-green-slow {
+            animation: blinking-green-slow-animation-dark 1s infinite;
+        }
+
+        @keyframes blinking-green-slow-animation-dark {
+
+            0%,
+            100% {
+                color: #4ade80;
+                opacity: 1;
+            }
+
+            50% {
+                color: #16a34a;
+                opacity: 0.6;
+            }
+        }
+
+        /* Blinking Yellow Slow */
+        .blinking-yellow-slow {
+            animation: blinking-yellow-slow-animation 0.5s infinite;
+        }
+
+        @keyframes blinking-yellow-slow-animation {
+
+            0%,
+            100% {
+                color: #f59e0b;
+                /* Warna kuning solid (yellow-500) */
+                opacity: 1;
+            }
+
+            50% {
+                color: #fcd34d;
+                /* Warna kuning terang (yellow-300) */
+                opacity: 0.6;
+            }
+        }
+
+        .dark .blinking-yellow-slow {
+            animation: blinking-yellow-slow-animation-dark 1s infinite;
+        }
+
+        @keyframes blinking-yellow-slow-animation-dark {
+
+            0%,
+            100% {
+                color: #fcd34d;
+                opacity: 1;
+            }
+
+            50% {
+                color: #f59e0b;
+                opacity: 0.7;
+            }
+        }
+
+        /* ... CSS yang sudah ada ... */
+        .status-chop {
+            color: #fbbf24;
+        }
+
+        .dark .status-chop {
+            color: #fcd34d;
+        }
+
+        /* ▼▼▼ TAMBAHKAN STYLE BARU INI ▼▼▼ */
+        .status-lowvolatility {
+            color: #5eead4;
+        }
+
+        /* ungu muda */
+        .dark .status-lowvolatility {
+            color: #99f6e4;
+        }
+
+        /* Tambahkan/Ubah Style ini di bagian bawah <style> */
+        .dark #dna-details {
+            background-color: #1c1b1b;
+            /* Gunakan warna gelap yang konsisten */
+            border: 1px solid #333;
+            color: #E0E0E0;
+            /* Pastikan warna teks terang */
+        }
+
+        .dark #dna-details h4 {
+            color: #F59E0B;
+            /* Warna judul/header di DNA Details */
+        }
+
+        .blinking-live-bg {
+            animation: blinking-live-animation 1.5s infinite;
+        }
+
+        @keyframes blinking-live-animation {
+
+            0%,
+            100% {
+                background-color: #ef4444;
+                color: white;
+                box-shadow: 0 0 8px 2px rgba(239, 68, 68, 0.7);
+            }
+
+            50% {
+                background-color: #b91c1c;
+                color: #fecaca;
+                box-shadow: none;
+            }
+        }
+
+        /* Nav Utility Classes */
+        .px-3 {
+            padding: 4px 12px;
+        }
+
+        .py-1 {
+            padding: 4px 8px;
+        }
+
+        .text-gray-400 {
+            color: #8b949e;
+            text-decoration: none;
+        }
+
+        .text-gray-400:hover {
+            color: white;
+        }
+
+        .bg-yellow-600 {
+            background-color: #d29922;
+        }
+
+        .text-black {
+            color: #0d1117;
+        }
+
+        .font-bold {
+            font-weight: 700;
+        }
+
+        /* Pre-Move Hunter Badge Colors */
+        .pm-badge-cooker {
+            color: #ff3e3e;
+            border-color: #ff0000;
+            background: rgba(255, 0, 0, 0.2);
+            font-weight: 900;
+            text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+            animation: predator-pulse 1s infinite alternate;
+        }
+
+        @keyframes predator-pulse {
+            from { box-shadow: 0 0 2px rgba(255, 0, 0, 0.2); }
+            to { box-shadow: 0 0 10px rgba(255, 0, 0, 0.6); }
+        }
+
+        .pm-badge-building {
+            color: #fbbf24;
+            border-color: #f59e0b;
+            background: rgba(245, 158, 11, 0.15);
+            font-weight: 700;
+        }
+
+
+        .pm-badge-stalking {
+            color: #60a5fa;
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.12);
+        }
+
+        .pm-badge-monitoring {
+            color: #9ca3af;
+            border-color: #6b7280;
+            background: rgba(107, 114, 128, 0.1);
+        }
+
+        .pm-dir-pump {
+            color: #4ade80;
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+        }
+
+        .pm-dir-dump {
+            color: #f87171;
+            background: rgba(248, 113, 113, 0.1);
+            border: 1px solid rgba(248, 113, 113, 0.3);
+        }
+
+        .pm-dir-unknown {
+            color: #9ca3af;
+            background: rgba(156, 163, 175, 0.1);
+            border: 1px solid rgba(156, 163, 175, 0.3);
+        }
+
+        .pm-signal-pill {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 10px;
+            margin: 2px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pm-score-ring {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 14px;
+            border: 3px solid transparent;
+            background: rgba(0, 0, 0, 0.3);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .pm-score-high {
+            border-color: #f59e0b;
+            color: #fbbf24;
+        }
+
+        .pm-score-mid {
+            border-color: #3b82f6;
+            color: #60a5fa;
+        }
+
+        .pm-score-low {
+            border-color: #4b5563;
+            color: #9ca3af;
+        }
+
+        .pm-tf-btn {
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            background: #1f2937;
+            color: #9ca3af;
+            border: 1px solid #374151;
+            transition: all 0.2s;
+        }
+
+        .pm-tf-btn.active {
+            background: #d97706;
+            color: #000;
+            border-color: #d97706;
+        }
+
+        .pm-tf-btn:hover {
+            background: #374151;
+        }
+
+        .pm-tf-btn.active:hover {
+            background: #b45309;
+        }
+
+        .rounded {
+            border-radius: 6px;
+        }
+
+        .transition {
+            transition: all 0.2s;
+        }
+
+        .top-nav {
+            background: rgba(22, 27, 34, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #30363d;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Mobile Overrides Feb 2, 2026 */
+        @media (max-width: 768px) {
+            .top-nav {
+                flex-direction: column !important;
+                padding: 10px !important;
+                gap: 12px !important;
+                height: auto !important;
+            }
+
+            /* Main Grid and Card Adjustments */
+            .grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .card {
+                padding: 10px !important;
+            }
+
+            #main-chart-container {
+                height: 300px !important;
+            }
+
+            .pane-chart-container {
+                height: 120px !important;
+            }
+
+            .btn-primary,
+            .btn-secondary,
+            .btn-yellow {
+                width: 100% !important;
+                margin-bottom: 5px;
+            }
+
+
+        }
+    </style>
+</head>
+
+<body class="antialiased dark">
+
+    <div class="top-nav">
+        <div class="flex items-center gap-4">
+            <span class="font-bold text-lg text-green-500" style="letter-spacing: 1px;">OMNI MARKET v21.6.0</span>
+            <a href="/terminal" id="sys-pill" title="OpenWRT Terminal" style="text-decoration:none;font-weight:normal;font-size:11px;color:#a1a1aa;padding:4px 10px;background:rgba(255,255,255,0.05);border-radius:12px;border:1px solid rgba(255,255,255,0.08);display:flex;gap:6px;align-items:center;">
+                <span id="st-temp">--°C</span> | <span id="st-mem">--%</span>
+            </a>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+            <a href="/omni" class="px-3 py-1 text-gray-400 hover:text-white rounded transition text-xs font-bold">🔭
+                DASHBOARD</a>
+            <a href="/market" class="px-3 py-1 bg-yellow-600 text-black font-bold rounded transition text-xs">📊
+                MARKET</a>
+            <a href="http://192.168.1.100:5002"
+                class="px-3 py-1 text-gray-400 hover:text-white rounded transition text-xs font-bold" target="_blank">🎯
+                SNIPER</a>
+            <a href="http://192.168.1.100:5003/omni-performance"
+                class="px-3 py-1 text-gray-400 hover:text-white rounded transition text-xs font-bold">📈 PERFORMANCE</a>
+            <a href="/omni-logs"
+                class="px-3 py-1 text-gray-400 hover:text-white rounded transition text-xs font-bold">🧬 LOGS</a>
+            <a href="/terminal" class="px-3 py-1 text-gray-400 hover:text-white rounded transition text-xs font-bold">💻
+                TERMINAL</a>
+            <a href="/manual" class="px-3 py-1 text-gray-400 hover:text-white rounded transition text-xs font-bold">📖
+                MANUAL</a>
+        </div>
+    </div>
+
+    <div class="px-4 pb-8 sm:px-6 lg:px-8" style="padding-top: 20px;">
+        <main>
+            <div class="space-y-6 mb-8">
+                <section id="top-movers-section" class="card p-2">
+                    <div id="top-movers-content-wrapper">
+                        <div class="mt-2">
+                            <!-- MULTI-SECTION SCANNER DASHBOARD -->
+                            <div class="grid grid-cols-1 gap-6">
+                                
+                                <!-- SECTION 3: PRE-MOVE HUNTER (PRIMARY FOCUS) -->
+                                <div class="glass-card flex flex-col min-h-[600px] bg-gray-900/20 border border-gray-800 rounded-xl overflow-hidden">
+                                    
+                                    <!-- SCANNER GRAPHIC HUD HEADER (v20.4) -->
+                                    <div class="relative h-48 overflow-hidden border-b border-gray-800/80">
+                                        <img src="/static/pre_move_hunter_hud.png" alt="Scanner HUD" class="w-full h-full object-cover opacity-75 filter brightness-[0.85] saturate-[1.1]">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent"></div>
+                                        <div class="absolute bottom-4 left-4">
+                                            <div class="flex items-center gap-2">
+                                                <span class="flex h-2.5 w-2.5 relative">
+                                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                                                </span>
+                                                <h3 class="font-extrabold text-sm tracking-widest text-emerald-400 font-mono">PRE-MOVE RADAR</h3>
+                                            </div>
+                                            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-1">REAL-TIME FORENSIC ANOMALY AND VOLATILITY SWEEP DETECTOR</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- STATIC CONTROLS -->
+                                    <div class="px-4 py-3 border-b border-gray-700/30 bg-black/20">
+                                        <div class="flex items-center gap-3 flex-wrap">
+                                            <div class="flex items-center gap-1 bg-black/60 p-1 rounded-lg border border-gray-800">
+                                                <span class="text-[9px] text-gray-500 px-2 font-bold tracking-wider">CATEGORY</span>
+                                                <button id="mode-shit-btn" class="pm-tf-btn" onclick="PreMoveHunter.setMode('shit')">SHIT (151-1000)</button>
+                                                <button id="mode-mid-btn" class="pm-tf-btn" onclick="PreMoveHunter.setMode('mid')">MID (51-150)</button>
+                                                <button id="mode-normal-btn" class="pm-tf-btn active" onclick="PreMoveHunter.setMode('normal')">NORMAL (TOP 50)</button>
+                                            </div>
+
+                                            <div class="flex items-center gap-1 bg-black/60 p-1 rounded-lg border border-gray-800">
+                                                <span class="text-[9px] text-gray-500 px-2 font-bold tracking-wider">TF</span>
+                                                <button id="tf-15m-btn" class="pm-tf-btn" onclick="PreMoveHunter.scan('15m', true)">15M</button>
+                                                <button id="tf-1h-btn" class="pm-tf-btn" onclick="PreMoveHunter.scan('1h', true)">1H</button>
+                                                <button id="tf-4h-btn" class="pm-tf-btn active" onclick="PreMoveHunter.scan('4h', true)">4H</button>
+                                                <button id="tf-1d-btn" class="pm-tf-btn" onclick="PreMoveHunter.scan('1d', true)">1D</button>
+                                            </div>
+
+                                            <div class="flex items-center gap-1 bg-black/60 p-1 rounded-lg border border-gray-800">
+                                                <span class="text-[9px] text-gray-500 px-2 font-bold tracking-wider">VOL</span>
+                                                <button id="vol-0-btn" class="pm-tf-btn" onclick="PreMoveHunter.setVol(0)">ALL</button>
+                                                <button id="vol-50-btn" class="pm-tf-btn active" onclick="PreMoveHunter.setVol(50)">50M+</button>
+                                                <button id="vol-100-btn" class="pm-tf-btn" onclick="PreMoveHunter.setVol(100)">100M+</button>
+                                                <button id="vol-250-btn" class="pm-tf-btn" onclick="PreMoveHunter.setVol(250)">250M+</button>
+                                                <button id="vol-500-btn" class="pm-tf-btn" onclick="PreMoveHunter.setVol(500)">500M+</button>
+                                            </div>
+
+                                            <button id="rescan-btn" class="hidden pm-tf-btn bg-blue-500/10 border-blue-500/30 text-blue-400 hover:bg-blue-500/20 px-3" onclick="PreMoveHunter.scan(null, true)">
+                                                ⚡ RE-SCAN
+                                            </button>
+
+                                            <div id="scan-status" class="ml-auto text-[10px] font-mono text-gray-500 bg-black/40 px-2 py-1 rounded border border-gray-800/50">
+                                                READY
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="premove-hunter-list" class="flex-1 space-y-3 p-4 overflow-y-auto custom-scrollbar">
+                                        <div class="flex flex-col items-center justify-center py-20 gap-4">
+                                            <div class="w-8 h-8 border-2 border-yellow-600 border-t-transparent rounded-full animate-spin"></div>
+                                            <div class="text-gray-500 text-xs font-medium tracking-wide">INITIALIZING SCANNER...</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- SECTION 4: OMNI INDICATOR HUNTER -->
+                                <div class="glass-card flex flex-col min-h-[400px] bg-gray-900/20 border border-gray-800 rounded-xl overflow-hidden mt-2">
+                                    <div class="px-4 py-3 border-b border-gray-800/80 bg-[#0a0a0a]">
+                                        <div class="flex items-center gap-2 mb-3">
+                                            <span class="text-blue-500">🎯</span>
+                                            <h3 class="font-extrabold text-sm tracking-widest text-blue-400 font-mono">ON-DEMAND INDICATOR HUNTER</h3>
+                                        </div>
+                                        <div class="flex gap-4 mb-3">
+                                            <div>
+                                                <label class="text-[9px] text-gray-500 font-bold tracking-wider">MIN VOL 24H (M)</label>
+                                                <input type="number" id="hunt-vol" value="50" class="w-32 bg-black border border-gray-800 text-white text-xs p-1.5 rounded" placeholder="e.g. 50">
+                                            </div>
+                                            <div>
+                                                <label class="text-[9px] text-gray-500 font-bold tracking-wider">FUNDING FEE (MULTI)</label>
+                                                <div class="flex gap-3 text-xs text-gray-400 mt-1">
+                                                    <label class="flex items-center gap-1 cursor-pointer hover:text-white transition">
+                                                        <input type="checkbox" class="hunt-funding-check accent-blue-500" value="POSITIVE">
+                                                        <span>POS (>0)</span>
+                                                    </label>
+                                                    <label class="flex items-center gap-1 cursor-pointer hover:text-white transition">
+                                                        <input type="checkbox" class="hunt-funding-check accent-blue-500" value="NEGATIVE">
+                                                        <span>NEG (<0)</span>
+                                                    </label>
+                                                    <label class="flex items-center gap-1 cursor-pointer hover:text-white transition">
+                                                        <input type="checkbox" class="hunt-funding-check accent-purple-500" value="TOXIC">
+                                                        <span class="text-purple-400 font-bold">TOXIC (<-0.01%)</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div id="hunt-conditions" class="space-y-2 mb-3">
+                                            <div class="hunt-condition-row grid grid-cols-2 sm:grid-cols-[auto_1fr_1fr_1fr_1fr_auto] gap-3 bg-[#0f0f0f] border border-gray-800 p-2 rounded relative">
+                                                <div>
+                                                    <label class="text-[9px] text-gray-500 font-bold tracking-wider" title="Hold Ctrl/Cmd to select multiple">TIMEFRAME (MULTI)</label>
+                                                    <select class="hunt-tf w-full bg-black border border-gray-800 text-white text-xs p-1.5 rounded custom-scrollbar" multiple size="4">
+                                                        <option value="15m" selected>15m</option>
+                                                        <option value="1h">1h</option>
+                                                        <option value="4h">4h</option>
+                                                        <option value="1d">1d</option>
+                                                    </select>
+                                                </div>
+                                                <div>
+                                                    <label class="text-[9px] text-gray-500 font-bold tracking-wider" title="RSI Period, Stoch Period, K Smooth, D Smooth">SRSI (R,S,K,D)</label>
+                                                    <div class="flex gap-1">
+                                                        <input type="number" value="13" class="hunt-rsi-p w-full bg-black border border-gray-800 text-white text-xs p-1.5 rounded text-center" title="RSI">
+                                                        <input type="number" value="13" class="hunt-stoch-p w-full bg-black border border-gray-800 text-white text-xs p-1.5 rounded text-center" title="Stoch">
+                                                        <input type="number" value="8" class="hunt-k w-full bg-black border border-gray-800 text-white text-xs p-1.5 rounded text-center" title="%K">
+                                                        <input type="number" value="3" class="hunt-d w-full bg-black border border-gray-800 text-white text-xs p-1.5 rounded text-center" title="%D">
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <label class="text-[9px] text-gray-500 font-bold tracking-wider">SRSI %K (MIN-MAX)</label>
+                                                    <div class="flex gap-1">
+                                                        <input type="number" value="0" placeholder="Min" class="hunt-srsi-min w-full bg-black border border-gray-800 text-white text-xs p-1.5 rounded">
+                                                        <input type="number" value="5" placeholder="Max" class="hunt-srsi-max w-full bg-black border border-gray-800 text-white text-xs p-1.5 rounded">
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <label class="text-[9px] text-gray-500 font-bold tracking-wider">MACD CROSS</label>
+                                                    <select class="hunt-macd w-full bg-black border border-gray-800 text-white text-xs p-1.5 rounded">
+                                                        <option value="">ANY</option>
+                                                        <option value="CROSS_UP">BULLISH (UP)</option>
+                                                        <option value="CROSS_DN">BEARISH (DN)</option>
+                                                    </select>
+                                                </div>
+                                                <div>
+                                                    <label class="text-[9px] text-gray-500 font-bold tracking-wider">STRUCTURE</label>
+                                                    <select class="hunt-structure w-full bg-black border border-gray-800 text-white text-xs p-1.5 rounded">
+                                                        <option value="ANY">ANY</option>
+                                                        <option value="TRENDING">TRENDING ONLY</option>
+                                                        <option value="SPRING">SPRING COMPRESSION</option>
+                                                    </select>
+                                                </div>
+                                                <div class="flex items-end justify-end">
+                                                    <button onclick="OmniHunter.removeCondition(this)" class="text-red-500 hover:text-red-400 text-xs font-bold p-1.5 px-3 rounded hidden btn-remove-cond">✕ REMOVE</button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex justify-between items-center">
+                                            <button onclick="OmniHunter.addCondition()" class="text-blue-400 hover:text-blue-300 text-xs font-bold font-mono tracking-widest">+ ADD CONDITION</button>
+                                            <button id="btn-hunt-scan" onclick="OmniHunter.scan()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold p-2 px-8 rounded transition shadow-lg shadow-blue-900/20">
+                                                🚀 SCAN NOW
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div id="omni-hunter-list" class="flex-1 space-y-2 p-4 overflow-y-auto custom-scrollbar bg-black/40">
+                                        <div class="text-center py-10 text-gray-600 text-xs font-mono">
+                                            Waiting for scan parameters...
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div> <!-- End Grid -->
+                        </div> <!-- End Inner Container -->
+                    </div> <!-- End Collapsible Wrapper -->
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/precision.js"></script>
+    <script>
+        // === MARKET SCANNER ONLY (Stripped from market.html) ===
+
+        // === OMNI INDICATOR HUNTER ===
+        const OmniHunter = {
+            isScanning: false,
+            
+            addCondition() {
+                const container = document.getElementById('hunt-conditions');
+                const rows = container.querySelectorAll('.hunt-condition-row');
+                const clone = rows[0].cloneNode(true);
+                // Reveal remove button
+                clone.querySelector('.btn-remove-cond').classList.remove('hidden');
+                container.appendChild(clone);
+                this._updateRemoveButtons();
+            },
+            
+            removeCondition(btn) {
+                const row = btn.closest('.hunt-condition-row');
+                const container = document.getElementById('hunt-conditions');
+                if (container.querySelectorAll('.hunt-condition-row').length > 1) {
+                    row.remove();
+                }
+                this._updateRemoveButtons();
+            },
+            
+            _updateRemoveButtons() {
+                const container = document.getElementById('hunt-conditions');
+                const rows = container.querySelectorAll('.hunt-condition-row');
+                rows.forEach((r, idx) => {
+                    const btn = r.querySelector('.btn-remove-cond');
+                    if (rows.length === 1) btn.classList.add('hidden');
+                    else btn.classList.remove('hidden');
+                });
+            },
+
+            async scan() {
+                if (this.isScanning) return;
+                this.isScanning = true;
+                
+                const btn = document.getElementById('btn-hunt-scan');
+                const list = document.getElementById('omni-hunter-list');
+                const orgText = btn.innerHTML;
+                
+                btn.innerHTML = '⏳ SCANNING...';
+                btn.disabled = true;
+                list.innerHTML = `<div class="text-center py-10 text-yellow-500 text-xs font-mono animate-pulse">Hunting across multiple timeframes...</div>`;
+                
+                try {
+                    let payloadConditions = [];
+                    document.querySelectorAll('.hunt-condition-row').forEach(row => {
+                        const tfSelect = row.querySelector('.hunt-tf');
+                        let selectedTfs = Array.from(tfSelect.selectedOptions).map(opt => opt.value);
+                        if (selectedTfs.length === 0) selectedTfs = ['15m'];
+
+                        selectedTfs.forEach(tf => {
+                            payloadConditions.push({
+                                timeframe: tf,
+                                rsi_p: row.querySelector('.hunt-rsi-p').value,
+                                stoch_p: row.querySelector('.hunt-stoch-p').value,
+                                k_smooth: row.querySelector('.hunt-k').value,
+                                d_smooth: row.querySelector('.hunt-d').value,
+                                srsi_k_min: row.querySelector('.hunt-srsi-min').value,
+                                srsi_k_max: row.querySelector('.hunt-srsi-max').value,
+                                macd_cross: row.querySelector('.hunt-macd').value,
+                                structure: row.querySelector('.hunt-structure').value
+                            });
+                        });
+                    });
+
+                    const fundingChecks = Array.from(document.querySelectorAll('.hunt-funding-check:checked')).map(c => c.value);
+
+                    const payload = {
+                        min_vol_24h: document.getElementById('hunt-vol').value,
+                        funding_fees: fundingChecks,
+                        limit: 50,
+                        conditions: payloadConditions
+                    };
+                    
+                    const res = await fetch('/api/hunt', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    const data = await res.json();
+                    
+                    if (!data.success) throw new Error(data.error);
+                    
+                    if (!data.results || data.results.length === 0) {
+                        list.innerHTML = `<div class="text-center py-10 text-gray-500 text-xs font-mono">No coins found matching criteria.</div>`;
+                        return;
+                    }
+                    
+                    let html = `<div class="text-[10px] text-gray-500 mb-3 border-b border-gray-800 pb-2 flex justify-between">
+                                    <span>Found <b>${data.count}</b> coins</span>
+                                    <span>Scanned Top <b>${data.scanned}</b> by Volume</span>
+                                </div>`;
+                    
+                    data.results.forEach(r => {
+                        const price = window.fmtPrice ? window.fmtPrice(r.price, r.symbol) : r.price;
+                        
+                        let matchesHtml = '';
+                        if (r.matches && r.matches.length > 0) {
+                            r.matches.forEach(m => {
+                                const srsiColor = m.srsi_k < 20 ? 'text-green-400' : m.srsi_k > 80 ? 'text-red-400' : 'text-gray-300';
+                                const macdColor = m.macd_cross === 'CROSS_UP' ? 'text-green-400' : m.macd_cross === 'CROSS_DN' ? 'text-red-400' : 'text-gray-500';
+                                const structIcon = m.structure === 'SPRING' ? '🧨' : m.structure === 'TRENDING' ? '📈' : '';
+                                
+                                matchesHtml += `
+                                <div class="flex items-center gap-3 text-right bg-[#000] p-1.5 px-3 rounded border border-gray-800">
+                                    <span class="text-xs font-bold text-blue-400 w-6">${m.tf}</span>
+                                    <div class="text-center w-10">
+                                        <div class="text-[9px] text-gray-500">%K</div>
+                                        <div class="text-xs font-bold ${srsiColor}">${m.srsi_k.toFixed(1)}</div>
+                                    </div>
+                                    <div class="text-center w-14">
+                                        <div class="text-[9px] text-gray-500">MACD</div>
+                                        <div class="text-[10px] font-bold ${macdColor}">${m.macd_cross ? m.macd_cross.replace('CROSS_', '') : 'NO'}</div>
+                                    </div>
+                                    ${structIcon ? `<div class="text-xs" title="${m.structure}">${structIcon}</div>` : ''}
+                                </div>`;
+                            });
+                        }
+                        
+                        const fundingColor = r.funding < 0 ? (r.funding < -0.01 ? 'text-purple-400 font-extrabold animate-pulse' : 'text-red-400') : 'text-green-400';
+                        
+                        html += `
+                        <div class="bg-[#0f0f0f] border border-[#1a1a1a] rounded p-3 flex justify-between items-center hover:border-gray-600 transition">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-sm text-gray-100 cursor-pointer hover:text-blue-400" onclick="window.open('https://www.binance.com/en/futures/' + '${r.symbol}', '_blank'); event.stopPropagation();">${r.symbol}</span>
+                                    <span class="text-xs font-mono text-gray-400">${price}</span>
+                                    <span class="text-[10px] ${r.change_pct >= 0 ? 'text-green-500' : 'text-red-500'}">${r.change_pct > 0 ? '+' : ''}${r.change_pct}%</span>
+                                </div>
+                                <div class="text-[10px] text-gray-500 mt-1 flex items-center gap-2">
+                                    <span>Vol: $${(r.volume/1e6).toFixed(1)}M</span>
+                                    ${r.funding !== undefined ? `<span class="border-l border-gray-700 pl-2">Fund: <span class="${fundingColor}">${(r.funding * 100).toFixed(4)}%</span></span>` : ''}
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-1 justify-center">
+                                ${matchesHtml}
+                            </div>
+                        </div>`;
+                    });
+                    
+                    list.innerHTML = html;
+                    
+                } catch (e) {
+                    list.innerHTML = `<div class="text-center py-10 text-red-500 text-xs font-mono">Error: ${e.message}</div>`;
+                } finally {
+                    this.isScanning = false;
+                    btn.innerHTML = orgText;
+                    btn.disabled = false;
+                }
+            }
+        };
+
+        // === PRE-MOVE HUNTER (Backend-powered) ===
+        const PreMoveHunter = {
+            isScanning: false,
+            currentTf: '4h',
+            currentMode: 'normal',
+            minVol: 50,  // default $50M floor (in millions)
+
+            setMode(mode) {
+                if (this.currentMode === mode) return;
+                this.currentMode = mode;
+                
+                // Update Buttons
+                document.getElementById('mode-shit-btn').classList.toggle('active', mode === 'shit');
+                document.getElementById('mode-mid-btn').classList.toggle('active', mode === 'mid');
+                document.getElementById('mode-normal-btn').classList.toggle('active', mode === 'normal');
+                document.getElementById('rescan-btn').classList.toggle('hidden', mode !== 'normal');
+
+                // Auto-set sensible vol default per mode
+                if (mode === 'normal' && this.minVol < 50) this.setVol(50);
+                else if (mode === 'mid' && this.minVol < 50) this.setVol(50);
+                else if (mode === 'shit' && this.minVol > 50) this.setVol(50);
+
+                // Visual Feedback
+                this.scan(this.currentTf, true);
+            },
+
+            setVol(volM) {
+                this.minVol = volM;
+                const presets = [0, 50, 100, 250, 500];
+                presets.forEach(v => {
+                    const btn = document.getElementById(`vol-${v}-btn`);
+                    if (btn) btn.classList.toggle('active', v === volM);
+                });
+                this.scan(this.currentTf, true);
+            },
+
+            async scan(tf = null, isRefresh = false) {
+                if (this.isScanning) return;
+                if (tf) this.currentTf = tf;
+
+                this.isScanning = true;
+                const requestedMode = this.currentMode;
+                const requestedTf = this.currentTf;
+
+                // Update TF Buttons UI
+                const tfs = ['15m', '1h', '4h', '1d'];
+                tfs.forEach(t => {
+                    const btn = document.getElementById(`tf-${t}-btn`);
+                    if (btn) btn.classList.toggle('active', t === this.currentTf);
+                });
+
+                const listContainer = document.getElementById('premove-hunter-list');
+                const statusLabel = document.getElementById('scan-status');
+
+                if (statusLabel) statusLabel.innerHTML = `<span class="animate-pulse text-yellow-500">SCANNING...</span>`;
+                listContainer.style.opacity = '0.6';
+
+                try {
+                    const minVolRaw = this.minVol * 1e6;  // Convert M to raw USDT
+                    const url = `/api/premove-scan?tf=${this.currentTf}&mode=${this.currentMode}&min_vol=${minVolRaw}${isRefresh ? '&refresh=1' : ''}`;
+                    const res = await fetch(url);
+                    const json = await res.json();
+                    
+                    // Prevent Race Condition: Abort render if user changed mode/tf while fetching
+                    if (this.currentMode !== requestedMode || this.currentTf !== requestedTf) return;
+
+                    if (json.error) throw new Error(json.error);
+                    const results = json.results || [];
+                    
+                    if (statusLabel) statusLabel.innerText = `${results.length} SETUPS`;
+
+                    if (json.status === 'warming') {
+                        listContainer.innerHTML = `
+                            <div class="flex flex-col items-center justify-center py-20 text-center gap-2">
+                                <div class="pm-spinner border-4 border-[#2a2a2a] border-t-yellow-500 rounded-full w-8 h-8 animate-spin mb-2"></div>
+                                <div class="text-yellow-500 text-xs font-bold">WARMING UP CACHE...</div>
+                                <div class="text-gray-600 text-[10px] max-w-[200px]">Background worker is currently processing 150 coins on STB. Please wait ~60s.</div>
+                            </div>`;
+                        this.isScanning = false;
+                        listContainer.style.opacity = '1';
+                        return;
+                    }
+
+                    if (results.length === 0) {
+                        listContainer.innerHTML = `
+                            <div class="flex flex-col items-center justify-center py-20 text-center gap-2">
+                                <div class="text-gray-500 text-xs font-bold">NO HIGH-CONFIDENCE SETUPS</div>
+                                <div class="text-gray-600 text-[10px] max-w-[200px]">Market is currently quiet for ${this.currentMode.toUpperCase()} gems on ${this.currentTf} TF.</div>
+                            </div>`;
+                        this.isScanning = false;
+                        listContainer.style.opacity = '1';
+                        return;
+                    }
+
+                    const cards = results.map((r, i) => {
+                        const dirClass = r.direction.includes('PUMP') ? 'pm-dir-pump' :
+                            r.direction.includes('DUMP') ? 'pm-dir-dump' : 'pm-dir-unknown';
+                        const scoreClass = r.score >= 65 ? 'pm-score-high' :
+                            r.score >= 45 ? 'pm-score-mid' : 'pm-score-low';
+
+
+                        return `
+                        <div class="rounded-lg bg-gray-800/80 border border-gray-700/60 overflow-hidden transition-all duration-300 hover:border-gray-600">
+                            <div class="p-3 flex items-center gap-3 cursor-pointer"
+                                 onclick="document.getElementById('pm-detail-${i}').classList.toggle('hidden')">
+                                <!-- Score Ring -->
+                                <div class="pm-score-ring ${scoreClass}">${r.score}</div>
+                                <!-- Info -->
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="font-bold text-sm text-gray-100 cursor-pointer hover:text-blue-400 transition"
+                                              onclick="window.open('https://www.binance.com/en/futures/' + '${r.symbol}', '_blank'); event.stopPropagation();">${r.symbol}</span>
+                                        <span class="text-xs font-mono text-gray-300">${window.fmtPrice ? window.fmtPrice(r.price, r.symbol) : '$' + r.price}</span>
+                                        <span class="tag ${r.badge === 'cooker' ? 'pm-badge-cooker' : 'pm-badge-building'} ml-auto text-[8px] uppercase tracking-wider">${r.status}</span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-[11px]">
+                                        <span class="${r.price_chg >= 0 ? 'text-green-400' : 'text-red-400'}">${r.price_chg > 0 ? '+' : ''}${r.price_chg}%</span>
+                                        <span class="text-gray-500">BB: ${r.bb_width}%</span>
+                                        <span class="text-gray-500">RVOL: ${r.rvol}x</span>
+                                        <span class="text-gray-600">Vol: ${(()=>{ const v=parseFloat(r.vol_24h||0); return v>=1e9?'$'+(v/1e9).toFixed(1)+'B':v>=1e6?'$'+(v/1e6).toFixed(1)+'M':'$'+(v/1e3).toFixed(0)+'K'; })()}</span>
+                                    </div>
+                                </div>
+                                <!-- Direction -->
+                                <div class="text-right flex-shrink-0">
+                                    <div class="text-sm font-bold ${dirClass}">${r.direction}</div>
+                                    <div class="text-[10px] text-gray-500">${r.dir_confidence >= 45 ? r.dir_confidence + '% conf' : 'neutral'}</div>
+                                </div>
+                            </div>
+
+                            <!-- Expandable Details -->
+                             <div id="pm-detail-${i}" class="hidden border-t border-[#1a1a1a]">
+                                <!-- Signal Pills -->
+                                <div class="px-3 pt-3 pb-2 flex flex-wrap gap-1">
+                                    ${r.signals.map(s => `<span class="pm-signal-pill">${s}</span>`).join('')}
+                                </div>
+                                <!-- Data Grid -->
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 px-3 pb-3">
+                                    <div class="bg-[#080808] border border-[#1a1a1a] rounded-lg p-2 text-center">
+                                        <div class="text-[10px] text-gray-500 uppercase mb-1">Price</div>
+                                        <div class="text-sm font-bold">${window.fmtPrice ? window.fmtPrice(r.price, r.symbol) : r.price}</div>
+                                    </div>
+                                    <div class="bg-[#080808] border border-[#1a1a1a] rounded-lg p-2 text-center">
+                                        <div class="text-[10px] text-gray-500 uppercase mb-1">RSI</div>
+                                        <div class="text-sm font-bold ${r.rsi > 70 ? 'text-red-400' : r.rsi < 30 ? 'text-green-400' : 'text-white'}">${r.rsi}</div>
+                                    </div>
+                                    <div class="bg-[#080808] border border-[#1a1a1a] rounded-lg p-2 text-center">
+                                        <div class="text-[10px] text-gray-500 uppercase mb-1">SRSI</div>
+                                        <div class="text-sm font-bold ${r.srsi > 80 ? 'text-red-400' : r.srsi < 20 ? 'text-green-400' : 'text-white'}">${r.srsi}</div>
+                                    </div>
+                                    <div class="bg-[#080808] border border-[#1a1a1a] rounded-lg p-2 text-center">
+                                        <div class="text-[10px] text-gray-500 uppercase mb-1">Funding</div>
+                                        <div class="text-sm font-bold ${r.funding > 0 ? 'text-red-400' : 'text-green-400'}">${r.funding > 0 ? '+' : ''}${r.funding}%</div>
+                                    </div>
+                                    <div class="bg-[#080808] border border-[#1a1a1a] rounded-lg p-2 text-center">
+                                        <div class="text-[10px] text-gray-500 uppercase mb-1">BB Width</div>
+                                        <div class="text-sm font-bold text-yellow-400">${r.bb_width}%</div>
+                                    </div>
+                                    <div class="bg-[#080808] border border-[#1a1a1a] rounded-lg p-2 text-center">
+                                        <div class="text-[10px] text-gray-500 uppercase mb-1">RVOL</div>
+                                        <div class="text-sm font-bold text-yellow-400">${r.rvol}x</div>
+                                    </div>
+                                    <div class="bg-[#080808] border border-[#1a1a1a] rounded-lg p-2 text-center">
+                                        <div class="text-[10px] text-gray-500 uppercase mb-1">Range</div>
+                                        <div class="text-sm font-bold text-yellow-400">${r.price_range}%</div>
+                                    </div>
+                                    <div class="bg-[#080808] border border-[#1a1a1a] rounded-lg p-2 text-center">
+                                        <div class="text-[10px] text-gray-500 uppercase mb-1">EMA Align</div>
+                                        <div class="text-sm font-bold ${r.ema_align === 'BULL' ? 'text-green-400' : r.ema_align === 'BEAR' ? 'text-red-400' : 'text-yellow-400'}">
+                                            ${r.ema_align === 'BULL' ? '↑' : r.ema_align === 'BEAR' ? '↓' : '↔'} ${r.ema_align}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+                    }).join('');
+
+                    listContainer.innerHTML = cards;
+                    listContainer.style.opacity = '1';
+
+                } catch (e) {
+                    console.error("Pre-Move Hunter Scan Failed:", e);
+                    listContainer.innerHTML = `
+                        <div class="text-center py-12">
+                            <div class="text-red-500 text-xs font-bold mb-1">SCAN FAILED</div>
+                            <div class="text-gray-600 text-[10px]">Check backend connection or API limits.</div>
+                        </div>`;
+                    if (statusLabel) statusLabel.innerHTML = `<span class="text-red-500">ERROR</span>`;
+                } finally {
+                    this.isScanning = false;
+                    listContainer.style.opacity = '1';
+                }
+            }
+        };
+
+        
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', async () => {
+            document.documentElement.classList.add('dark');
+            window.currentScanTimeframe = '4h';
+
+            // 3. Load Pre-Move Hunter (Only Scanner Left)
+            // Pre-fetch precision cache first
+            if (window.fetchAssetPrecision) {
+                await window.fetchAssetPrecision();
+            }
+            setTimeout(() => PreMoveHunter.scan(), 1000);   
+            setInterval(() => {
+                // Auto refresh NOW FOR ALL MODES since backend uses zero-latency cache only
+                PreMoveHunter.scan();
+            }, 60000); 
+
+            // 5. Global Action Handlers
+            window.sendToOmni = (symbol, event) => {
+                if (event) event.stopPropagation();
+                window.open(`/omni?symbol=${symbol}&tf=1h`, '_blank');
+            };
+        });
+        
+        // System Stats Poller
+        setInterval(() => {
+            fetch('/api/system').then(r=>r.json()).then(d => {
+                const et = document.getElementById('st-temp');
+                const em = document.getElementById('st-mem');
+                if(et) { et.textContent = d.temp; et.style.color = parseFloat(d.temp)>70 ? '#f87171' : '#a1a1aa'; }
+                if(em) { em.textContent = d.memPercent + '%'; em.style.color = parseFloat(d.memPercent)>85 ? '#facc15' : '#a1a1aa'; }
+            }).catch(e => console.warn('[SYS] Stats fetch failed:', e.message));
+        }, 10000);
+        
+        // Initial fetch
+        fetch('/api/system').then(r=>r.json()).then(d => {
+            const et = document.getElementById('st-temp');
+            const em = document.getElementById('st-mem');
+            if(et) { et.textContent = d.temp; et.style.color = parseFloat(d.temp)>70 ? '#f87171' : '#a1a1aa'; }
+            if(em) { em.textContent = d.memPercent + '%'; em.style.color = parseFloat(d.memPercent)>85 ? '#facc15' : '#a1a1aa'; }
+        }).catch(e=>{});
+    </script>
+</body>
+</html>

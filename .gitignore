@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment
+.env
+venv/
+env/
+.venv/
+
+# Mac OS
+.DS_Store
+
+# Node
+node_modules/
+build/
+dist/
+
+# IMMORTAL Specific
+data/
+*.db
+*.sqlite
+logs/
+_BACKUP/
+graphify-out/
+diagnostics/
+immortal_sniper/quant_lab/data_lake/
+_NOTES/
+
+# Sensitive Configs
+immortal_sniper/config.py
+
+# Agent/IDE Specifics
+.gemini/
+.claude/
+.opencode/
+.vscode/
+.agents/
+.hermes/memories/
+.hermes/skills/
